@@ -1,0 +1,248 @@
+import { createContext, useContext, useState, useEffect } from "react";
+import { ClerkProvider, Show, useAuth } from "@clerk/react";
+import { shadcn } from "@clerk/themes";
+import { Switch, Route, useLocation, Redirect, Router as WouterRouter } from "wouter";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import { CardsProvider, setAuthTokenGetter } from "@/contexts/CardsContext";
+import { LanguageProvider } from "@/lib/i18n";
+import Home from "@/pages/home";
+import Landing from "@/pages/landing";
+import Session from "@/pages/session";
+import Stats from "@/pages/stats";
+import Settings from "@/pages/settings";
+import CustomDeck from "@/pages/custom-deck";
+import SignInPage from "@/pages/sign-in";
+import SignUpPage from "@/pages/sign-up";
+import NotFound from "@/pages/not-found";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? "";
+const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL as string | undefined;
+
+function stripBase(path: string): string {
+  return basePath && path.startsWith(basePath)
+    ? path.slice(basePath.length) || "/"
+    : path;
+}
+
+const clerkAppearance = {
+  theme: shadcn,
+  cssLayerName: "clerk",
+  options: {
+    logoPlacement: "inside" as const,
+    logoLinkUrl: basePath || "/",
+    logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
+  },
+  variables: {
+    colorPrimary: "#5eead4",
+    colorForeground: "#f4ede0",
+    colorMutedForeground: "#94a3b8",
+    colorDanger: "#ef4444",
+    colorBackground: "#1a2028",
+    colorInput: "#0f1419",
+    colorInputForeground: "#f4ede0",
+    colorNeutral: "#2a3441",
+    fontFamily: "Inter, system-ui, sans-serif",
+    borderRadius: "0.75rem",
+  },
+  elements: {
+    rootBox: "w-full flex justify-center",
+    cardBox: "bg-[#1a2028] rounded-2xl w-[440px] max-w-full overflow-hidden shadow-2xl border border-[#2a3441]",
+    card: "!shadow-none !border-0 !bg-transparent !rounded-none",
+    footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
+    headerTitle: "text-[#f4ede0] font-bold",
+    headerSubtitle: "text-[#94a3b8]",
+    socialButtonsBlockButtonText: "text-[#f4ede0]",
+    formFieldLabel: "text-[#f4ede0] text-sm",
+    footerActionLink: "text-[#5eead4] hover:text-[#5eead4]/80",
+    footerActionText: "text-[#94a3b8]",
+    dividerText: "text-[#94a3b8]",
+    identityPreviewEditButton: "text-[#5eead4]",
+    formFieldSuccessText: "text-[#5eead4]",
+    alertText: "text-[#f4ede0]",
+    logoBox: "py-1",
+    logoImage: "h-10 w-auto",
+    socialButtonsBlockButton: "bg-[#0f1419] border border-[#2a3441] hover:bg-[#2a3441]/50",
+    formButtonPrimary: "bg-[#5eead4] text-[#0f1419] hover:bg-[#5eead4]/90 font-semibold",
+    formFieldInput: "bg-[#0f1419] border-[#2a3441] text-[#f4ede0]",
+    footerAction: "border-t border-[#2a3441]",
+    dividerLine: "bg-[#2a3441]",
+    alert: "bg-[#0f1419] border-[#2a3441]",
+    otpCodeFieldInput: "bg-[#0f1419] border-[#2a3441] text-[#f4ede0]",
+    formFieldRow: "",
+    main: "",
+  },
+};
+
+// ─── Demo mode context ───────────────────────────────────────────────────────
+
+interface DemoCtx { demo: boolean; enterDemo: () => void; exitDemo: () => void; }
+const DemoContext = createContext<DemoCtx>({ demo: false, enterDemo: () => {}, exitDemo: () => {} });
+export function useDemoMode() { return useContext(DemoContext); }
+
+// ─── Demo entry-point page ───────────────────────────────────────────────────
+
+function DemoEntryPage() {
+  const { enterDemo } = useDemoMode();
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    enterDemo();
+    setLocation("/", { replace: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return null;
+}
+
+// ─── Demo banner ─────────────────────────────────────────────────────────────
+
+function DemoBanner() {
+  const { exitDemo } = useDemoMode();
+  const [, setLocation] = useLocation();
+  return (
+    <div className="flex shrink-0 items-center justify-center gap-2.5 py-2 px-4 bg-amber-500/10 border-b border-amber-500/20 text-amber-400 text-xs font-medium">
+      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
+      Демо-режим — данные не сохраняются
+      <button
+        onClick={() => { exitDemo(); setLocation("/sign-up"); }}
+        className="ml-1.5 px-2.5 py-0.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity"
+      >
+        Создать аккаунт →
+      </button>
+    </div>
+  );
+}
+
+// ─── Auth helpers ─────────────────────────────────────────────────────────────
+
+function AuthRequired({ children }: { children: React.ReactNode }) {
+  const { demo } = useDemoMode();
+  if (demo) return <>{children}</>;
+  return (
+    <>
+      <Show when="signed-in">{children}</Show>
+      <Show when="signed-out">
+        <Redirect to="/sign-in" />
+      </Show>
+    </>
+  );
+}
+
+function HomeRoute() {
+  const { demo } = useDemoMode();
+  if (demo) return <Home />;
+  return (
+    <>
+      <Show when="signed-in">
+        <Home />
+      </Show>
+      <Show when="signed-out">
+        <Landing />
+      </Show>
+    </>
+  );
+}
+
+// ─── Router ──────────────────────────────────────────────────────────────────
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/sign-in/*?" component={SignInPage} />
+      <Route path="/sign-up/*?" component={SignUpPage} />
+      <Route path="/" component={HomeRoute} />
+      <Route path="/session">
+        <AuthRequired>
+          <Session />
+        </AuthRequired>
+      </Route>
+      <Route path="/stats">
+        <AuthRequired>
+          <Stats />
+        </AuthRequired>
+      </Route>
+      <Route path="/settings">
+        <AuthRequired>
+          <Settings />
+        </AuthRequired>
+      </Route>
+      <Route path="/custom-deck">
+        <AuthRequired>
+          <CustomDeck />
+        </AuthRequired>
+      </Route>
+      <Route path="/demo" component={DemoEntryPage} />
+      <Route path="/landing" component={Landing} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function CardsApp({ demo }: { demo: boolean }) {
+  const { userId, getToken } = useAuth();
+  // Register the token source before the keyed CardsProvider mounts and starts
+  // its initial fetch. An effect is too late during rapid account switching.
+  setAuthTokenGetter(() => getToken());
+  return (
+    <CardsProvider key={demo ? "demo" : (userId ?? "signed-out")} demo={demo} userId={userId ?? undefined}>
+      {demo ? (
+        <div className="flex flex-col" style={{ height: "100dvh" }}>
+          <DemoBanner />
+          <div className="flex-1 min-h-0">
+            <Router />
+          </div>
+        </div>
+      ) : (
+        <Router />
+      )}
+    </CardsProvider>
+  );
+}
+
+// ─── Clerk wrapper ────────────────────────────────────────────────────────────
+
+function ClerkWithRouter({ demo }: { demo: boolean }) {
+  const [, setLocation] = useLocation();
+
+  return (
+    <ClerkProvider
+      publishableKey={clerkPubKey}
+      proxyUrl={clerkProxyUrl}
+      appearance={clerkAppearance}
+      signInUrl={`${basePath}/sign-in`}
+      signUpUrl={`${basePath}/sign-up`}
+      localization={{
+        signIn: { start: { title: "С возвращением", subtitle: "Войдите в свой аккаунт" } },
+        signUp: { start: { title: "Создать аккаунт", subtitle: "Начните учиться прямо сейчас" } },
+      }}
+      routerPush={(to) => setLocation(stripBase(to))}
+      routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
+    >
+      <CardsApp demo={demo} />
+    </ClerkProvider>
+  );
+}
+
+// ─── App root ─────────────────────────────────────────────────────────────────
+
+function App() {
+  const [demo, setDemo] = useState(false);
+
+  return (
+    <WouterRouter base={basePath}>
+      <ThemeProvider>
+        <LanguageProvider>
+          <DemoContext.Provider value={{
+            demo,
+            enterDemo: () => setDemo(true),
+            exitDemo: () => setDemo(false),
+          }}>
+            <ClerkWithRouter demo={demo} />
+          </DemoContext.Provider>
+        </LanguageProvider>
+      </ThemeProvider>
+    </WouterRouter>
+  );
+}
+
+export default App;

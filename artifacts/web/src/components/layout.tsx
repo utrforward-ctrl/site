@@ -1,0 +1,266 @@
+import { Link, useLocation, useSearch } from "wouter";
+import { useT } from "@/lib/i18n";
+import { useCards } from "@/contexts/CardsContext";
+import { useTheme } from "@/contexts/ThemeContext";
+import { startOfDay, startOfTomorrow } from "@/lib/srs";
+import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download } from "lucide-react";
+import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
+import { exportCardsToExcel } from "@/lib/exportExcel";
+import { matchesCardSearch } from "@/lib/cardSearch";
+
+export function Layout({ children, onSearch, searchQuery }: {
+  children: ReactNode;
+  onSearch?: (q: string) => void;
+  searchQuery?: string;
+}) {
+  const { t } = useT();
+  const { theme } = useTheme();
+  const { cards, addBlankCard } = useCards();
+  const [location, navigate] = useLocation();
+  const searchStr = useSearch();
+  const urlQ = useMemo(() => new URLSearchParams(searchStr).get("q") ?? "", [searchStr]);
+
+  const [query, setQuery] = useState(() => urlQ || (searchQuery ?? ""));
+
+  useEffect(() => {
+    if (urlQ) setQuery(urlQ);
+  }, [urlQ]);
+
+  const now = Date.now();
+  const sToday = startOfDay(now);
+  const sTomorrow = startOfTomorrow(now);
+
+  const todayCount = useMemo(
+    () => cards.filter(c => c.reviewAt >= sToday && c.reviewAt < sTomorrow).length,
+    [cards, sToday, sTomorrow],
+  );
+  const overdueCount = useMemo(
+    () => cards.filter(c => c.reviewAt < sToday).length,
+    [cards, sToday],
+  );
+  const searchCount = useMemo(() => {
+    return cards.filter(c => matchesCardSearch(c, query)).length;
+  }, [cards, query]);
+
+  const openDeck = (deck: string) => {
+    // Reopening the active deck must start a fresh queue, even when its path
+    // hasn't changed. Keep ordinary card edits from rebuilding an active queue.
+    const run = crypto.randomUUID();
+    if (deck === "search") {
+      navigate(`/session?deck=search&q=${encodeURIComponent(query.trim())}&run=${run}`);
+    } else {
+      navigate(`/session?deck=${deck}&run=${run}`);
+    }
+  };
+
+  const handleAdd = () => {
+    const card = addBlankCard();
+    navigate(`/session?deck=new&id=${card.id}`);
+  };
+
+  const isSession = location === "/session";
+  const currentSearch = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("deck");
+
+  const handleSearch = useCallback((v: string) => {
+    setQuery(v);
+    onSearch?.(v);
+    // While in a search session, update URL so results refresh live
+    if (v.trim() && isSession && currentSearch === "search") {
+      navigate(`/session?deck=search&q=${encodeURIComponent(v.trim())}`);
+    }
+  }, [onSearch, isSession, currentSearch, navigate]);
+
+  const deckActive = (deck: string) => isSession && currentSearch === deck;
+
+  return (
+    <div className={`h-full flex flex-col md:flex-row bg-background ${theme}`}>
+      {/* SIDEBAR */}
+      <nav className="md:w-80 shrink-0 flex flex-col border-b md:border-b-0 md:border-r border-sidebar-border bg-sidebar">
+
+        {/* Header */}
+        <div className="px-5 pt-5 pb-4 border-b border-sidebar-border">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground" style={{ letterSpacing: "-0.04em" }}>{t("app.title")}</h1>
+              <p className="text-xs text-muted-foreground mt-0.5 tracking-wide">{t("app.subtitle")}</p>
+            </div>
+            <button
+              onClick={handleAdd}
+              className="w-10 h-10 rounded-2xl flex items-center justify-center transition-opacity hover:opacity-80 active:scale-95"
+              style={{ background: "var(--today)" }}
+              data-testid="fab-add"
+              title={t("btn.add")}
+            >
+              <Plus size={20} color="#fff" />
+            </button>
+          </div>
+
+          {/* Stats bar */}
+          <div className="mt-4 flex items-stretch bg-card border border-border rounded-2xl overflow-hidden">
+            <StatCell icon={<Layers size={13} />} label={t("stats.total")} value={cards.length} color="text-foreground" />
+            <div className="w-px bg-border" />
+            <StatCell icon={<Sun size={13} />} label={t("stats.today")} value={todayCount} color="text-foreground" accent={todayCount > 0 ? "var(--today)" : undefined} />
+            <div className="w-px bg-border" />
+            <StatCell icon={<AlertCircle size={13} />} label={t("stats.overdue")} value={overdueCount} color="text-foreground" accent={overdueCount > 0 ? "var(--overdue)" : undefined} />
+          </div>
+        </div>
+
+        {/* Nav body — no scroll, fills remaining height */}
+        <div className="flex-1 overflow-hidden flex flex-col px-4 py-3 gap-3 min-h-0">
+
+          {/* Search */}
+          <div className="relative shrink-0">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <input
+              value={query}
+              onChange={e => handleSearch(e.target.value)}
+              placeholder={t("search.placeholder")}
+              className="w-full bg-card border border-border rounded-xl pl-9 pr-8 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-colors"
+              data-testid="sidebar-search"
+            />
+            {query && (
+              <button onClick={() => handleSearch("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                <X size={14} />
+              </button>
+            )}
+          </div>
+
+          {/* Сегодняшняя сессия */}
+          <section className="flex flex-col flex-1 gap-2 min-h-0">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest px-1 shrink-0">{t("section.today")}</p>
+
+            <DeckBtn
+              icon={<Sun size={20} style={{ color: "var(--today)" }} />}
+              accentColor="var(--today)"
+              title={t("deck.today")}
+              subtitle={todayCount ? t("deck.today.sub.has") : t("deck.today.sub.empty")}
+              count={todayCount}
+              active={deckActive("today")}
+              disabled={todayCount === 0}
+              onClick={() => openDeck("today")}
+              testId="deck-today"
+            />
+            <DeckBtn
+              icon={<AlertCircle size={20} style={{ color: "var(--overdue)" }} />}
+              accentColor="var(--overdue)"
+              title={t("deck.overdue")}
+              subtitle={overdueCount ? t("deck.overdue.sub.has") : t("deck.overdue.sub.empty")}
+              count={overdueCount}
+              active={deckActive("overdue")}
+              disabled={overdueCount === 0}
+              onClick={() => openDeck("overdue")}
+              testId="deck-overdue"
+            />
+            <DeckBtn
+              icon={<Search size={20} style={{ color: "var(--search)" }} />}
+              accentColor="var(--search)"
+              title={t("deck.search")}
+              subtitle={query.trim() === "" ? t("deck.search.sub.hint") : searchCount ? `«${query.trim()}»` : t("deck.search.sub.empty")}
+              count={searchCount}
+              active={deckActive("search")}
+              disabled={searchCount === 0}
+              onClick={() => openDeck("search")}
+              testId="deck-search"
+            />
+          </section>
+
+        </div>
+
+        {/* Bottom nav */}
+        <div className="px-4 pb-4 pt-2 border-t border-sidebar-border flex gap-2">
+          <Link
+            href="/stats"
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-colors ${location === "/stats" ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"}`}
+            data-testid="nav-stats"
+          >
+            <BarChart2 size={16} />
+            <span>{t("nav.stats")}</span>
+          </Link>
+          <Link
+            href="/settings"
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-colors ${location === "/settings" ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"}`}
+            data-testid="nav-settings"
+          >
+            <Settings size={16} />
+            <span>{t("nav.settings")}</span>
+          </Link>
+          <button
+            onClick={() => exportCardsToExcel(cards)}
+            disabled={cards.length === 0}
+            title={t("btn.export_excel")}
+            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium transition-colors text-muted-foreground hover:bg-sidebar-accent hover:text-foreground disabled:opacity-30 disabled:cursor-default"
+            data-testid="nav-export"
+          >
+            <Download size={16} />
+          </button>
+        </div>
+      </nav>
+
+      {/* MAIN */}
+      <main className="flex-1 min-h-0 overflow-y-auto">
+        {children}
+      </main>
+    </div>
+  );
+}
+
+function StatCell({ icon, label, value, color, accent }: {
+  icon: ReactNode; label: string; value: number; color: string; accent?: string;
+}) {
+  return (
+    <div className="flex-1 flex flex-col items-center py-3 gap-1">
+      <div className="flex items-center gap-1.5" style={accent ? { color: accent } : {}}>
+        <span className={accent ? "" : "text-muted-foreground"}>{icon}</span>
+        <span className={`text-xl font-bold tracking-tight ${accent ? "" : color}`} style={{ letterSpacing: "-0.04em" }}>{value}</span>
+      </div>
+      <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">{label}</span>
+    </div>
+  );
+}
+
+function DeckBtn({ icon, accentColor, title, subtitle, count, active, disabled, onClick, testId }: {
+  icon: ReactNode; accentColor: string; title: string; subtitle: string;
+  count: number; active?: boolean; disabled?: boolean; onClick: () => void; testId?: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      data-testid={testId}
+      className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border transition-all text-left relative overflow-hidden shrink-0
+        ${active
+          ? "border-border bg-card shadow-sm"
+          : disabled
+            ? "border-border bg-card opacity-45 cursor-default"
+            : "border-border bg-card hover:opacity-90 active:scale-[0.99] cursor-pointer"
+        }`}
+    >
+      {/* icon */}
+      <div
+        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border"
+        style={{ background: accentColor + "22", borderColor: accentColor + "55" }}
+      >
+        {icon}
+      </div>
+      {/* text */}
+      <div className="flex-1 min-w-0">
+        <p className="font-semibold text-sm text-foreground" style={{ letterSpacing: "-0.01em" }}>{title}</p>
+        <p className="text-xs text-muted-foreground mt-0.5 truncate">{subtitle}</p>
+      </div>
+      {/* count badge */}
+      <div className="flex items-center gap-1 shrink-0">
+        {count > 0 && (
+          <span
+            className="text-sm font-bold min-w-[24px] h-6 flex items-center justify-center rounded-full px-1.5"
+            style={{ background: accentColor + "22", color: accentColor }}
+          >
+            {count}
+          </span>
+        )}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-muted-foreground">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </div>
+    </button>
+  );
+}

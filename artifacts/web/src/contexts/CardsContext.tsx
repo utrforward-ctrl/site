@@ -1,0 +1,562 @@
+import { createContext, useContext, useEffect, useState, ReactNode, useRef, useCallback } from "react";
+import type { Card } from "@/lib/srs";
+import { addDays, startOfDay } from "@/lib/srs";
+import { beginAccountSync, createAccountSyncScope, isCurrentAccountSync } from "./accountSyncScope.js";
+import { mergeDeletedIds, mergeSnapshots, sameCards, sameSnapshots, type CardSnapshot } from "@workspace/card-sync";
+
+interface CardsContextType {
+  cards: Card[];
+  reviewedDays: string[];
+  ready: boolean;
+  addBlankCard: () => Card;
+  updateCard: (id: string, updates: Partial<Card>) => void;
+  deleteCard: (id: string) => void;
+  deleteManyCards: (ids: string[]) => void;
+  recordReview: (id: string, patch: Partial<Card>) => void;
+  recordReviewDay: () => void;
+  importCards: (incoming: Card[]) => { added: number; merged: number };
+  deduplicateCards: () => number;
+}
+
+const CardsContext = createContext<CardsContextType | null>(null);
+const LOCAL_KEY = "uchebnoe_cards_v2";
+const REVIEW_EVENT_QUEUE_KEY = "uchebnoe_review_events_v1";
+const API_URL = "/api/cards";
+const REVIEW_EVENTS_URL = "/api/review-events";
+const POLL_INTERVAL_MS = 5_000;
+
+let _authTokenGetter: (() => Promise<string | null>) | null = null;
+export function setAuthTokenGetter(getter: () => Promise<string | null>) {
+  _authTokenGetter = getter;
+}
+
+function userKey(base: string, userId?: string): string {
+  return `${base}:${userId ?? "signed-out"}`;
+}
+
+export function clearCardsLocalCache(userId?: string) {
+  localStorage.removeItem(userKey(LOCAL_KEY, userId));
+  localStorage.removeItem(userKey(REVIEW_EVENT_QUEUE_KEY, userId));
+  // Remove data written by versions that predated per-account storage.
+  localStorage.removeItem(LOCAL_KEY);
+  localStorage.removeItem(REVIEW_EVENT_QUEUE_KEY);
+}
+
+async function authHeaders(clientUserId?: string): Promise<Record<string, string>> {
+  const token = _authTokenGetter ? await _authTokenGetter() : null;
+  if (!clientUserId || !token) throw new Error("Card sync requires an authenticated account");
+  return {
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(clientUserId ? { "X-Client-User-Id": clientUserId } : {}),
+  };
+}
+
+type RemoteData = CardSnapshot<Card>;
+type ReviewResult = "remember" | "forget" | "manual";
+type ReviewEvent = {
+  id: string;
+  cardId: string;
+  result: ReviewResult;
+  device: "web";
+  before: Partial<Card> & { reviewAt: number };
+  after: Partial<Card> & { reviewAt: number };
+  clientCreatedAt: number;
+};
+
+function scheduleSnapshot(card: Card): ReviewEvent["before"] {
+  const { reviewAt, lastReviewAt, lastReviewResult, rememberCount, totalReviews, forgetCount, updatedAt } = card;
+  return { reviewAt, lastReviewAt, lastReviewResult, rememberCount, totalReviews, forgetCount, updatedAt };
+}
+
+async function syncRequest(url: string, init: RequestInit): Promise<Response> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function pushReviewEvent(event: ReviewEvent, clientUserId?: string): Promise<void> {
+  const headers = await authHeaders(clientUserId);
+  const res = await syncRequest(REVIEW_EVENTS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify({ events: [event] }),
+  });
+  if (!res.ok) throw new Error(`Review event HTTP ${res.status}`);
+}
+
+function loadReviewEventQueue(clientUserId?: string): ReviewEvent[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(userKey(REVIEW_EVENT_QUEUE_KEY, clientUserId)) ?? "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function flushReviewEventQueue(clientUserId?: string): Promise<void> {
+  const queueKey = userKey(REVIEW_EVENT_QUEUE_KEY, clientUserId);
+  const queued = loadReviewEventQueue(clientUserId);
+  if (queued.length === 0) return;
+  for (const event of queued) await pushReviewEvent(event, clientUserId);
+  const sentIds = new Set(queued.map(event => event.id));
+  const remaining = loadReviewEventQueue(clientUserId).filter(event => !sentIds.has(event.id));
+  if (remaining.length === 0) localStorage.removeItem(queueKey);
+  else localStorage.setItem(queueKey, JSON.stringify(remaining));
+}
+
+function logReviewEvent(event: ReviewEvent, clientUserId?: string): void {
+  const queueKey = userKey(REVIEW_EVENT_QUEUE_KEY, clientUserId);
+  const queued = loadReviewEventQueue(clientUserId);
+  if (!queued.some(item => item.id === event.id)) {
+    localStorage.setItem(queueKey, JSON.stringify([...queued, event]));
+  }
+  void flushReviewEventQueue(clientUserId).catch(() => {
+    console.warn("История повторений ожидает синхронизации");
+  });
+}
+
+async function fetchRemote(clientUserId?: string): Promise<RemoteData | null> {
+  try {
+    const headers = await authHeaders(clientUserId);
+    const res = await syncRequest(API_URL, { cache: "no-store", headers });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data.cards)) return null;
+    return {
+      cards: data.cards as Card[],
+      reviewedDays: (data.reviewedDays as string[]) || [],
+      deletedIds: (data.deletedIds as string[]) || [],
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function pushRemote(cards: Card[], reviewedDays: string[], deletedIds: string[], clientUserId?: string): Promise<void> {
+    const headers = await authHeaders(clientUserId);
+    const res = await syncRequest(API_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify({ cards, reviewedDays, deletedIds }),
+    });
+    if (!res.ok) throw new Error(`Card sync HTTP ${res.status}`);
+}
+
+type LocalData = CardSnapshot<Card>;
+
+function loadLocal(clientUserId?: string): LocalData {
+  const raw = localStorage.getItem(userKey(LOCAL_KEY, clientUserId));
+  if (!raw) return { cards: [], reviewedDays: [], deletedIds: [] };
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      cards: Array.isArray(parsed.cards) ? parsed.cards : [],
+      reviewedDays: Array.isArray(parsed.reviewedDays) ? parsed.reviewedDays : [],
+      deletedIds: Array.isArray(parsed.deletedIds) ? parsed.deletedIds : [],
+    };
+  } catch {
+    return { cards: [], reviewedDays: [], deletedIds: [] };
+  }
+}
+
+function saveLocal(cards: Card[], reviewedDays: string[], deletedIds: string[], clientUserId?: string) {
+  localStorage.setItem(userKey(LOCAL_KEY, clientUserId), JSON.stringify({ cards, reviewedDays, deletedIds }));
+}
+
+const DEMO_SEED: Card[] = (() => {
+  const t = Date.now();
+  const day = (n: number) => addDays(startOfDay(t), n);
+  return [
+    { id: "demo1", front: "se souvenir de", back: "помнить / вспоминать", tags: ["verbe", "mémoire"], createdAt: addDays(t, -10), reviewAt: day(0), rememberCount: 2, totalReviews: 5, lastReviewAt: addDays(t, -4), lastReviewResult: "remember" as const },
+    { id: "demo2", front: "apprendre par cœur", back: "выучить наизусть", tags: ["expression"], createdAt: addDays(t, -8), reviewAt: day(0), rememberCount: 0, totalReviews: 1, lastReviewAt: addDays(t, -1), lastReviewResult: "forget" as const },
+    { id: "demo3", front: "la répétition espacée", back: "интервальное повторение", tags: ["méthode"], createdAt: addDays(t, -15), reviewAt: day(-1), rememberCount: 1, totalReviews: 3, lastReviewAt: addDays(t, -5) },
+    { id: "demo4", front: "maîtriser", back: "освоить в совершенстве", tags: ["verbe"], createdAt: addDays(t, -5), reviewAt: day(-2), rememberCount: 0, totalReviews: 2 },
+    { id: "demo5", front: "le vocabulaire", back: "словарный запас", tags: ["nom"], createdAt: addDays(t, -20), reviewAt: day(4), rememberCount: 3, totalReviews: 7, lastReviewAt: addDays(t, -1) },
+    { id: "demo6", front: "progresser", back: "прогрессировать", tags: ["verbe"], createdAt: addDays(t, -12), reviewAt: day(25), rememberCount: 4, totalReviews: 9 },
+    { id: "demo7", front: "la grammaire", back: "грамматика", tags: ["nom", "base"], createdAt: addDays(t, -30), reviewAt: day(120), rememberCount: 5, totalReviews: 12 },
+    { id: "demo8", front: "réviser", back: "повторять, пересматривать", tags: ["verbe", "mémoire"], createdAt: addDays(t, -7), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
+  ];
+})();
+
+const DEMO_DAYS: string[] = Array.from({ length: 6 }, (_, i) => {
+  const d = new Date(addDays(Date.now(), -(6 - i)));
+  return d.toISOString().split("T")[0];
+});
+
+export function CardsProvider({ children, demo = false, userId }: { children: ReactNode; demo?: boolean; userId?: string }) {
+  const [cards, setCards] = useState<Card[]>(() => demo ? DEMO_SEED : []);
+  const [reviewedDays, setReviewedDays] = useState<string[]>(() => demo ? DEMO_DAYS : []);
+  const [deletedIds, setDeletedIds] = useState<string[]>([]);
+  const [ready, setReady] = useState(demo);
+
+  const pendingWrite = useRef(false);
+  const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cardsRef = useRef<Card[]>([]);
+  const daysRef = useRef<string[]>([]);
+  const deletedRef = useRef<string[]>([]);
+  const active = useRef(true);
+  const revision = useRef(0);
+  const syncing = useRef(false);
+  const accountSyncScope = useRef(createAccountSyncScope());
+
+  useEffect(() => { cardsRef.current = cards; }, [cards]);
+  useEffect(() => { daysRef.current = reviewedDays; }, [reviewedDays]);
+  useEffect(() => { deletedRef.current = deletedIds; }, [deletedIds]);
+  useEffect(() => () => {
+    active.current = false;
+    if (syncTimer.current) {
+      clearTimeout(syncTimer.current);
+      syncTimer.current = null;
+    }
+  }, []);
+
+  // Initial load: merge remote + local (skip in demo mode)
+  useEffect(() => {
+    const syncToken = beginAccountSync(accountSyncScope.current, userId);
+    const isCurrent = () => active.current && isCurrentAccountSync(accountSyncScope.current, syncToken);
+    active.current = true;
+    if (syncTimer.current) {
+      clearTimeout(syncTimer.current);
+      syncTimer.current = null;
+    }
+    pendingWrite.current = false;
+    revision.current = 0;
+    syncing.current = false;
+    cardsRef.current = demo ? DEMO_SEED : [];
+    daysRef.current = demo ? DEMO_DAYS : [];
+    deletedRef.current = [];
+    setCards(cardsRef.current);
+    setReviewedDays(daysRef.current);
+    setDeletedIds([]);
+    setReady(demo || !userId);
+    const cleanup = () => {
+      if (isCurrentAccountSync(accountSyncScope.current, syncToken)) {
+        beginAccountSync(accountSyncScope.current, undefined);
+        active.current = false;
+        if (syncTimer.current) clearTimeout(syncTimer.current);
+        syncTimer.current = null;
+        pendingWrite.current = false;
+      }
+    };
+    if (demo || !userId) return cleanup;
+    flushReviewEventQueue(userId).catch(() => {});
+    (async () => {
+      const local = loadLocal(userId);
+      const remote = await fetchRemote(userId);
+      if (!isCurrent()) return;
+
+      if (remote) {
+        const snapshot = mergeSnapshots(local, remote);
+        const { cards: merged, reviewedDays: mergedDays, deletedIds: allDeleted } = snapshot;
+
+        setCards(merged);
+        setReviewedDays(mergedDays);
+        setDeletedIds(allDeleted);
+        cardsRef.current = merged;
+        daysRef.current = mergedDays;
+        deletedRef.current = allDeleted;
+        saveLocal(merged, mergedDays, allDeleted, userId);
+
+        // Push back if anything on our side was missing from server
+        const needsPush = !sameSnapshots(snapshot, remote);
+        if (needsPush) {
+          pendingWrite.current = true;
+          try {
+            await pushRemote(merged, mergedDays, allDeleted, userId);
+            if (!isCurrent()) return;
+            if (revision.current === 0) pendingWrite.current = false;
+          } catch {
+            console.warn("Синхронизация карточек отложена до восстановления соединения");
+          }
+        }
+      } else {
+        const { cards: filtered } = mergeSnapshots(local, { cards: [], reviewedDays: [], deletedIds: [] });
+        setCards(filtered);
+        setReviewedDays(local.reviewedDays);
+        setDeletedIds(local.deletedIds);
+        cardsRef.current = filtered;
+        daysRef.current = local.reviewedDays;
+        deletedRef.current = local.deletedIds;
+        pendingWrite.current = local.cards.length > 0 || local.deletedIds.length > 0 || local.reviewedDays.length > 0;
+      }
+
+      if (isCurrent()) setReady(true);
+    })();
+    return cleanup;
+  }, [demo, userId]);
+
+  // Shared poll function (used by interval + visibilitychange)
+  const pollRef = useRef<() => Promise<void>>(async () => {});
+
+  // Background poll every 5s (skip in demo mode)
+  useEffect(() => {
+    if (demo || !userId || !ready) return;
+    const syncToken = { ...accountSyncScope.current };
+    const isCurrent = () => active.current && isCurrentAccountSync(accountSyncScope.current, syncToken);
+    const poll = async () => {
+      if (!isCurrent() || syncing.current || syncTimer.current) return;
+      syncing.current = true;
+      const startedAt = revision.current;
+      try {
+        if (pendingWrite.current) {
+          await pushRemote(cardsRef.current, daysRef.current, deletedRef.current, userId);
+          if (!isCurrent() || revision.current !== startedAt) return;
+          pendingWrite.current = false;
+        }
+        const remote = await fetchRemote(userId);
+        if (!remote || !isCurrent() || revision.current !== startedAt) return;
+        const snapshot = mergeSnapshots({
+          cards: cardsRef.current, reviewedDays: daysRef.current, deletedIds: deletedRef.current,
+        }, remote);
+        const { cards: merged, reviewedDays: mergedDays, deletedIds: allDeleted } = snapshot;
+        if (!sameCards(cardsRef.current, merged)) setCards(merged);
+        cardsRef.current = merged;
+        daysRef.current = mergedDays;
+        deletedRef.current = allDeleted;
+        setDeletedIds(allDeleted);
+        setReviewedDays(mergedDays);
+        saveLocal(merged, mergedDays, allDeleted, userId);
+        if (!sameSnapshots(snapshot, remote)) {
+          pendingWrite.current = true;
+          await pushRemote(merged, mergedDays, allDeleted, userId);
+          if (!isCurrent()) return;
+          if (revision.current === startedAt) pendingWrite.current = false;
+        }
+        if (isCurrent()) await flushReviewEventQueue(userId);
+      } catch {
+        console.warn("Синхронизация карточек отложена до восстановления соединения");
+      } finally {
+        if (isCurrent()) syncing.current = false;
+      }
+    };
+
+    pollRef.current = poll;
+    const id = setInterval(poll, POLL_INTERVAL_MS);
+    return () => { clearInterval(id); pollRef.current = async () => {}; };
+  }, [demo, userId, ready]);
+
+  // Sync immediately when browser tab becomes visible or window gains focus (skip in demo mode)
+  useEffect(() => {
+    if (demo) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") {
+        pollRef.current();
+      }
+    };
+    const onFocus = () => {
+      pollRef.current();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onFocus);
+    window.addEventListener("online", onFocus);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("online", onFocus);
+    };
+  }, []);
+
+  const scheduleSync = useCallback((c: Card[], d: string[], del: string[]) => {
+    cardsRef.current = c;
+    daysRef.current = d;
+    deletedRef.current = del;
+    if (demo) return;
+    saveLocal(c, d, del, userId);
+    revision.current++;
+    pendingWrite.current = true;
+    if (syncTimer.current) clearTimeout(syncTimer.current);
+    syncTimer.current = setTimeout(() => {
+      syncTimer.current = null;
+      void pollRef.current();
+    }, 800);
+  }, [demo, userId]);
+
+  const addBlankCard = useCallback((): Card => {
+    const now = Date.now();
+    const newCard: Card = {
+      id: now.toString(36) + Math.random().toString(36).slice(2, 8),
+      front: "",
+      back: "",
+      tags: [],
+      createdAt: now,
+      reviewAt: now,
+      rememberCount: 0,
+      updatedAt: now,
+    };
+    setCards(prev => {
+      const next = [newCard, ...prev];
+      scheduleSync(next, daysRef.current, deletedRef.current);
+      return next;
+    });
+    return newCard;
+  }, [scheduleSync]);
+
+  const updateCard = useCallback((id: string, updates: Partial<Card>) => {
+    setCards(prev => {
+      const next = prev.map(c => c.id === id ? { ...c, ...updates, updatedAt: Math.max(Date.now(), (c.updatedAt ?? 0) + 1) } : c);
+      scheduleSync(next, daysRef.current, deletedRef.current);
+      return next;
+    });
+  }, [scheduleSync]);
+
+  const deleteCard = useCallback((id: string) => {
+    setCards(prev => {
+      const next = prev.filter(c => c.id !== id);
+      const newDeleted = mergeDeletedIds(deletedRef.current, [id]);
+      setDeletedIds(newDeleted);
+      scheduleSync(next, daysRef.current, newDeleted);
+      return next;
+    });
+  }, [scheduleSync]);
+
+  const deleteManyCards = useCallback((ids: string[]) => {
+    if (ids.length === 0) return;
+    const deleteSet = new Set(ids);
+    const newDeleted = mergeDeletedIds(deletedRef.current, ids);
+    setDeletedIds(newDeleted);
+    setCards(prev => {
+      const next = prev.filter(c => !deleteSet.has(c.id));
+      scheduleSync(next, daysRef.current, newDeleted);
+      return next;
+    });
+  }, [scheduleSync]);
+
+  const recordReviewDay = useCallback(() => {
+    const today = new Date().toISOString().split("T")[0];
+    setReviewedDays(prev => {
+      if (prev.includes(today)) return prev;
+      const next = [...prev, today];
+      scheduleSync(cardsRef.current, next, deletedRef.current);
+      return next;
+    });
+  }, [scheduleSync]);
+
+  const recordReview = useCallback((id: string, patch: Partial<Card>) => {
+    const today = new Date().toISOString().split("T")[0];
+    setCards(prev => {
+      const previousCard = prev.find(c => c.id === id);
+       const nextCard = previousCard ? { ...previousCard, ...patch, updatedAt: Math.max(Date.now(), (previousCard.updatedAt ?? 0) + 1) } : undefined;
+      const next = prev.map(c => c.id === id ? nextCard! : c);
+      if (previousCard && nextCard && nextCard.lastReviewResult) {
+        const createdAt = Date.now();
+        const event: ReviewEvent = {
+          id: `${createdAt.toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
+          cardId: id,
+          result: nextCard.lastReviewResult,
+          device: "web",
+          before: scheduleSnapshot(previousCard),
+          after: scheduleSnapshot(nextCard),
+          clientCreatedAt: createdAt,
+        };
+        if (!demo) logReviewEvent(event, userId);
+      }
+      setReviewedDays(prevDays => {
+        const newDays = prevDays.includes(today) ? prevDays : [...prevDays, today];
+        scheduleSync(next, newDays, deletedRef.current);
+        return newDays;
+      });
+      return next;
+    });
+  }, [scheduleSync, userId, demo]);
+
+  const cardKey = (c: Card) =>
+    c.front.trim().toLowerCase() + "|||" + c.back.trim().toLowerCase();
+
+  const importCards = useCallback((incoming: Card[]): { added: number; merged: number } => {
+    const prev = cardsRef.current;
+    const existingMap = new Map(prev.map(c => [cardKey(c), c]));
+
+    let added = 0;
+    const toAdd: Card[] = [];
+    const updates = new Map<string, Partial<Card>>();
+
+    for (const inCard of incoming) {
+      const k = cardKey(inCard);
+      const existing = existingMap.get(k);
+
+      if (existing) {
+        const mergedTags = [...new Set([...existing.tags, ...inCard.tags])];
+        if (mergedTags.length > existing.tags.length) {
+          updates.set(existing.id, { tags: mergedTags });
+          // Later rows must merge into the accumulated tags, not the first row.
+          existingMap.set(k, { ...existing, tags: mergedTags });
+        }
+      } else {
+        toAdd.push(inCard);
+        existingMap.set(k, inCard);
+        added++;
+      }
+    }
+
+    setCards(prev => {
+      const applyTags = (c: Card): Card => updates.has(c.id)
+        ? { ...c, ...updates.get(c.id), updatedAt: Math.max(Date.now(), (c.updatedAt ?? 0) + 1) }
+        : c;
+      const next = [
+        ...toAdd.map(applyTags),
+        ...prev.map(applyTags),
+      ];
+      scheduleSync(next, daysRef.current, deletedRef.current);
+      return next;
+    });
+
+    // Count distinct cards whose tags changed, not duplicate spreadsheet rows.
+    return { added, merged: updates.size };
+  }, [scheduleSync]);
+
+  const deduplicateCards = useCallback((): number => {
+    const prev = cardsRef.current;
+    const seen = new Map<string, Card>();
+    const toDelete: string[] = [];
+
+    for (const card of prev) {
+      const k = cardKey(card);
+      const existing = seen.get(k);
+
+      if (!existing) {
+        seen.set(k, card);
+      } else {
+        const keepExisting =
+          existing.tags.length > card.tags.length ||
+          (existing.tags.length === card.tags.length &&
+            (existing.totalReviews ?? 0) >= (card.totalReviews ?? 0));
+
+        if (keepExisting) {
+          toDelete.push(card.id);
+        } else {
+          toDelete.push(existing.id);
+          seen.set(k, card);
+        }
+      }
+    }
+
+    if (toDelete.length > 0) {
+      const deleteSet = new Set(toDelete);
+      const newDeleted = mergeDeletedIds(deletedRef.current, toDelete);
+      setDeletedIds(newDeleted);
+      setCards(() => {
+        const next = prev.filter(c => !deleteSet.has(c.id));
+        scheduleSync(next, daysRef.current, newDeleted);
+        return next;
+      });
+    }
+
+    return toDelete.length;
+  }, [scheduleSync]);
+
+  return (
+    <CardsContext.Provider value={{ cards, reviewedDays, ready, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards }}>
+      {children}
+    </CardsContext.Provider>
+  );
+}
+
+export function useCards() {
+  const ctx = useContext(CardsContext);
+  if (!ctx) throw new Error("useCards must be used within CardsProvider");
+  return ctx;
+}
