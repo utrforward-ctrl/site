@@ -1,0 +1,36 @@
+name: build-web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm run build
+        env:
+          BASE_PATH: /
+          PORT: 3000
+          NODE_ENV: production
+          VITE_CLERK_PUBLISHABLE_KEY: "pk_test_aW1wcm92ZWQtbGlnZXItODMuY2xlcmsuYWNjb3VudHMuZGV2JA"
+      - name: publish dist
+        run: |
+          cd artifacts/web/dist/public
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "build"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/utrforward-ctrl/site.git" HEAD:dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
