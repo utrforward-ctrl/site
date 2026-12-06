@@ -59,6 +59,7 @@ const translations: Translations = {
   "btn.save": { ru: "Сохранить", en: "Save", es: "Guardar" },
   "nav.stats": { ru: "Статистика", en: "Statistics", es: "Estadísticas" },
   "nav.settings": { ru: "Настройки", en: "Settings", es: "Ajustes" },
+  "nav.home": { ru: "На главную", en: "Home", es: "Inicio" },
   "settings.title": { ru: "Настройки", en: "Settings", es: "Ajustes" },
   "settings.language": { ru: "Язык", en: "Language", es: "Idioma" },
   "settings.theme": { ru: "Тема", en: "Theme", es: "Tema" },

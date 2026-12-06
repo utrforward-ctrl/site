@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
-import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download } from "lucide-react";
+import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
 import { matchesCardSearch } from "@/lib/cardSearch";
@@ -84,15 +84,27 @@ export function Layout({ children, onSearch, searchQuery }: {
               <h1 className="text-2xl font-bold tracking-tight text-foreground" style={{ letterSpacing: "-0.04em" }}>{t("app.title")}</h1>
               <p className="text-xs text-muted-foreground mt-0.5 tracking-wide">{t("app.subtitle")}</p>
             </div>
-            <button
-              onClick={handleAdd}
-              className="w-10 h-10 rounded-2xl flex items-center justify-center transition-opacity hover:opacity-80 active:scale-95"
-              style={{ background: "var(--today)" }}
-              data-testid="fab-add"
-              title={t("btn.add")}
-            >
-              <Plus size={20} color="#fff" />
-            </button>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/landing"
+                className="flex items-center gap-1.5 h-10 px-3 rounded-2xl border border-border bg-card text-foreground text-sm font-medium transition-colors hover:bg-sidebar-accent active:scale-95"
+                data-testid="nav-home"
+                title={t("nav.home")}
+                aria-label={t("nav.home")}
+              >
+                <Home size={16} />
+                <span className="hidden md:inline">{t("nav.home")}</span>
+              </Link>
+              <button
+                onClick={handleAdd}
+                className="w-10 h-10 rounded-2xl flex items-center justify-center transition-opacity hover:opacity-80 active:scale-95"
+                style={{ background: "var(--today)" }}
+                data-testid="fab-add"
+                title={t("btn.add")}
+              >
+                <Plus size={20} color="#fff" />
+              </button>
+            </div>
           </div>
 
           {/* Stats bar */}

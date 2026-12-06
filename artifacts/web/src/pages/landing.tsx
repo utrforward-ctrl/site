@@ -1,4 +1,5 @@
 import { useLocation } from "wouter";
+import { Show } from "@clerk/react";
 import { useDemoMode } from "@/App";
 import {
   BookOpen, Repeat, Brain, ArrowRight, Smartphone, Monitor,
@@ -22,18 +23,28 @@ function NavBar() {
         <a href="#mobile" className="hover:text-foreground transition-colors">Мобильное</a>
       </nav>
       <div className="flex items-center gap-2">
-        <button
-          onClick={() => setLocation("/sign-in")}
-          className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-        >
-          Войти
-        </button>
-        <button
-          onClick={() => setLocation("/sign-up")}
-          className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
-        >
-          Начать бесплатно
-        </button>
+        <Show when="signed-in">
+          <button
+            onClick={() => setLocation("/")}
+            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+          >
+            Открыть приложение
+          </button>
+        </Show>
+        <Show when="signed-out">
+          <button
+            onClick={() => setLocation("/sign-in")}
+            className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Войти
+          </button>
+          <button
+            onClick={() => setLocation("/sign-up")}
+            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+          >
+            Начать бесплатно
+          </button>
+        </Show>
       </div>
     </header>
   );
