@@ -15,7 +15,7 @@ export function Layout({ children, onSearch, searchQuery }: {
 }) {
   const { t } = useT();
   const { theme } = useTheme();
-  const { cards, addBlankCard } = useCards();
+  const { cards, addBlankCard, plan, trialExpired, cardLimitBlocked } = useCards();
   const [location, navigate] = useLocation();
   const searchStr = useSearch();
   const urlQ = useMemo(() => new URLSearchParams(searchStr).get("q") ?? "", [searchStr]);
@@ -53,7 +53,14 @@ export function Layout({ children, onSearch, searchQuery }: {
     }
   };
 
+  const [limitNotice, setLimitNotice] = useState(false);
+
   const handleAdd = () => {
+    if (plan?.cardLimit != null && cards.length >= plan.cardLimit) {
+      setLimitNotice(true);
+      window.setTimeout(() => setLimitNotice(false), 4000);
+      return;
+    }
     const card = addBlankCard();
     navigate(`/session?deck=new&id=${card.id}`);
   };
@@ -71,6 +78,25 @@ export function Layout({ children, onSearch, searchQuery }: {
   }, [onSearch, isSession, currentSearch, navigate]);
 
   const deckActive = (deck: string) => isSession && currentSearch === deck;
+
+  if (trialExpired) {
+    return (
+      <div className={`h-full flex items-center justify-center bg-background ${theme} p-6`}>
+        <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8 text-center flex flex-col items-center gap-3">
+          <AlertCircle size={40} className="text-destructive" />
+          <h1 className="text-xl font-bold text-foreground">{t("plan.expired_title")}</h1>
+          <p className="text-sm text-muted-foreground leading-relaxed">{t("plan.expired_text")}</p>
+          <Link
+            href="/landing"
+            className="mt-2 inline-flex items-center gap-1.5 h-10 px-4 rounded-2xl border border-border bg-card text-foreground text-sm font-medium transition-colors hover:bg-sidebar-accent"
+          >
+            <Home size={16} />
+            {t("nav.home")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`h-full flex flex-col md:flex-row bg-background ${theme}`}>
@@ -115,6 +141,22 @@ export function Layout({ children, onSearch, searchQuery }: {
             <div className="w-px bg-border" />
             <StatCell icon={<AlertCircle size={13} />} label={t("stats.overdue")} value={overdueCount} color="text-foreground" accent={overdueCount > 0 ? "var(--overdue)" : undefined} />
           </div>
+
+          {plan?.plan === "free" && plan.cardLimit != null && (
+            <div className="mt-2 text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              {plan.trialDaysLeft != null && (
+                <span>{t("plan.trial_left").replace("{n}", String(plan.trialDaysLeft))}</span>
+              )}
+              <span className={cards.length >= plan.cardLimit ? "text-destructive font-medium" : ""}>
+                · {t("plan.cards_count").replace("{n}", String(cards.length)).replace("{m}", String(plan.cardLimit))}
+              </span>
+            </div>
+          )}
+          {(cardLimitBlocked || limitNotice) && plan?.cardLimit != null && (
+            <div className="mt-2 text-[11px] text-destructive bg-destructive/10 border border-destructive/30 rounded-xl px-3 py-2 leading-relaxed">
+              {t("plan.card_limit").replace("{n}", String(plan.cardLimit))}
+            </div>
+          )}
         </div>
 
         {/* Nav body — no scroll, fills remaining height */}

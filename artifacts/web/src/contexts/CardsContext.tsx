@@ -16,6 +16,9 @@ interface CardsContextType {
   recordReviewDay: () => void;
   importCards: (incoming: Card[]) => { added: number; merged: number };
   deduplicateCards: () => number;
+  plan: PlanInfo | null;
+  trialExpired: boolean;
+  cardLimitBlocked: boolean;
 }
 
 const CardsContext = createContext<CardsContextType | null>(null);
@@ -50,6 +53,18 @@ async function authHeaders(clientUserId?: string): Promise<Record<string, string
     ...(clientUserId ? { "X-Client-User-Id": clientUserId } : {}),
   };
 }
+
+export type PlanInfo = {
+  plan: string;
+  expired: boolean;
+  trialDaysLeft: number | null;
+  cardLimit: number | null;
+  audioLimit: number | null;
+};
+
+type RemoteFetch = { data: RemoteData | null; plan: PlanInfo | null; blocked: boolean };
+
+class CardLimitError extends Error {}
 
 type RemoteData = CardSnapshot<Card>;
 type ReviewResult = "remember" | "forget" | "manual";
@@ -119,20 +134,29 @@ function logReviewEvent(event: ReviewEvent, clientUserId?: string): void {
   });
 }
 
-async function fetchRemote(clientUserId?: string): Promise<RemoteData | null> {
+async function fetchRemote(clientUserId?: string): Promise<RemoteFetch> {
   try {
     const headers = await authHeaders(clientUserId);
     const res = await syncRequest(API_URL, { cache: "no-store", headers });
-    if (!res.ok) return null;
+    if (res.status === 403) {
+      let code: string | null = null;
+      try { code = ((await res.json()) as { code?: string })?.code ?? null; } catch { code = null; }
+      if (code === "TRIAL_EXPIRED") return { data: null, plan: null, blocked: true };
+    }
+    if (!res.ok) return { data: null, plan: null, blocked: false };
     const data = await res.json();
-    if (!Array.isArray(data.cards)) return null;
+    if (!Array.isArray(data.cards)) return { data: null, plan: null, blocked: false };
     return {
-      cards: data.cards as Card[],
-      reviewedDays: (data.reviewedDays as string[]) || [],
-      deletedIds: (data.deletedIds as string[]) || [],
+      data: {
+        cards: data.cards as Card[],
+        reviewedDays: (data.reviewedDays as string[]) || [],
+        deletedIds: (data.deletedIds as string[]) || [],
+      },
+      plan: (data.plan as PlanInfo) || null,
+      blocked: false,
     };
   } catch {
-    return null;
+    return { data: null, plan: null, blocked: false };
   }
 }
 
@@ -143,7 +167,34 @@ async function pushRemote(cards: Card[], reviewedDays: string[], deletedIds: str
       headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify({ cards, reviewedDays, deletedIds }),
     });
+    if (res.status === 403) {
+      let code: string | null = null;
+      try { code = ((await res.json()) as { code?: string })?.code ?? null; } catch { code = null; }
+      if (code === "CARD_LIMIT") throw new CardLimitError("Card limit reached");
+    }
     if (!res.ok) throw new Error(`Card sync HTTP ${res.status}`);
+}
+
+export async function requestAudioPlay(url: string): Promise<"ok" | "denied" | "unknown"> {
+  try {
+    const clean = url.split("?")[0];
+    const match = clean.match(/\/api\/audio\/([A-Za-z0-9._-]+)$/);
+    if (!match) return "unknown";
+    const token = _authTokenGetter ? await _authTokenGetter() : null;
+    if (!token) return "unknown";
+    const res = await syncRequest("/api/audio-play", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ filename: match[1] }),
+    });
+    if (res.ok) return "ok";
+    let code: string | null = null;
+    try { code = ((await res.json()) as { code?: string })?.code ?? null; } catch { code = null; }
+    if (code === "AUDIO_LIMIT" || code === "TRIAL_EXPIRED") return "denied";
+    return "unknown";
+  } catch {
+    return "unknown";
+  }
 }
 
 type LocalData = CardSnapshot<Card>;
@@ -192,6 +243,9 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   const [reviewedDays, setReviewedDays] = useState<string[]>(() => demo ? DEMO_DAYS : []);
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
   const [ready, setReady] = useState(demo);
+  const [plan, setPlan] = useState<PlanInfo | null>(null);
+  const [trialExpired, setTrialExpired] = useState(false);
+  const [cardLimitBlocked, setCardLimitBlocked] = useState(false);
 
   const pendingWrite = useRef(false);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -232,6 +286,9 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     setCards(cardsRef.current);
     setReviewedDays(daysRef.current);
     setDeletedIds([]);
+    setPlan(null);
+    setTrialExpired(false);
+    setCardLimitBlocked(false);
     setReady(demo || !userId);
     const cleanup = () => {
       if (isCurrentAccountSync(accountSyncScope.current, syncToken)) {
@@ -246,8 +303,15 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     flushReviewEventQueue(userId).catch(() => {});
     (async () => {
       const local = loadLocal(userId);
-      const remote = await fetchRemote(userId);
+      const remoteFetch = await fetchRemote(userId);
       if (!isCurrent()) return;
+      if (remoteFetch.blocked) {
+        setTrialExpired(true);
+        setReady(true);
+        return;
+      }
+      if (remoteFetch.plan) setPlan(remoteFetch.plan);
+      const remote = remoteFetch.data;
 
       if (remote) {
         const snapshot = mergeSnapshots(local, remote);
@@ -269,8 +333,13 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
             await pushRemote(merged, mergedDays, allDeleted, userId);
             if (!isCurrent()) return;
             if (revision.current === 0) pendingWrite.current = false;
-          } catch {
-            console.warn("Синхронизация карточек отложена до восстановления соединения");
+          } catch (err) {
+            if (err instanceof CardLimitError) {
+              pendingWrite.current = false;
+              setCardLimitBlocked(true);
+            } else {
+              console.warn("Синхронизация карточек отложена до восстановления соединения");
+            }
           }
         }
       } else {
@@ -307,7 +376,13 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
           if (!isCurrent() || revision.current !== startedAt) return;
           pendingWrite.current = false;
         }
-        const remote = await fetchRemote(userId);
+        const remoteFetch = await fetchRemote(userId);
+        if (remoteFetch.blocked) {
+          if (isCurrent()) setTrialExpired(true);
+          return;
+        }
+        if (remoteFetch.plan) setPlan(remoteFetch.plan);
+        const remote = remoteFetch.data;
         if (!remote || !isCurrent() || revision.current !== startedAt) return;
         const snapshot = mergeSnapshots({
           cards: cardsRef.current, reviewedDays: daysRef.current, deletedIds: deletedRef.current,
@@ -327,8 +402,13 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
           if (revision.current === startedAt) pendingWrite.current = false;
         }
         if (isCurrent()) await flushReviewEventQueue(userId);
-      } catch {
-        console.warn("Синхронизация карточек отложена до восстановления соединения");
+      } catch (err) {
+        if (err instanceof CardLimitError) {
+          pendingWrite.current = false;
+          setCardLimitBlocked(true);
+        } else {
+          console.warn("Синхронизация карточек отложена до восстановления соединения");
+        }
       } finally {
         if (isCurrent()) syncing.current = false;
       }
@@ -404,6 +484,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   }, [scheduleSync]);
 
   const deleteCard = useCallback((id: string) => {
+    setCardLimitBlocked(false);
     setCards(prev => {
       const next = prev.filter(c => c.id !== id);
       const newDeleted = mergeDeletedIds(deletedRef.current, [id]);
@@ -417,6 +498,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     if (ids.length === 0) return;
     const deleteSet = new Set(ids);
     const newDeleted = mergeDeletedIds(deletedRef.current, ids);
+    setCardLimitBlocked(false);
     setDeletedIds(newDeleted);
     setCards(prev => {
       const next = prev.filter(c => !deleteSet.has(c.id));
@@ -549,7 +631,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   }, [scheduleSync]);
 
   return (
-    <CardsContext.Provider value={{ cards, reviewedDays, ready, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards }}>
+    <CardsContext.Provider value={{ cards, reviewedDays, ready, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards, plan, trialExpired, cardLimitBlocked }}>
       {children}
     </CardsContext.Provider>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
+import { requestAudioPlay, useCards } from "@/contexts/CardsContext";
 
 type Part = { type: "text" | "url"; value: string };
 
@@ -77,7 +78,9 @@ export function LinkifiedText({
   onDeleteUrl?: (url: string) => void;
 }) {
   const { t } = useT();
+  const { plan } = useCards();
   const [playingUrl, setPlayingUrl] = useState<string | null>(null);
+  const [limitNotice, setLimitNotice] = useState(false);
   const [contextMenu, setContextMenu] = useState<ContextMenu | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -99,14 +102,28 @@ export function LinkifiedText({
       audioRef.current?.pause();
       audioRef.current = null;
       setPlayingUrl(null);
-    } else {
+      return;
+    }
+    const startPlay = () => {
       audioRef.current?.pause();
       const audio = new Audio(url);
       audio.play().catch(() => {});
       audio.onended = () => setPlayingUrl(null);
       audioRef.current = audio;
       setPlayingUrl(url);
+    };
+    if (plan?.plan === "free") {
+      requestAudioPlay(url).then((result) => {
+        if (result === "denied") {
+          setLimitNotice(true);
+          window.setTimeout(() => setLimitNotice(false), 4000);
+        } else {
+          startPlay();
+        }
+      });
+      return;
     }
+    startPlay();
   };
 
   const handleContextMenu = (e: React.MouseEvent, url: string) => {
@@ -167,6 +184,15 @@ export function LinkifiedText({
           </a>
         );
       })}
+
+      {limitNotice && (
+        <span
+          className="inline-flex items-center ml-2 px-2 py-0.5 rounded-full bg-destructive/10 border border-destructive/30 text-destructive"
+          style={{ fontSize: "0.55em", verticalAlign: "middle", lineHeight: 1.6 }}
+        >
+          {t("audio.limit")}
+        </span>
+      )}
 
       {contextMenu && (
         <div

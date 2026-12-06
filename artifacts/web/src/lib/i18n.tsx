@@ -136,6 +136,14 @@ const translations: Translations = {
   "audio.stop_recording": { ru: "Остановить запись", en: "Stop recording", es: "Detener grabación" },
   "audio.play": { ru: "Слушать", en: "Play", es: "Escuchar" },
   "audio.stop": { ru: "Стоп", en: "Stop", es: "Parar" },
+  "audio.limit": { ru: "Лимит прослушиваний на сегодня исчерпан. Повторите завтра.", en: "You have reached today's listening limit. Try again tomorrow.", es: "Has alcanzado el límite de escuchas de hoy. Inténtalo de nuevo mañana." },
+
+  // ── Планы и лимиты ──────────────────────────────────────────────────────────
+  "plan.trial_left": { ru: "Пробный период: {n} дн.", en: "Trial: {n} days left", es: "Prueba: quedan {n} días" },
+  "plan.cards_count": { ru: "Карточки: {n} из {m}", en: "Cards: {n} of {m}", es: "Tarjetas: {n} de {m}" },
+  "plan.card_limit": { ru: "Достигнут лимит бесплатного аккаунта ({n} карточек). Удалите лишние карточки, чтобы добавить новые.", en: "Free plan limit reached ({n} cards). Delete some cards to add new ones.", es: "Límite del plan gratuito alcanzado ({n} tarjetas). Elimina algunas tarjetas para añadir otras." },
+  "plan.expired_title": { ru: "Пробный период закончился", en: "Trial period has ended", es: "El período de prueba ha terminado" },
+  "plan.expired_text": { ru: "Доступ к приложению закрыт. Ваши карточки сохранены ещё 2 месяца и будут доступны после оплаты.", en: "Access is locked. Your cards are kept for 2 more months and will be available after payment.", es: "El acceso está bloqueado. Tus tarjetas se guardarán 2 meses más y estarán disponibles tras el pago." },
 
   // ── Custom deck ──────────────────────────────────────────────────────────
   "cdeck.title": { ru: "Пользовательская колода", en: "Custom Deck", es: "Baraja personalizada" },
