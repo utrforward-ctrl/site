@@ -93,6 +93,20 @@ async function syncRequest(url: string, init: RequestInit): Promise<Response> {
   }
 }
 
+/** Сервер может отдать карточки сжатыми (gzip). Обычно браузер распаковывает такой
+ * ответ сам, но некоторые антивирусы и прокси теряют пометку Content-Encoding, и тогда
+ * приходят сырые сжатые байты. Читаем оба варианта. */
+async function readJsonAnyEncoding(res: Response): Promise<any> {
+  const buf = await res.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  if (bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const text = await new Response(stream).text();
+    return JSON.parse(text);
+  }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
 async function pushReviewEvent(event: ReviewEvent, clientUserId?: string): Promise<void> {
   const headers = await authHeaders(clientUserId);
   const res = await syncRequest(REVIEW_EVENTS_URL, {
@@ -145,7 +159,7 @@ async function fetchRemote(clientUserId?: string, rev: number | null = null): Pr
       if (code === "TRIAL_EXPIRED") return { data: null, plan: null, blocked: true, unchanged: false, rev: null };
     }
     if (!res.ok) return { data: null, plan: null, blocked: false, unchanged: false, rev: null };
-    const data = await res.json();
+    const data = await readJsonAnyEncoding(res);
     if (data && data.unchanged === true) {
       return {
         data: null,
