@@ -62,7 +62,7 @@ export type PlanInfo = {
   audioLimit: number | null;
 };
 
-type RemoteFetch = { data: RemoteData | null; plan: PlanInfo | null; blocked: boolean };
+type RemoteFetch = { data: RemoteData | null; plan: PlanInfo | null; blocked: boolean; unchanged: boolean; rev: number | null };
 
 class CardLimitError extends Error {}
 
@@ -134,18 +134,28 @@ function logReviewEvent(event: ReviewEvent, clientUserId?: string): void {
   });
 }
 
-async function fetchRemote(clientUserId?: string): Promise<RemoteFetch> {
+async function fetchRemote(clientUserId?: string, rev: number | null = null): Promise<RemoteFetch> {
   try {
     const headers = await authHeaders(clientUserId);
-    const res = await syncRequest(API_URL, { cache: "no-store", headers });
+    const url = API_URL + (rev != null ? "?rev=" + rev : "");
+    const res = await syncRequest(url, { cache: "no-store", headers });
     if (res.status === 403) {
       let code: string | null = null;
       try { code = ((await res.json()) as { code?: string })?.code ?? null; } catch { code = null; }
-      if (code === "TRIAL_EXPIRED") return { data: null, plan: null, blocked: true };
+      if (code === "TRIAL_EXPIRED") return { data: null, plan: null, blocked: true, unchanged: false, rev: null };
     }
-    if (!res.ok) return { data: null, plan: null, blocked: false };
+    if (!res.ok) return { data: null, plan: null, blocked: false, unchanged: false, rev: null };
     const data = await res.json();
-    if (!Array.isArray(data.cards)) return { data: null, plan: null, blocked: false };
+    if (data && data.unchanged === true) {
+      return {
+        data: null,
+        plan: (data.plan as PlanInfo) || null,
+        blocked: false,
+        unchanged: true,
+        rev: typeof data.rev === "number" ? data.rev : null,
+      };
+    }
+    if (!Array.isArray(data.cards)) return { data: null, plan: null, blocked: false, unchanged: false, rev: null };
     return {
       data: {
         cards: data.cards as Card[],
@@ -154,25 +164,35 @@ async function fetchRemote(clientUserId?: string): Promise<RemoteFetch> {
       },
       plan: (data.plan as PlanInfo) || null,
       blocked: false,
+      unchanged: false,
+      rev: typeof data.rev === "number" ? data.rev : null,
     };
   } catch {
-    return { data: null, plan: null, blocked: false };
+    return { data: null, plan: null, blocked: false, unchanged: false, rev: null };
   }
 }
 
-async function pushRemote(cards: Card[], reviewedDays: string[], deletedIds: string[], clientUserId?: string): Promise<void> {
-    const headers = await authHeaders(clientUserId);
-    const res = await syncRequest(API_URL, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", ...headers },
-      body: JSON.stringify({ cards, reviewedDays, deletedIds }),
-    });
-    if (res.status === 403) {
-      let code: string | null = null;
-      try { code = ((await res.json()) as { code?: string })?.code ?? null; } catch { code = null; }
-      if (code === "CARD_LIMIT") throw new CardLimitError("Card limit reached");
-    }
-    if (!res.ok) throw new Error(`Card sync HTTP ${res.status}`);
+async function pushRemote(cards: Card[], reviewedDays: string[], deletedIds: string[], clientUserId?: string, baseRev: number | null = null): Promise<{ ok: boolean; rev: number | null; conflict: boolean }> {
+  if (baseRev == null) return { ok: false, rev: null, conflict: true };
+  const headers = await authHeaders(clientUserId);
+  const raw = JSON.stringify(cards) + "\n@@UCHEBNOE@@\n" + JSON.stringify({ reviewedDays, deletedIds });
+  const res = await syncRequest(API_URL, {
+    method: "PUT",
+    headers: { "Content-Type": "text/plain; charset=utf-8", "X-Base-Rev": String(baseRev), ...headers },
+    body: raw,
+  });
+  if (res.ok) {
+    let rev: number | null = null;
+    try { rev = ((await res.json()) as { rev?: number })?.rev ?? null; } catch { rev = null; }
+    return { ok: true, rev, conflict: false };
+  }
+  if (res.status === 409) return { ok: false, rev: null, conflict: true };
+  if (res.status === 403) {
+    let code: string | null = null;
+    try { code = ((await res.json()) as { code?: string })?.code ?? null; } catch { code = null; }
+    if (code === "CARD_LIMIT") throw new CardLimitError("Card limit reached");
+  }
+  throw new Error("Card sync HTTP " + res.status);
 }
 
 export async function requestAudioPlay(url: string): Promise<"ok" | "denied" | "unknown"> {
@@ -256,6 +276,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   const revision = useRef(0);
   const syncing = useRef(false);
   const accountSyncScope = useRef(createAccountSyncScope());
+  const lastRevRef = useRef<number | null>(null);
 
   useEffect(() => { cardsRef.current = cards; }, [cards]);
   useEffect(() => { daysRef.current = reviewedDays; }, [reviewedDays]);
@@ -280,6 +301,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     pendingWrite.current = false;
     revision.current = 0;
     syncing.current = false;
+    lastRevRef.current = null;
     cardsRef.current = demo ? DEMO_SEED : [];
     daysRef.current = demo ? DEMO_DAYS : [];
     deletedRef.current = [];
@@ -303,7 +325,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     flushReviewEventQueue(userId).catch(() => {});
     (async () => {
       const local = loadLocal(userId);
-      const remoteFetch = await fetchRemote(userId);
+      const remoteFetch = await fetchRemote(userId, null);
       if (!isCurrent()) return;
       if (remoteFetch.blocked) {
         setTrialExpired(true);
@@ -314,6 +336,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
       const remote = remoteFetch.data;
 
       if (remote) {
+        if (remoteFetch.rev != null) lastRevRef.current = remoteFetch.rev;
         const snapshot = mergeSnapshots(local, remote);
         const { cards: merged, reviewedDays: mergedDays, deletedIds: allDeleted } = snapshot;
 
@@ -329,16 +352,23 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
         const needsPush = !sameSnapshots(snapshot, remote);
         if (needsPush) {
           pendingWrite.current = true;
-          try {
-            await pushRemote(merged, mergedDays, allDeleted, userId);
-            if (!isCurrent()) return;
-            if (revision.current === 0) pendingWrite.current = false;
-          } catch (err) {
-            if (err instanceof CardLimitError) {
-              pendingWrite.current = false;
-              setCardLimitBlocked(true);
-            } else {
-              console.warn("Синхронизация карточек отложена до восстановления соединения");
+          if (lastRevRef.current != null) {
+            try {
+              const push = await pushRemote(merged, mergedDays, allDeleted, userId, lastRevRef.current);
+              if (!isCurrent()) return;
+              if (push.ok) {
+                pendingWrite.current = false;
+                if (push.rev != null) lastRevRef.current = push.rev;
+              } else if (push.conflict) {
+                lastRevRef.current = null;
+              }
+            } catch (err) {
+              if (err instanceof CardLimitError) {
+                pendingWrite.current = false;
+                setCardLimitBlocked(true);
+              } else {
+                console.warn("Синхронизация карточек отложена до восстановления соединения");
+              }
             }
           }
         }
@@ -369,37 +399,41 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     const poll = async () => {
       if (!isCurrent() || syncing.current || syncTimer.current) return;
       syncing.current = true;
-      const startedAt = revision.current;
       try {
-        if (pendingWrite.current) {
-          await pushRemote(cardsRef.current, daysRef.current, deletedRef.current, userId);
-          if (!isCurrent() || revision.current !== startedAt) return;
-          pendingWrite.current = false;
-        }
-        const remoteFetch = await fetchRemote(userId);
+        // 1) сначала получаем состояние сервера (лёгкий опрос по ревизии)
+        const remoteFetch = await fetchRemote(userId, lastRevRef.current);
+        if (!isCurrent()) return;
         if (remoteFetch.blocked) {
-          if (isCurrent()) setTrialExpired(true);
+          setTrialExpired(true);
           return;
         }
         if (remoteFetch.plan) setPlan(remoteFetch.plan);
-        const remote = remoteFetch.data;
-        if (!remote || !isCurrent() || revision.current !== startedAt) return;
-        const snapshot = mergeSnapshots({
-          cards: cardsRef.current, reviewedDays: daysRef.current, deletedIds: deletedRef.current,
-        }, remote);
-        const { cards: merged, reviewedDays: mergedDays, deletedIds: allDeleted } = snapshot;
-        if (!sameCards(cardsRef.current, merged)) setCards(merged);
-        cardsRef.current = merged;
-        daysRef.current = mergedDays;
-        deletedRef.current = allDeleted;
-        setDeletedIds(allDeleted);
-        setReviewedDays(mergedDays);
-        saveLocal(merged, mergedDays, allDeleted, userId);
-        if (!sameSnapshots(snapshot, remote)) {
-          pendingWrite.current = true;
-          await pushRemote(merged, mergedDays, allDeleted, userId);
+        if (!remoteFetch.unchanged && remoteFetch.data) {
+          const remote = remoteFetch.data;
+          if (remoteFetch.rev != null) lastRevRef.current = remoteFetch.rev;
+          const snapshot = mergeSnapshots({
+            cards: cardsRef.current, reviewedDays: daysRef.current, deletedIds: deletedRef.current,
+          }, remote);
+          const { cards: merged, reviewedDays: mergedDays, deletedIds: allDeleted } = snapshot;
+          if (!sameCards(cardsRef.current, merged)) setCards(merged);
+          cardsRef.current = merged;
+          daysRef.current = mergedDays;
+          deletedRef.current = allDeleted;
+          setDeletedIds(allDeleted);
+          setReviewedDays(mergedDays);
+          saveLocal(merged, mergedDays, allDeleted, userId);
+          if (!sameSnapshots(snapshot, remote)) pendingWrite.current = true;
+        }
+        // 2) затем отправляем свои изменения, если есть
+        if (pendingWrite.current && lastRevRef.current != null) {
+          const push = await pushRemote(cardsRef.current, daysRef.current, deletedRef.current, userId, lastRevRef.current);
           if (!isCurrent()) return;
-          if (revision.current === startedAt) pendingWrite.current = false;
+          if (push.ok) {
+            pendingWrite.current = false;
+            if (push.rev != null) lastRevRef.current = push.rev;
+          } else if (push.conflict) {
+            lastRevRef.current = null;
+          }
         }
         if (isCurrent()) await flushReviewEventQueue(userId);
       } catch (err) {
