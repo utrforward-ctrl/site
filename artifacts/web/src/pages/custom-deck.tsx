@@ -749,6 +749,9 @@ export default function CustomDeck() {
                   </button>
                 ) : (
                   <div className="flex items-center gap-2 flex-wrap">
+                    <span className="w-full text-xs font-medium text-red-600">
+                      {t("cdeck.delete_audio_warn")}
+                    </span>
                     <span className="text-xs text-muted-foreground">
                       → {filteredCards.length} {t("cdeck.deck_count")}
                     </span>

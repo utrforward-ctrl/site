@@ -173,6 +173,7 @@ const translations: Translations = {
   "cdeck.change_date_btn": { ru: "Применить к колоде", en: "Apply to deck", es: "Aplicar a la baraja" },
   "cdeck.delete_audio": { ru: "Удалить аудиофайлы", en: "Delete audio files", es: "Eliminar archivos de audio" },
   "cdeck.delete_audio_desc": { ru: "Удалить все аудиофайлы со всех карточек колоды", en: "Remove all audio files from all deck cards", es: "Eliminar todos los archivos de audio de la baraja" },
+  "cdeck.delete_audio_warn": { ru: "Вы уверены, что хотите удалить все аудиофайлы? Это действие нельзя отменить.", en: "Are you sure you want to remove all audio files? This action cannot be undone.", es: "¿Seguro que quieres eliminar todos los archivos de audio? Esta acción no se puede deshacer." },
   "cdeck.delete_audio_btn": { ru: "Удалить аудио", en: "Delete audio", es: "Eliminar audio" },
   "cdeck.add_audio": { ru: "Добавить аудиофайлы", en: "Add audio files", es: "Añadir archivos de audio" },
   "cdeck.add_audio_desc": { ru: "Записать аудио по одной карточке. Карточки без изменений можно пропустить.", en: "Record audio card by card. You can skip cards with no changes.", es: "Grabar audio tarjeta por tarjeta. Puedes omitir las que no necesiten cambios." },
