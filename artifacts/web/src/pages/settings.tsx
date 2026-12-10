@@ -1,6 +1,6 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth, useClerk } from "@clerk/react";
-import { useT } from "@/lib/i18n";
+import { useT, LANGUAGES, type Language } from "@/lib/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 import { clearCardsLocalCache, useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
@@ -160,17 +160,7 @@ export default function Settings() {
         <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("settings.title")}</h1>
 
         <SettingsBlock title={t("settings.language")}>
-          <div className="flex gap-2">
-            <ThemeBtn active={lang === "ru"} onClick={() => setLang("ru")}>
-              <Globe size={14} /> Русский
-            </ThemeBtn>
-            <ThemeBtn active={lang === "en"} onClick={() => setLang("en")}>
-              <Globe size={14} /> English
-            </ThemeBtn>
-            <ThemeBtn active={lang === "es"} onClick={() => setLang("es")}>
-              <Globe size={14} /> Español
-            </ThemeBtn>
-          </div>
+          <LanguageSelect lang={lang} setLang={setLang} />
         </SettingsBlock>
 
         <SettingsBlock title={t("settings.theme")}>
@@ -473,6 +463,52 @@ export default function Settings() {
         </SettingsBlock>
       </div>
     </Layout>
+  );
+}
+
+// Выпадающий выбор языка: кнопка с текущим языком открывает список всех 21.
+function LanguageSelect({ lang, setLang }: { lang: Language; setLang: (l: Language) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+
+  const current = LANGUAGES.find((l) => l.code === lang);
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-muted text-foreground text-sm font-medium hover:opacity-90 transition-opacity"
+      >
+        <Globe size={14} />
+        {current?.native ?? lang}
+        <span className="text-muted-foreground text-xs">▾</span>
+      </button>
+      {open && (
+        <div className="absolute left-0 z-50 mt-2 w-60 max-h-72 overflow-y-auto rounded-xl border border-border bg-card shadow-xl p-1.5">
+          {LANGUAGES.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              onClick={() => { setLang(l.code); setOpen(false); }}
+              className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                l.code === lang ? "bg-primary text-primary-foreground font-semibold" : "text-foreground hover:bg-muted"
+              }`}
+            >
+              {l.native}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 

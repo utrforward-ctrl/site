@@ -1,9 +1,39 @@
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
 
-type Language = "ru" | "en" | "es";
+export type Language =
+  | "es" | "en" | "pt" | "de" | "fr" | "ja" | "tr" | "ko" | "hi"
+  | "it" | "pl" | "uk" | "nl" | "ro" | "ru" | "ar" | "sh" | "el"
+  | "cs" | "sv" | "hu";
+
+// 21 язык в порядке страницы-двери; native — самоназвание языка на нём самом.
+export const LANGUAGES: { code: Language; native: string }[] = [
+  { code: "es", native: "Español" },
+  { code: "en", native: "English" },
+  { code: "pt", native: "Português" },
+  { code: "de", native: "Deutsch" },
+  { code: "fr", native: "Français" },
+  { code: "ja", native: "日本語" },
+  { code: "tr", native: "Türkçe" },
+  { code: "ko", native: "한국어" },
+  { code: "hi", native: "हिन्दी" },
+  { code: "it", native: "Italiano" },
+  { code: "pl", native: "Polski" },
+  { code: "uk", native: "Українська" },
+  { code: "nl", native: "Nederlands" },
+  { code: "ro", native: "Română" },
+  { code: "ru", native: "Русский" },
+  { code: "ar", native: "العربية" },
+  { code: "sh", native: "Srpskohrvatski" },
+  { code: "el", native: "Ελληνικά" },
+  { code: "cs", native: "Čeština" },
+  { code: "sv", native: "Svenska" },
+  { code: "hu", native: "Magyar" },
+];
+
+const LANGUAGE_CODES = new Set(LANGUAGES.map((l) => l.code));
 
 interface Translations {
-  [key: string]: { ru: string; en: string; es: string };
+  [key: string]: { ru: string; en: string; es: string } & Partial<Record<Language, string>>;
 }
 
 const translations: Translations = {
@@ -228,7 +258,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("uchebnoe_lang") as Language;
-    if (saved === "ru" || saved === "en" || saved === "es") setLang(saved);
+    if (LANGUAGE_CODES.has(saved)) setLang(saved);
   }, []);
 
   const handleSetLang = useCallback((l: Language) => {
@@ -237,7 +267,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback((key: string) => {
-    return translations[key]?.[lang] ?? key;
+    // Языки без готовых текстов (переводы добавим позже) показывают английский.
+    const entry = translations[key];
+    return entry?.[lang] ?? entry?.en ?? key;
   }, [lang]);
 
   return (

@@ -1,10 +1,10 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { ClerkProvider, Show, useAuth } from "@clerk/react";
 import { shadcn } from "@clerk/themes";
 import { Switch, Route, useLocation, Redirect, Router as WouterRouter } from "wouter";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CardsProvider, setAuthTokenGetter } from "@/contexts/CardsContext";
-import { LanguageProvider } from "@/lib/i18n";
+import { LanguageProvider, useT, type Language } from "@/lib/i18n";
 import Home from "@/pages/home";
 import Landing from "@/pages/landing";
 import Session from "@/pages/session";
@@ -14,6 +14,7 @@ import CustomDeck from "@/pages/custom-deck";
 import SignInPage from "@/pages/sign-in";
 import SignUpPage from "@/pages/sign-up";
 import NotFound from "@/pages/not-found";
+import DoorPage from "@/pages/door";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? "";
@@ -201,6 +202,36 @@ function CardsApp({ demo }: { demo: boolean }) {
 
 // ─── Clerk wrapper ────────────────────────────────────────────────────────────
 
+// ─── Door gate: страница-дверь при первом заходе ─────────────────────────────
+
+function DoorGate({ children }: { children: React.ReactNode }) {
+  const { setLang } = useT();
+  const { isLoaded, isSignedIn } = useAuth();
+  const [door, setDoor] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    setDoor(!localStorage.getItem("uchebnoe_door_done"));
+  }, []);
+
+  // Возвращающийся пользователь с живой сессией сразу попадает на главную.
+  useEffect(() => {
+    if (door && isLoaded && isSignedIn) {
+      localStorage.setItem("uchebnoe_door_done", "1");
+      setDoor(false);
+    }
+  }, [door, isLoaded, isSignedIn]);
+
+  const choose = useCallback((l: Language) => {
+    setLang(l);
+    localStorage.setItem("uchebnoe_door_done", "1");
+    setDoor(false);
+  }, [setLang]);
+
+  if (door === null) return null;
+  if (door) return <DoorPage onChoose={choose} />;
+  return <>{children}</>;
+}
+
 function ClerkWithRouter({ demo }: { demo: boolean }) {
   const [, setLocation] = useLocation();
 
@@ -218,7 +249,9 @@ function ClerkWithRouter({ demo }: { demo: boolean }) {
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
     >
-      <CardsApp demo={demo} />
+      <DoorGate>
+        <CardsApp demo={demo} />
+      </DoorGate>
     </ClerkProvider>
   );
 }
