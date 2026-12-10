@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import type { Language } from "@/lib/i18n";
 
 interface Props {
   value: string;
   onChange: (iso: string) => void;
-  lang: "ru" | "en" | "es";
+  lang: Language;
 }
 
 const MONTHS_RU = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
