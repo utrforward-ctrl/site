@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
 import type { Language } from "@/lib/i18n";
+import { MONTHS, DP_LABELS } from "@/lib/months";
 
 interface Props {
   value: string;
   onChange: (iso: string) => void;
   lang: Language;
 }
-
-const MONTHS_RU = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
-const MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const MONTHS_ES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 
 function daysInMonth(month: number, year: number): number {
   if (!month || !year) return 31;
@@ -23,7 +20,7 @@ function parseIso(iso: string): { d: string; m: string; y: string } {
 }
 
 export function DatePicker({ value, onChange, lang }: Props) {
-  const months = lang === "ru" ? MONTHS_RU : lang === "es" ? MONTHS_ES : MONTHS_EN;
+  const months = MONTHS[lang] ?? MONTHS.en;
   const { d: initD, m: initM, y: initY } = parseIso(value);
 
   const [day, setDay] = useState(initD);
@@ -67,10 +64,11 @@ export function DatePicker({ value, onChange, lang }: Props) {
 
   const inputCls = "px-2 py-2 rounded-xl border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary text-center";
   const selectCls = "px-2 py-2 rounded-xl border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer flex-1";
-  const dayLabel = lang === "ru" ? "День" : lang === "es" ? "Día" : "Day";
-  const monthLabel = lang === "ru" ? "Месяц" : lang === "es" ? "Mes" : "Month";
-  const yearLabel = lang === "ru" ? "Год" : lang === "es" ? "Año" : "Year";
-  const monthPlaceholder = lang === "ru" ? "— Месяц —" : lang === "es" ? "— Mes —" : "— Month —";
+  const dpLabels = DP_LABELS[lang] ?? DP_LABELS.en;
+  const dayLabel = dpLabels.day;
+  const monthLabel = dpLabels.month;
+  const yearLabel = dpLabels.year;
+  const monthPlaceholder = "— " + dpLabels.month + " —";
 
   return (
     <div className="flex gap-2 items-end flex-wrap">

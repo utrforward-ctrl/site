@@ -11,6 +11,7 @@ import { matchesCardSearch } from "@/lib/cardSearch";
 import { Layout } from "@/components/layout";
 import { extractAudioUrls, LinkifiedText, stripAudioUrls } from "@/components/LinkifiedText";
 import { AudioRecorder } from "@/components/AudioRecorder";
+import { getPresets, type Preset } from "@/lib/presets";
 
 async function uploadAudioFile(file: File): Promise<string> {
   const fd = new FormData();
@@ -84,35 +85,6 @@ import {
   X, Check, Clock, RotateCw, RotateCcw, ChevronLeft,
   Trash2, Tag, Film, CheckCircle, Paperclip,
 } from "lucide-react";
-
-type Preset = { label: string; sub: string; days?: number; months?: number };
-
-function getPresets(lang: string): Preset[] {
-  if (lang === "en") return [
-    { label: "Tomorrow", sub: "+1 day", days: 1 },
-    { label: "4 days", sub: "+4 d.", days: 4 },
-    { label: "25 days", sub: "+25 d.", days: 25 },
-    { label: "2 mo.", sub: "+2 mo.", months: 2 },
-    { label: "4 mo.", sub: "+4 mo.", months: 4 },
-    { label: "1 year", sub: "+1 yr", months: 12 },
-  ];
-  if (lang === "es") return [
-    { label: "Mañana", sub: "+1 día", days: 1 },
-    { label: "4 días", sub: "+4 d.", days: 4 },
-    { label: "25 días", sub: "+25 d.", days: 25 },
-    { label: "2 mes.", sub: "+2 mes.", months: 2 },
-    { label: "4 mes.", sub: "+4 mes.", months: 4 },
-    { label: "1 año", sub: "+1 año", months: 12 },
-  ];
-  return [
-    { label: "Завтра", sub: "+1 день", days: 1 },
-    { label: "4 дня", sub: "+4 дн.", days: 4 },
-    { label: "25 дней", sub: "+25 дн.", days: 25 },
-    { label: "2 мес.", sub: "+2 мес.", months: 2 },
-    { label: "4 мес.", sub: "+4 мес.", months: 4 },
-    { label: "Год", sub: "+1 год", months: 12 },
-  ];
-}
 
 function addMonths(ms: number, m: number) {
   const d = new Date(ms); d.setMonth(d.getMonth() + m); return d.getTime();
@@ -935,4 +907,3 @@ function SummaryRow({ label, value, color }: { label: string; value: number; col
     </div>
   );
 }
-
