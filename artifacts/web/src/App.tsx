@@ -15,6 +15,7 @@ import SignInPage from "@/pages/sign-in";
 import SignUpPage from "@/pages/sign-up";
 import NotFound from "@/pages/not-found";
 import DoorPage from "@/pages/door";
+import { CLERK_TITLES } from "@/lib/i18n-extra";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ?? "";
@@ -98,17 +99,18 @@ function DemoEntryPage() {
 // ─── Demo banner ─────────────────────────────────────────────────────────────
 
 function DemoBanner() {
+  const { t } = useT();
   const { exitDemo } = useDemoMode();
   const [, setLocation] = useLocation();
   return (
     <div className="flex shrink-0 items-center justify-center gap-2.5 py-2 px-4 bg-amber-500/10 border-b border-amber-500/20 text-amber-400 text-xs font-medium">
       <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
-      Демо-режим — данные не сохраняются
+      {t("demo.banner")}
       <button
         onClick={() => { exitDemo(); setLocation("/sign-up"); }}
         className="ml-1.5 px-2.5 py-0.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity"
       >
-        Создать аккаунт →
+        {t("demo.create_account")}
       </button>
     </div>
   );
@@ -233,7 +235,9 @@ function DoorGate({ children }: { children: React.ReactNode }) {
 }
 
 function ClerkWithRouter({ demo }: { demo: boolean }) {
+  const { lang } = useT();
   const [, setLocation] = useLocation();
+  const titles = CLERK_TITLES[lang] ?? CLERK_TITLES.ru;
 
   return (
     <ClerkProvider
@@ -243,8 +247,8 @@ function ClerkWithRouter({ demo }: { demo: boolean }) {
       signInUrl={`${basePath}/sign-in`}
       signUpUrl={`${basePath}/sign-up`}
       localization={{
-        signIn: { start: { title: "С возвращением", subtitle: "Войдите в свой аккаунт" } },
-        signUp: { start: { title: "Создать аккаунт", subtitle: "Начните учиться прямо сейчас" } },
+        signIn: { start: { title: titles.signInTitle, subtitle: titles.signInSubtitle } },
+        signUp: { start: { title: titles.signUpTitle, subtitle: titles.signUpSubtitle } },
       }}
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}

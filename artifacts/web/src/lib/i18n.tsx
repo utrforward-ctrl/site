@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
 
+import { EXTRA_TRANSLATIONS } from "./i18n-extra";
+
 export type Language =
   | "es" | "en" | "pt" | "de" | "fr" | "ja" | "tr" | "ko" | "hi"
   | "it" | "pl" | "uk" | "nl" | "ro" | "ru" | "ar" | "sh" | "el"
@@ -37,6 +39,10 @@ interface Translations {
 }
 
 const translations: Translations = {
+  // Ключи, добавленные вместе с переводом интерфейса на 21 язык.
+  "cdeck.has_audio": { ru: "✓ аудио", en: "✓ audio", es: "✓ audio" },
+  "demo.banner": { ru: "Демо-режим — данные не сохраняются", en: "Demo mode — data is not saved", es: "Modo demo — los datos no se guardan" },
+  "demo.create_account": { ru: "Создать аккаунт →", en: "Create account →", es: "Crear cuenta →" },
   "app.title": { ru: "Карточки", en: "Cards", es: "Tarjetas" },
   "app.subtitle": { ru: "Интервальное повторение", en: "Spaced Repetition", es: "Repetición espaciada" },
   "deck.today": { ru: "На сегодня", en: "Today", es: "Hoy" },
@@ -244,6 +250,15 @@ const translations: Translations = {
   "cdeck.done_scenario_set": { ru: "Сценарий установлен", en: "Scenario set", es: "Escenario establecido" },
   "cdeck.done_scenario_remove": { ru: "Сценарий убран", en: "Scenario removed", es: "Escenario quitado" },
 };
+
+// Подмешиваем дополнительные переводы (18 языков) в основной словарь.
+for (const [extraLang, dict] of Object.entries(EXTRA_TRANSLATIONS)) {
+  for (const [key, value] of Object.entries(dict)) {
+    const entry = translations[key] as Record<string, string> | undefined;
+    if (entry) entry[extraLang] = value;
+    else (translations as Record<string, Record<string, string>>)[key] = { ru: value, en: value, es: value, [extraLang]: value };
+  }
+}
 
 interface LanguageContextType {
   lang: Language;

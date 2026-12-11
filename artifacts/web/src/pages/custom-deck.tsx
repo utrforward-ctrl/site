@@ -156,7 +156,7 @@ function AddAudioView({
         <div className="flex items-center gap-2 pt-1">
           <AudioRecorder onRecorded={url => appendAudio("front", url)} />
           {hasAudio(card.front) && (
-            <span className="text-xs text-emerald-500">✓ аудио</span>
+            <span className="text-xs text-emerald-500">{t("cdeck.has_audio")}</span>
           )}
         </div>
       </div>
@@ -172,7 +172,7 @@ function AddAudioView({
         <div className="flex items-center gap-2 pt-1">
           <AudioRecorder onRecorded={url => appendAudio("back", url)} />
           {hasAudio(card.back) && (
-            <span className="text-xs text-emerald-500">✓ аудио</span>
+            <span className="text-xs text-emerald-500">{t("cdeck.has_audio")}</span>
           )}
         </div>
       </div>
