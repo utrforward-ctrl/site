@@ -12,6 +12,7 @@ import { Layout } from "@/components/layout";
 import { extractAudioUrls, LinkifiedText, stripAudioUrls } from "@/components/LinkifiedText";
 import { AudioRecorder } from "@/components/AudioRecorder";
 import { getPresets, type Preset } from "@/lib/presets";
+import { useMirror, setMirror } from "@/lib/mirror";
 
 async function uploadAudioFile(file: File): Promise<string> {
   const fd = new FormData();
@@ -23,16 +24,16 @@ async function uploadAudioFile(file: File): Promise<string> {
 }
 
 function removeAudioUrl(text: string, url: string): string {
-  const esc = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return text.replace(new RegExp(`\\s*${esc}\\s*`), " ").trim();
+  const esc = url.replace(/[.*+?^${}()|[\]\]/g, "\\$&");
+  return text.replace(new RegExp(`\\s*${esc}\\s*`, "g"), " ").trim();
 }
 
 function insertAudioUrl(current: string, url: string, name: string, selStart: number, selEnd: number): string {
   const inserted = name ? `${name} ${url}` : url;
   const before = current.slice(0, selStart);
   const after = current.slice(selEnd);
-  const prefix = before.length > 0 && !/[\n ]$/.test(before) ? " " : "";
-  const suffix = after.length > 0 && !/^[\n ]/.test(after) ? " " : "";
+  const prefix = before.length > 0 && !/[\\n ]$/.test(before) ? " " : "";
+  const suffix = after.length > 0 && !/^[\\n ]/.test(after) ? " " : "";
   return (before + prefix + inserted + suffix + after).slice(0, 3000);
 }
 
@@ -40,7 +41,7 @@ function updateTextPreservingAudio(current: string, nextText: string): string {
   const audioUrls = extractAudioUrls(current);
   const text = nextText.slice(0, 3000);
   if (audioUrls.length === 0) return text;
-  return [text, ...audioUrls].filter(Boolean).join("\n").slice(0, 3000);
+  return [text, ...audioUrls].filter(Boolean).join("\\n").slice(0, 3000);
 }
 
 function handleAudioPaste(
@@ -50,7 +51,7 @@ function handleAudioPaste(
 ) {
   const files = Array.from(e.clipboardData.files);
   const audioFile = files.find(f =>
-    f.type.startsWith("audio/") || /\.(mp3|ogg|wav|m4a|aac)$/i.test(f.name),
+    f.type.startsWith("audio/") || /\\.(mp3|ogg|wav|m4a|aac)$/i.test(f.name),
   );
   if (audioFile) {
     e.preventDefault();
@@ -66,7 +67,7 @@ function handleAudioPaste(
   const html = e.clipboardData.getData("text/html");
   if (!html) return;
   const match = html.match(
-    /<a[^>]+href=["']([^"']*\.(?:mp3|ogg|wav|m4a)[^"']*)["'][^>]*>([\s\S]*?)<\/a>/i,
+    /<a[^>]+href=["']([^"']*\\.(?:mp3|ogg|wav|m4a)[^"']*)["'][^>]*>([\\s\\S]*?)<\\/a>/i,
   );
   if (!match) return;
   const url = match[1].trim();
@@ -76,7 +77,7 @@ function handleAudioPaste(
   const ta = e.currentTarget;
   const s = ta.selectionStart ?? 0;
   const end = ta.selectionEnd ?? 0;
-  const inserted = linkText ? `${linkText} ${url}` : url;
+  const inserted = linkText ? (linkText + " " + url) : url;
   const next = (current.slice(0, s) + inserted + current.slice(end)).slice(0, 3000);
   onUpdate(next);
 }
@@ -181,6 +182,17 @@ export default function Session() {
   const isNewFlow = params.deck === "new";
   const isBrowseMode = params.deck === "search" || params.deck === "custom";
 
+  // Режим «зеркало»: карточки показываются наизнанку, решение не меняет расписание.
+  const mirror = useMirror();
+  const mirrorUsedRef = useRef(false);
+  const [blockedToast, setBlockedToast] = useState(false);
+  const blockedTimerRef = useRef<number | null>(null);
+  const showBlocked = useCallback(() => {
+    setBlockedToast(true);
+    if (blockedTimerRef.current) window.clearTimeout(blockedTimerRef.current);
+    blockedTimerRef.current = window.setTimeout(() => setBlockedToast(false), 3000);
+  }, []);
+
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [manualMode, setManualMode] = useState(false);
@@ -216,31 +228,35 @@ export default function Session() {
 
   const handleRemember = useCallback(() => {
     if (!card) return;
-    if (!isBrowseMode) {
+    if (mirror) mirrorUsedRef.current = true;
+    if (!isBrowseMode && !mirror) {
       const patch = applyRemember(card);
       recordReview(card.id, patch);
     }
     setSessionStats(s => ({ ...s, remember: s.remember + 1 }));
     goNext();
-  }, [card, isBrowseMode, recordReview, goNext]);
+  }, [card, isBrowseMode, mirror, recordReview, goNext]);
 
   const handleForget = useCallback(() => {
     if (!card) return;
-    if (!isBrowseMode) {
+    if (mirror) mirrorUsedRef.current = true;
+    if (!isBrowseMode && !mirror) {
       const patch = applyForget(card);
       recordReview(card.id, patch);
     }
     setSessionStats(s => ({ ...s, forget: s.forget + 1 }));
     goNext();
-  }, [card, isBrowseMode, recordReview, goNext]);
+  }, [card, isBrowseMode, mirror, recordReview, goNext]);
 
   const handleViewed = useCallback(() => {
+    if (mirror) mirrorUsedRef.current = true;
     setSessionStats(s => ({ ...s, viewed: s.viewed + 1 }));
     goNext();
-  }, [goNext]);
+  }, [mirror, goNext]);
 
   const handleManualSave = useCallback(() => {
     if (!card) return;
+    if (mirror) mirrorUsedRef.current = true;
     const patch = applyManual(card);
     recordReview(card.id, patch);
     setSessionStats(s => ({ ...s, manual: s.manual + 1 }));
@@ -251,7 +267,7 @@ export default function Session() {
     } else {
       goNext();
     }
-  }, [card, recordReview, isNewFlow, addBlankCard, navigate, goNext]);
+  }, [card, mirror, recordReview, isNewFlow, addBlankCard, navigate, goNext]);
 
   const handleDelete = useCallback(() => {
     if (!card) return;
@@ -291,16 +307,39 @@ export default function Session() {
     }
   }, [cards, done, sessionIds, index]);
 
+  // В «зеркале» создание карточек недоступно.
+  if (isNewFlow && mirror) {
+    return (
+      <Layout>
+        <div className="flex flex-col items-center justify-center h-full text-center px-6 py-16 gap-6">
+          <div className="w-16 h-16 rounded-full bg-amber-500/15 flex items-center justify-center">
+            <X size={32} className="text-amber-500" />
+          </div>
+          <p className="text-base font-semibold text-foreground max-w-sm leading-relaxed">{t("mirror.readonly_hint")}</p>
+          <button
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
+            data-testid="btn-back-home"
+          >
+            <ChevronLeft size={16} />
+            {t("review.back_home")}
+          </button>
+        </div>
+      </Layout>
+    );
+  }
+
   if (done || !card) {
     const reviewed = sessionStats.forget + sessionStats.remember + sessionStats.manual;
     const browseTotal = sessionStats.forget + sessionStats.remember + sessionStats.manual + sessionStats.viewed;
+    const summaryBrowse = isBrowseMode || mirror || mirrorUsedRef.current;
     return (
       <Layout>
         <div className="flex flex-col items-center justify-center h-full text-center px-6 py-16 gap-6">
           <div className="w-16 h-16 rounded-full bg-primary/15 flex items-center justify-center">
             <CheckCircle size={32} className="text-primary" />
           </div>
-          {isBrowseMode ? (
+          {summaryBrowse ? (
             <div>
               <h2 className="text-2xl font-bold text-foreground">{t("review.done")}</h2>
               <p className="text-muted-foreground mt-1 text-sm">
@@ -313,7 +352,7 @@ export default function Session() {
               <p className="text-muted-foreground mt-1 text-sm">{t("review.done_sub")}</p>
             </div>
           )}
-          {isBrowseMode ? (
+          {summaryBrowse ? (
             browseTotal > 0 && (
               <div className="rounded-2xl border border-border bg-card p-6 w-full max-w-xs space-y-2.5 shadow-sm">
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3">{t("review.session_stats")}</p>
@@ -363,6 +402,16 @@ export default function Session() {
               {label}{liveDeckCount !== null && <> · <span data-testid="live-deck-count">{liveDeckCount}</span></>}
             </p>
             <p className="text-xs text-muted-foreground">{t("review.session_progress")}: {index + 1} / {sessionIds.length}</p>
+            <button
+              onClick={() => setMirror(!mirror)}
+              className={mirror
+                ? "mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border bg-primary/15 border-primary/40 text-primary"
+                : "mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border bg-muted border-border text-muted-foreground hover:text-foreground transition-colors"}
+              data-testid="session-mode-badge"
+              title={t("settings.mode")}
+            >
+              {mirror ? t("settings.mode_mirror") : t("settings.mode_normal")}
+            </button>
           </div>
           {isNewFlow ? (
             <button
@@ -381,6 +430,8 @@ export default function Session() {
                 {t("btn.delete")}
               </button>
             </div>
+          ) : mirror ? (
+            <div className="w-9 h-9" />
           ) : (
             <button
               onClick={() => setConfirmDelete(true)}
@@ -403,12 +454,14 @@ export default function Session() {
         {/* Card area */}
         <div className="flex-1 overflow-y-auto px-4 py-5">
           {!flipped ? (
-            <FrontCard card={card} isNew={isNewFlow} onFlip={() => setFlipped(true)} onUpdate={updateCard} />
+            <FrontCard card={card} isNew={isNewFlow} mirror={mirror} onBlocked={showBlocked} onFlip={() => setFlipped(true)} onUpdate={updateCard} />
           ) : (
             <BackCard
               card={card}
               isNew={isNewFlow}
+              mirror={mirror}
               manualMode={manualMode}
+              onBlocked={showBlocked}
               onFlipBack={() => setFlipped(false)}
               onUpdate={updateCard}
             />
@@ -453,7 +506,7 @@ export default function Session() {
                 />
                 <SrsBtn
                   label={t("review.remember")}
-                  sub={scheduleLabel(card.rememberCount ?? 0)}
+                  sub={mirror ? undefined : scheduleLabel(card.rememberCount ?? 0)}
                   color="hsl(var(--primary))"
                   bgAlpha="18"
                   borderAlpha="55"
@@ -484,7 +537,7 @@ export default function Session() {
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
                 <button
-                  onClick={isBrowseMode ? handleViewed : goNext}
+                  onClick={isBrowseMode || mirror ? handleViewed : goNext}
                   className="flex-1 py-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center gap-1.5"
                   data-testid="btn-skip"
                 >
@@ -495,17 +548,28 @@ export default function Session() {
             </div>
           )}
         </div>
+
+        {/* Mirror: подсказка при попытке редактирования */}
+        {blockedToast && (
+          <div
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-sm text-center shadow-lg max-w-[90vw]"
+            data-testid="mirror-blocked-toast"
+          >
+            {t("mirror.readonly_hint")}
+          </div>
+        )}
       </div>
     </Layout>
   );
 }
 
-function FrontCard({ card, isNew, onFlip, onUpdate }: {
-  card: Card; isNew: boolean; onFlip: () => void; onUpdate: (id: string, p: Partial<Card>) => void;
+function FrontCard({ card, isNew, mirror, onBlocked, onFlip, onUpdate }: {
+  card: Card; isNew: boolean; mirror: boolean; onBlocked: () => void; onFlip: () => void; onUpdate: (id: string, p: Partial<Card>) => void;
 }) {
   const { t, lang } = useT();
   const [editing, setEditing] = useState(true);
   const audioUrls = extractAudioUrls(card.front);
+  const mirrorText = mirror ? card.back : card.front;
 
   useEffect(() => { setEditing(true); }, [card.id]);
 
@@ -521,7 +585,22 @@ function FrontCard({ card, isNew, onFlip, onUpdate }: {
 
       {/* Front text */}
       <div className="flex-1 flex flex-col items-center justify-center py-6 gap-1">
-        {editing ? (
+        {mirror ? (
+          <div
+            onClick={onBlocked}
+            className="w-full text-center text-2xl font-semibold text-foreground leading-snug cursor-pointer min-h-[4.5rem] flex items-center justify-center whitespace-pre-wrap break-words"
+            style={{ letterSpacing: "-0.02em" }}
+            data-testid="input-front"
+          >
+            {mirrorText ? (
+              <LinkifiedText text={mirrorText} />
+            ) : (
+              <span className="text-muted-foreground/50 font-normal text-xl italic">
+                {t("card.tap_front")}
+              </span>
+            )}
+          </div>
+        ) : editing ? (
           <>
             <textarea
               value={stripAudioUrls(card.front)}
@@ -569,13 +648,13 @@ function FrontCard({ card, isNew, onFlip, onUpdate }: {
       {/* Tags */}
       <div className="space-y-1">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide px-0.5">{t("review.tags_label")}</p>
-        <TagsEditor card={card} onUpdate={onUpdate} />
+        <TagsEditor card={card} onUpdate={onUpdate} readOnly={mirror} onBlocked={onBlocked} />
       </div>
 
       {/* Scenario */}
       <div className="space-y-1">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide px-0.5">{t("review.scenario_label")}</p>
-        <ScenarioEditor card={card} onUpdate={onUpdate} />
+        <ScenarioEditor card={card} onUpdate={onUpdate} readOnly={mirror} onBlocked={onBlocked} />
       </div>
 
       {/* Flip button */}
@@ -591,19 +670,20 @@ function FrontCard({ card, isNew, onFlip, onUpdate }: {
   );
 }
 
-function BackCard({ card, isNew, manualMode, onFlipBack, onUpdate }: {
-  card: Card; isNew: boolean; manualMode: boolean;
-  onFlipBack: () => void; onUpdate: (id: string, p: Partial<Card>) => void;
+function BackCard({ card, isNew, mirror, manualMode, onBlocked, onFlipBack, onUpdate }: {
+  card: Card; isNew: boolean; mirror: boolean; manualMode: boolean;
+  onBlocked: () => void; onFlipBack: () => void; onUpdate: (id: string, p: Partial<Card>) => void;
 }) {
   const { t, lang } = useT();
   const [editingBack, setEditingBack] = useState(true);
   const audioUrls = extractAudioUrls(card.back);
+  const mirrorText = mirror ? card.front : card.back;
   const [reviewAt, setReviewAt] = useState(() => Math.max(card.reviewAt, Date.now()));
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = async (file: File) => {
-    if (!file.type.startsWith("audio/") && !/\.(mp3|ogg|wav|m4a|aac)$/i.test(file.name)) return;
+    if (!file.type.startsWith("audio/") && !/\\.(mp3|ogg|wav|m4a|aac)$/i.test(file.name)) return;
     setUploading(true);
     try {
       const url = await uploadAudioFile(file);
@@ -657,24 +737,28 @@ function BackCard({ card, isNew, manualMode, onFlipBack, onUpdate }: {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac"
-            className="hidden"
-            onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f); e.target.value = ""; }}
-          />
-          <AudioRecorder onRecorded={url => onUpdate(card.id, { back: insertAudioUrl(card.back, url, "", card.back.length, card.back.length) })} />
-          <button
-            onClick={() => fileInputRef.current?.click()}
-            disabled={uploading}
-            title={t("review.attach_audio")}
-            className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center hover:opacity-80 transition-opacity disabled:opacity-40"
-          >
-            {uploading
-              ? <div className="w-3.5 h-3.5 border-2 border-muted-foreground/40 border-t-foreground rounded-full animate-spin" />
-              : <Paperclip size={14} className="text-foreground" />}
-          </button>
+          {!mirror && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac"
+                className="hidden"
+                onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f); e.target.value = ""; }}
+              />
+              <AudioRecorder onRecorded={url => onUpdate(card.id, { back: insertAudioUrl(card.back, url, "", card.back.length, card.back.length) })} />
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+                title={t("review.attach_audio")}
+                className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center hover:opacity-80 transition-opacity disabled:opacity-40"
+              >
+                {uploading
+                  ? <div className="w-3.5 h-3.5 border-2 border-muted-foreground/40 border-t-foreground rounded-full animate-spin" />
+                  : <Paperclip size={14} className="text-foreground" />}
+              </button>
+            </>
+          )}
           <button
             onClick={onFlipBack}
             className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center hover:opacity-80 transition-opacity"
@@ -687,7 +771,21 @@ function BackCard({ card, isNew, manualMode, onFlipBack, onUpdate }: {
 
       {/* Back text */}
       <div className="px-5 py-4 flex flex-col items-center justify-center min-h-24 gap-1">
-        {editingBack ? (
+        {mirror ? (
+          <div
+            onClick={onBlocked}
+            className="w-full text-center text-lg font-medium text-foreground leading-snug cursor-pointer min-h-[4rem] flex items-center justify-center whitespace-pre-wrap break-words px-5"
+            data-testid="input-back"
+          >
+            {mirrorText ? (
+              <LinkifiedText text={mirrorText} />
+            ) : (
+              <span className="text-muted-foreground/50 font-normal italic">
+                {t("card.tap_back")}
+              </span>
+            )}
+          </div>
+        ) : editingBack ? (
           <>
             <textarea
               value={stripAudioUrls(card.back)}
@@ -780,19 +878,19 @@ function BackCard({ card, isNew, manualMode, onFlipBack, onUpdate }: {
       {/* Tags */}
       <div className="px-5 py-3 space-y-1">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("review.tags_label")}</p>
-        <TagsEditor card={card} onUpdate={onUpdate} />
+        <TagsEditor card={card} onUpdate={onUpdate} readOnly={mirror} onBlocked={onBlocked} />
       </div>
       <div className="h-px bg-border mx-5" />
       {/* Scenario */}
       <div className="px-5 py-3 space-y-1">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t("review.scenario_label")}</p>
-        <ScenarioEditor card={card} onUpdate={onUpdate} />
+        <ScenarioEditor card={card} onUpdate={onUpdate} readOnly={mirror} onBlocked={onBlocked} />
       </div>
     </div>
   );
 }
 
-function ScenarioEditor({ card, onUpdate }: { card: Card; onUpdate: (id: string, p: Partial<Card>) => void }) {
+function ScenarioEditor({ card, onUpdate, readOnly, onBlocked }: { card: Card; onUpdate: (id: string, p: Partial<Card>) => void; readOnly?: boolean; onBlocked?: () => void }) {
   const { t } = useT();
   const [editing, setEditing] = useState(false);
   const [raw, setRaw] = useState(card.scenario ?? "");
@@ -820,7 +918,11 @@ function ScenarioEditor({ card, onUpdate }: { card: Card; onUpdate: (id: string,
 
   return (
     <button
-      onClick={() => { setRaw(card.scenario ?? ""); setEditing(true); }}
+      onClick={() => {
+        if (readOnly) { onBlocked?.(); return; }
+        setRaw(card.scenario ?? "");
+        setEditing(true);
+      }}
       className="flex flex-wrap gap-1.5 min-h-[1.5rem] w-full text-left"
     >
       {card.scenario ? (
@@ -834,7 +936,7 @@ function ScenarioEditor({ card, onUpdate }: { card: Card; onUpdate: (id: string,
   );
 }
 
-function TagsEditor({ card, onUpdate }: { card: Card; onUpdate: (id: string, p: Partial<Card>) => void }) {
+function TagsEditor({ card, onUpdate, readOnly, onBlocked }: { card: Card; onUpdate: (id: string, p: Partial<Card>) => void; readOnly?: boolean; onBlocked?: () => void }) {
   const { t } = useT();
   const [editing, setEditing] = useState(false);
   const [raw, setRaw] = useState(card.tags.join(", "));
@@ -863,7 +965,14 @@ function TagsEditor({ card, onUpdate }: { card: Card; onUpdate: (id: string, p: 
   }
 
   return (
-    <button onClick={() => { setRaw(card.tags.join(", ")); setEditing(true); }} className="flex flex-wrap gap-1.5 min-h-[1.5rem] w-full text-left">
+    <button
+      onClick={() => {
+        if (readOnly) { onBlocked?.(); return; }
+        setRaw(card.tags.join(", "));
+        setEditing(true);
+      }}
+      className="flex flex-wrap gap-1.5 min-h-[1.5rem] w-full text-left"
+    >
       {card.tags.length > 0 ? (
         card.tags.map(tag => (
           <span key={tag} className="px-2 py-0.5 rounded-full bg-muted text-xs text-muted-foreground">{tag}</span>
