@@ -24,7 +24,7 @@ async function uploadAudioFile(file: File): Promise<string> {
 }
 
 function removeAudioUrl(text: string, url: string): string {
-  const esc = url.replace(/[.*+?^${}()|[\]\]/g, "\\$&");
+  const esc = url.replace(/[.*+?^${}()|[\\]\]/g, "\\$&");
   return text.replace(new RegExp(`\\s*${esc}\\s*`, "g"), " ").trim();
 }
 
