@@ -6,6 +6,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Espelho",
     "mirror.readonly_hint": "Neste modo não é possível editar os dados do cartão. Mude para o modo normal.",
+    "mirror.badge_hint": "Neste modo, os botões «Lembrei» e «Esqueci» não alteram a data da próxima revisão do cartão.",
   },
   de: {
     "settings.mode": "Arbeitsmodus",
@@ -13,6 +14,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Spiegel",
     "mirror.readonly_hint": "In diesem Modus können Kartendaten nicht bearbeitet werden. Wechsle in den normalen Modus.",
+    "mirror.badge_hint": "In diesem Modus ändern die Schaltflächen «Gewusst» und «Vergessen» das Datum der nächsten Wiederholung der Karte nicht.",
   },
   fr: {
     "settings.mode": "Mode de travail",
@@ -20,6 +22,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Miroir",
     "mirror.readonly_hint": "Dans ce mode, impossible de modifier les données de la carte. Passe en mode normal.",
+    "mirror.badge_hint": "Dans ce mode, les boutons « Su » et « Oublié » ne modifient pas la date du prochain examen de la carte.",
   },
   ja: {
     "settings.mode": "作業モード",
@@ -27,6 +30,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "通常",
     "settings.mode_mirror": "ミラー",
     "mirror.readonly_hint": "このモードではカードの内容を編集できません。通常モードに切り替えてください。",
+    "mirror.badge_hint": "このモードでは、「覚えている」と「忘れた」ボタンはカードの次回復習日を変更しません。",
   },
   tr: {
     "settings.mode": "Çalışma modu",
@@ -34,6 +38,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Ayna",
     "mirror.readonly_hint": "Bu modda kart verileri değiştirilemez. Normal moda geçin.",
+    "mirror.badge_hint": "Bu modda «Hatırlıyorum» ve «Hatırlamıyorum» düğmeleri kartın bir sonraki tekrar tarihini değiştirmez.",
   },
   ko: {
     "settings.mode": "작업 모드",
@@ -41,6 +46,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "일반",
     "settings.mode_mirror": "미러",
     "mirror.readonly_hint": "이 모드에서는 카드 내용을 편집할 수 없습니다. 일반 모드로 전환하세요.",
+    "mirror.badge_hint": "이 모드에서는 '기억함'과 '기억 안 남' 버튼이 카드의 다음 복습 날짜를 변경하지 않습니다.",
   },
   hi: {
     "settings.mode": "कार्य मोड",
@@ -48,6 +54,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "सामान्य",
     "settings.mode_mirror": "मिरर",
     "mirror.readonly_hint": "इस मोड में कार्ड का डेटा बदला नहीं जा सकता। सामान्य मोड पर जाएँ।",
+    "mirror.badge_hint": "इस मोड में «याद है» और «भूल गया» बटन कार्ड की अगली दोहराव तारीख़ नहीं बदलते।",
   },
   it: {
     "settings.mode": "Modalità di lavoro",
@@ -55,6 +62,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normale",
     "settings.mode_mirror": "Specchio",
     "mirror.readonly_hint": "In questa modalità non è possibile modificare i dati della scheda. Passa alla modalità normale.",
+    "mirror.badge_hint": "In questa modalità, i pulsanti «Ricordata» e «Dimenticata» non modificano la data della prossima ripassata della scheda.",
   },
   pl: {
     "settings.mode": "Tryb pracy",
@@ -62,6 +70,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Zwykły",
     "settings.mode_mirror": "Lustro",
     "mirror.readonly_hint": "W tym trybie nie można zmieniać danych karty. Przełącz się na tryb zwykły.",
+    "mirror.badge_hint": "W tym trybie przyciski «Pamiętam» i «Nie pamiętam» nie zmieniają daty następnej powtórki karty.",
   },
   uk: {
     "settings.mode": "Режим роботи",
@@ -69,6 +78,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Звичайний",
     "settings.mode_mirror": "Дзеркало",
     "mirror.readonly_hint": "У цьому режимі не можна вносити дані в картку. Перейдіть у звичайний режим.",
+    "mirror.badge_hint": "У цьому режимі кнопки «Пам'ятаю» і «Забув» не змінюють дату наступного показу картки.",
   },
   nl: {
     "settings.mode": "Werkmodus",
@@ -76,6 +86,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normaal",
     "settings.mode_mirror": "Spiegel",
     "mirror.readonly_hint": "In deze modus kun je kaartgegevens niet bewerken. Schakel over naar de normale modus.",
+    "mirror.badge_hint": "In deze modus veranderen de knoppen «Geweten» en «Vergeten» de datum van de volgende herhaling van de kaart niet.",
   },
   ro: {
     "settings.mode": "Mod de lucru",
@@ -83,6 +94,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Oglindă",
     "mirror.readonly_hint": "În acest mod nu se pot modifica datele cardului. Treci la modul normal.",
+    "mirror.badge_hint": "În acest mod, butoanele «Îmi amintesc» și «Am uitat» nu schimbă data următoarei repetări a cardului.",
   },
   ar: {
     "settings.mode": "وضع العمل",
@@ -90,6 +102,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "عادي",
     "settings.mode_mirror": "مرآة",
     "mirror.readonly_hint": "لا يمكن تعديل بيانات البطاقة في هذا الوضع. بدّل إلى الوضع العادي.",
+    "mirror.badge_hint": "في هذا الوضع، لا يغيّر زرا «أتذكر» و«نسيت» تاريخ المراجعة التالية للبطاقة.",
   },
   sh: {
     "settings.mode": "Režim rada",
@@ -97,6 +110,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Uobičajen",
     "settings.mode_mirror": "Ogledalo",
     "mirror.readonly_hint": "U ovom režimu ne možete menjati podatke kartice. Prebacite se na uobičajeni režim.",
+    "mirror.badge_hint": "U ovom režimu, dugmad «Pamtim» i «Zaboravio/la sam» ne menjaju datum sledećeg ponavljanja kartice.",
   },
   el: {
     "settings.mode": "Λειτουργία εργασίας",
@@ -104,6 +118,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Κανονική",
     "settings.mode_mirror": "Καθρέφτης",
     "mirror.readonly_hint": "Σε αυτή τη λειτουργία δεν μπορείτε να αλλάξετε τα δεδομένα της κάρτας. Εναλλαξτέ στην κανονική λειτουργία.",
+    "mirror.badge_hint": "Σε αυτή τη λειτουργία, τα κουμπιά «Θυμάμαι» και «Ξέχασα» δεν αλλάζουν την ημερομηνία της επόμενης επανάληψης της κάρτας.",
   },
   cs: {
     "settings.mode": "Pracovní režim",
@@ -111,6 +126,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normální",
     "settings.mode_mirror": "Zrcadlo",
     "mirror.readonly_hint": "V tomto režimu nelze upravovat data karty. Přepněte do normálního režimu.",
+    "mirror.badge_hint": "V tomto režimu tlačítka «Pamatuji si» a «Zapomněl jsem» nemění datum dalšího opakování karty.",
   },
   sv: {
     "settings.mode": "Arbetsläge",
@@ -118,6 +134,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normalt",
     "settings.mode_mirror": "Spegel",
     "mirror.readonly_hint": "I det här läget kan du inte ändra kortdata. Växla till normalläget.",
+    "mirror.badge_hint": "I det här läget ändrar knapparna «Kom ihåg» och «Glömde» inte kortets nästa repetitionsdatum.",
   },
   hu: {
     "settings.mode": "Munkamód",
@@ -125,5 +142,6 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Normál",
     "settings.mode_mirror": "Tükör",
     "mirror.readonly_hint": "Ebben az módban nem módosíthatók a kártya adatai. Váltson normál módra.",
+    "mirror.badge_hint": "Ebben a módban az «Emlékszem» és a «Nem emlékszem» gombok nem változtatják meg a kártya következő ismétlésének dátumát.",
   },
 };

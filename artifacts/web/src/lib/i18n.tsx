@@ -48,6 +48,7 @@ const translations: Translations = {
   "settings.mode_normal": { ru: "Обычный", en: "Normal", es: "Normal" },
   "settings.mode_mirror": { ru: "Зеркало", en: "Mirror", es: "Espejo" },
   "mirror.readonly_hint": { ru: "В этом режиме нельзя вносить данные в карточку. Переключитесь в обычный режим.", en: "In this mode you cannot edit card content. Switch to normal mode.", es: "En este modo no se pueden modificar los datos de la tarjeta. Cambia al modo normal." },
+  "mirror.badge_hint": { ru: "В этом режиме кнопки «Помню» и «Не помню» не изменяют дату следующего показа карточки.", en: "In this mode, the \"Remember\" and \"Forgot\" buttons do not change the card's next review date.", es: "En este modo, los botones «Recuerdo» y «Olvidé» no cambian la fecha del próximo repaso de la tarjeta." },
 
   "demo.banner": { ru: "Демо-режим — данные не сохраняются", en: "Demo mode — data is not saved", es: "Modo demo — los datos no se guardan" },
   "demo.create_account": { ru: "Создать аккаунт →", en: "Create account →", es: "Crear cuenta →" },

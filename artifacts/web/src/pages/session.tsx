@@ -408,7 +408,7 @@ export default function Session() {
                 ? "mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border bg-primary/15 border-primary/40 text-primary"
                 : "mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border bg-muted border-border text-muted-foreground hover:text-foreground transition-colors"}
               data-testid="session-mode-badge"
-              title={t("settings.mode")}
+              title={mirror ? t("mirror.badge_hint") : t("settings.mode")}
             >
               {mirror ? t("settings.mode_mirror") : t("settings.mode_normal")}
             </button>
