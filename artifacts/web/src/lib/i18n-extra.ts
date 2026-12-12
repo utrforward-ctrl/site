@@ -1,10 +1,11 @@
-// Индекс дополнительных переводов: объединяет 6 порций и содержит заголовки Clerk (вход/регистрация).
+// Индекс дополнительных переводов: объединяет 7 порций и содержит заголовки Clerk (вход/регистрация).
 import { EXTRA_1 } from "./i18n-extra-1";
 import { EXTRA_2 } from "./i18n-extra-2";
 import { EXTRA_3 } from "./i18n-extra-3";
 import { EXTRA_4 } from "./i18n-extra-4";
 import { EXTRA_5 } from "./i18n-extra-5";
 import { EXTRA_6 } from "./i18n-extra-6";
+import { EXTRA_7 } from "./i18n-extra-7";
 
 // Все дополнительные переводы одним словарём: код языка -> ключ -> строка.
 export const EXTRA_TRANSLATIONS: Record<string, Record<string, string>> = Object.assign(
@@ -14,7 +15,8 @@ export const EXTRA_TRANSLATIONS: Record<string, Record<string, string>> = Object
   EXTRA_3,
   EXTRA_4,
   EXTRA_5,
-  EXTRA_6
+  EXTRA_6,
+  EXTRA_7
 );
 
 export interface ClerkTitles {
