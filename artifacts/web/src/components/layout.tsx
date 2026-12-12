@@ -7,6 +7,7 @@ import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Downloa
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
 import { matchesCardSearch } from "@/lib/cardSearch";
+import { isMirror } from "@/lib/mirror";
 
 export function Layout({ children, onSearch, searchQuery }: {
   children: ReactNode;
@@ -54,8 +55,14 @@ export function Layout({ children, onSearch, searchQuery }: {
   };
 
   const [limitNotice, setLimitNotice] = useState(false);
+  const [mirrorNotice, setMirrorNotice] = useState(false);
 
   const handleAdd = () => {
+    if (isMirror()) {
+      setMirrorNotice(true);
+      window.setTimeout(() => setMirrorNotice(false), 4000);
+      return;
+    }
     if (plan?.cardLimit != null && cards.length >= plan.cardLimit) {
       setLimitNotice(true);
       window.setTimeout(() => setLimitNotice(false), 4000);
@@ -155,6 +162,11 @@ export function Layout({ children, onSearch, searchQuery }: {
           {(cardLimitBlocked || limitNotice) && plan?.cardLimit != null && (
             <div className="mt-2 text-[11px] text-destructive bg-destructive/10 border border-destructive/30 rounded-xl px-3 py-2 leading-relaxed">
               {t("plan.card_limit").replace("{n}", String(plan.cardLimit))}
+            </div>
+          )}
+          {mirrorNotice && (
+            <div className="mt-2 text-[11px] text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2 leading-relaxed">
+              {t("mirror.readonly_hint")}
             </div>
           )}
         </div>

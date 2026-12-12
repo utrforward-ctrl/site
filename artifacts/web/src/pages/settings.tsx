@@ -4,11 +4,12 @@ import { useT, LANGUAGES, type Language } from "@/lib/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 import { clearCardsLocalCache, useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
-import { Sun, Moon, Download, Globe, FileSpreadsheet, Upload, Trash2, Tag, Calendar, HelpCircle, Layers, SlidersHorizontal, LogOut } from "lucide-react";
+import { Sun, Moon, Download, Globe, FileSpreadsheet, Upload, Trash2, Tag, Calendar, HelpCircle, Layers, ArrowLeftRight, SlidersHorizontal, LogOut } from "lucide-react";
 import { exportCardsToExcel, downloadTemplate } from "@/lib/exportExcel";
 import { importCardsFromExcel } from "@/lib/importExcel";
 import { DatePicker } from "@/components/DatePicker";
 import { useLocation } from "wouter";
+import { useMirror, setMirror } from "@/lib/mirror";
 
 function dayStart(dateStr: string): number {
   const d = new Date(dateStr);
@@ -30,6 +31,7 @@ export default function Settings() {
   const { userId } = useAuth();
   const [, navigate] = useLocation();
   const [loggingOut, setLoggingOut] = useState(false);
+  const mirror = useMirror();
 
   const handleSignOut = useCallback(async () => {
     if (loggingOut) return;
@@ -170,6 +172,17 @@ export default function Settings() {
             </ThemeBtn>
             <ThemeBtn active={theme === "light"} onClick={() => setTheme("light")} data-testid="btn-theme-light">
               <Sun size={14} /> {t("settings.light")}
+            </ThemeBtn>
+          </div>
+        </SettingsBlock>
+
+        <SettingsBlock title={t("settings.mode")} desc={t("settings.mode_desc")}>
+          <div className="flex gap-2">
+            <ThemeBtn active={!mirror} onClick={() => setMirror(false)} data-testid="btn-mode-normal">
+              <Layers size={14} /> {t("settings.mode_normal")}
+            </ThemeBtn>
+            <ThemeBtn active={mirror} onClick={() => setMirror(true)} data-testid="btn-mode-mirror">
+              <ArrowLeftRight size={14} /> {t("settings.mode_mirror")}
             </ThemeBtn>
           </div>
         </SettingsBlock>
