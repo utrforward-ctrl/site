@@ -32,8 +32,8 @@ function insertAudioUrl(current: string, url: string, name: string, selStart: nu
   const inserted = name ? `${name} ${url}` : url;
   const before = current.slice(0, selStart);
   const after = current.slice(selEnd);
-  const prefix = before.length > 0 && !/[\\n ]$/.test(before) ? " " : "";
-  const suffix = after.length > 0 && !/^[\\n ]/.test(after) ? " " : "";
+  const prefix = before.length > 0 && !/[\n ]$/.test(before) ? " " : "";
+  const suffix = after.length > 0 && !/^[\n ]/.test(after) ? " " : "";
   return (before + prefix + inserted + suffix + after).slice(0, 3000);
 }
 
@@ -41,7 +41,7 @@ function updateTextPreservingAudio(current: string, nextText: string): string {
   const audioUrls = extractAudioUrls(current);
   const text = nextText.slice(0, 3000);
   if (audioUrls.length === 0) return text;
-  return [text, ...audioUrls].filter(Boolean).join("\\n").slice(0, 3000);
+  return [text, ...audioUrls].filter(Boolean).join("\n").slice(0, 3000);
 }
 
 function handleAudioPaste(
@@ -51,7 +51,7 @@ function handleAudioPaste(
 ) {
   const files = Array.from(e.clipboardData.files);
   const audioFile = files.find(f =>
-    f.type.startsWith("audio/") || /\\.(mp3|ogg|wav|m4a|aac)$/i.test(f.name),
+    f.type.startsWith("audio/") || /\.(mp3|ogg|wav|m4a|aac)$/i.test(f.name),
   );
   if (audioFile) {
     e.preventDefault();
@@ -67,7 +67,7 @@ function handleAudioPaste(
   const html = e.clipboardData.getData("text/html");
   if (!html) return;
   const match = html.match(
-    /<a[^>]+href=["']([^"']*\\.(?:mp3|ogg|wav|m4a)[^"']*)["'][^>]*>([\\s\\S]*?)<\\/a>/i,
+    /<a[^>]+href=["']([^"']*\.(?:mp3|ogg|wav|m4a)[^"']*)["'][^>]*>([\s\S]*?)<\/a>/i,
   );
   if (!match) return;
   const url = match[1].trim();
@@ -683,7 +683,7 @@ function BackCard({ card, isNew, mirror, manualMode, onBlocked, onFlipBack, onUp
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = async (file: File) => {
-    if (!file.type.startsWith("audio/") && !/\\.(mp3|ogg|wav|m4a|aac)$/i.test(file.name)) return;
+    if (!file.type.startsWith("audio/") && !/\.(mp3|ogg|wav|m4a|aac)$/i.test(file.name)) return;
     setUploading(true);
     try {
       const url = await uploadAudioFile(file);
