@@ -41,6 +41,14 @@ interface Translations {
 const translations: Translations = {
   // Ключи, добавленные вместе с переводом интерфейса на 21 язык.
   "cdeck.has_audio": { ru: "✓ аудио", en: "✓ audio", es: "✓ audio" },
+
+  // ── Режим работы («зеркало») ───────────────────────────────────────────────
+  "settings.mode": { ru: "Режим работы", en: "Work mode", es: "Modo de trabajo" },
+  "settings.mode_desc": { ru: "«Зеркало» показывает карточки наизнанку; решение не меняет расписание повторений", en: "Mirror shows cards inside-out; reviewing doesn't change the schedule", es: "Espejo muestra las tarjetas al revés; repasar no cambia el calendario" },
+  "settings.mode_normal": { ru: "Обычный", en: "Normal", es: "Normal" },
+  "settings.mode_mirror": { ru: "Зеркало", en: "Mirror", es: "Espejo" },
+  "mirror.readonly_hint": { ru: "В этом режиме нельзя вносить данные в карточку. Переключитесь в обычный режим.", en: "In this mode you cannot edit card content. Switch to normal mode.", es: "En este modo no se pueden modificar los datos de la tarjeta. Cambia al modo normal." },
+
   "demo.banner": { ru: "Демо-режим — данные не сохраняются", en: "Demo mode — data is not saved", es: "Modo demo — los datos no se guardan" },
   "demo.create_account": { ru: "Создать аккаунт →", en: "Create account →", es: "Crear cuenta →" },
   "app.title": { ru: "Карточки", en: "Cards", es: "Tarjetas" },
