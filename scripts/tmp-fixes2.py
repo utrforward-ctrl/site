@@ -96,7 +96,7 @@ changed.append("i18n.tsx +5 keys")
 p = "artifacts/web/src/lib/i18n-extra-7.ts"
 src = read(p)
 for lang in ["pt", "de", "fr", "ja", "tr", "ko", "hi", "it", "pl", "uk", "nl", "ro", "ar", "sh", "el", "cs", "sv", "hu"]:
-    marker = "\n  \"" + lang + "\": {"
+    marker = "\n  " + lang + ": {"
     assert src.count(marker) == 1, (lang, "marker not found")
     i = src.index(marker)
     j = src.index("\n  },", i)
