@@ -36,7 +36,7 @@ function NavBar() {
     <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="flex items-center gap-2.5">
         <img src={`${basePath}/logo.svg`} alt="logo" className="w-8 h-8" />
-        <span className="font-bold text-foreground tracking-tight">Учебное пространство</span>
+        <span className="font-bold text-foreground tracking-tight">{L("brand")}</span>
       </div>
       <nav className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
         <a href="#goals" className="hover:text-foreground transition-colors">{L("nav.link1")}</a>
@@ -378,14 +378,14 @@ export default function Landing() {
       <footer className="border-t border-border px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
           <img src={`${basePath}/logo.svg`} alt="logo" className="w-6 h-6 opacity-60" />
-          <span>Учебное пространство</span>
+          <span>{L("brand")}</span>
         </div>
         <div className="flex gap-6">
           <a href="#goals" className="hover:text-foreground transition-colors">{L("nav.link1")}</a>
           <a href="#srs" className="hover:text-foreground transition-colors">{L("nav.link2")}</a>
           <a href="#scenarios" className="hover:text-foreground transition-colors">{L("nav.link3")}</a>
         </div>
-        <span>© 2025 Учебное пространство</span>
+        <span>© 2025 {L("brand")}</span>
       </footer>
     </div>
   );

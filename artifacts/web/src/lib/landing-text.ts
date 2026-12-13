@@ -4,6 +4,7 @@
 // Языки без перевода (пока есть только ru и es) показывают русский.
 export const LANDING_TEXT: Record<string, Record<string, string>> = {
   ru: {
+    "brand": "Учебное пространство",
     "nav.link1": "Что значит выучить язык",
     "nav.link2": "Как работает",
     "nav.link3": "Сценарии",
@@ -62,6 +63,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "cta.demo": "Сначала посмотреть демо",
   },
   es: {
+    "brand": "Espacio de estudio",
     "nav.link1": "¿Qué significa aprender un idioma?",
     "nav.link2": "Cómo funciona",
     "nav.link3": "Escenarios",
