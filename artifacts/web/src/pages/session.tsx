@@ -120,6 +120,8 @@ export default function Session() {
     if (cards.length === 0 && !(params.deck === "new" && params.id)) return;
 
     sessionKeyRef.current = paramKey;
+    rememberedRef.current = new Set();
+    requeuedRef.current = new Set();
 
     let ids: string[];
     if (params.deck === "today") {
@@ -185,9 +187,23 @@ export default function Session() {
   // Режим «зеркало»: карточки показываются наизнанку, решение не меняет расписание.
   const mirror = useMirror();
   const mirrorUsedRef = useRef(false);
+  // «Помню» учитывается один раз за сессию; «Не помню» возвращает карточку в конец сессии (тоже один раз).
+  const rememberedRef = useRef<Set<string>>(new Set());
+  const requeuedRef = useRef<Set<string>>(new Set());
   const [blockedToast, setBlockedToast] = useState(false);
   const blockedTimerRef = useRef<number | null>(null);
+  const [repeatToast, setRepeatToast] = useState(false);
+  const repeatTimerRef = useRef<number | null>(null);
+  const showRepeatToast = useCallback(() => {
+    setBlockedToast(false);
+    if (blockedTimerRef.current) window.clearTimeout(blockedTimerRef.current);
+    setRepeatToast(true);
+    if (repeatTimerRef.current) window.clearTimeout(repeatTimerRef.current);
+    repeatTimerRef.current = window.setTimeout(() => setRepeatToast(false), 3000);
+  }, []);
   const showBlocked = useCallback(() => {
+    setRepeatToast(false);
+    if (repeatTimerRef.current) window.clearTimeout(repeatTimerRef.current);
     setBlockedToast(true);
     if (blockedTimerRef.current) window.clearTimeout(blockedTimerRef.current);
     blockedTimerRef.current = window.setTimeout(() => setBlockedToast(false), 3000);
@@ -228,6 +244,12 @@ export default function Session() {
 
   const handleRemember = useCallback(() => {
     if (!card) return;
+    if (rememberedRef.current.has(card.id)) {
+      // Повторное «Помню» в той же сессии прогресс не меняет.
+      showRepeatToast();
+      return;
+    }
+    rememberedRef.current.add(card.id);
     if (mirror) mirrorUsedRef.current = true;
     if (!isBrowseMode && !mirror) {
       const patch = applyRemember(card);
@@ -235,7 +257,7 @@ export default function Session() {
     }
     setSessionStats(s => ({ ...s, remember: s.remember + 1 }));
     goNext();
-  }, [card, isBrowseMode, mirror, recordReview, goNext]);
+  }, [card, isBrowseMode, mirror, recordReview, goNext, showRepeatToast]);
 
   const handleForget = useCallback(() => {
     if (!card) return;
@@ -243,10 +265,18 @@ export default function Session() {
     if (!isBrowseMode && !mirror) {
       const patch = applyForget(card);
       recordReview(card.id, patch);
+      // «Не помню»: карточка переносится в конец этой же сессии и показывается в конце (один раз за сессию).
+      if (!isNewFlow && !requeuedRef.current.has(card.id)) {
+        requeuedRef.current.add(card.id);
+        setSessionIds(prev => [...prev, card.id]);
+        setSessionStats(s => ({ ...s, forget: s.forget + 1 }));
+        setIndex(i => i + 1);
+        return;
+      }
     }
     setSessionStats(s => ({ ...s, forget: s.forget + 1 }));
     goNext();
-  }, [card, isBrowseMode, mirror, recordReview, goNext]);
+  }, [card, isBrowseMode, mirror, isNewFlow, recordReview, goNext]);
 
   const handleViewed = useCallback(() => {
     if (mirror) mirrorUsedRef.current = true;
@@ -556,6 +586,15 @@ export default function Session() {
             data-testid="mirror-blocked-toast"
           >
             {t("mirror.readonly_hint")}
+          </div>
+        )}
+        {/* Повторное «Помню» в той же сессии прогресс не меняет */}
+        {repeatToast && (
+          <div
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl border border-primary/30 bg-primary/10 text-primary text-sm text-center shadow-lg max-w-[90vw]"
+            data-testid="remember-repeat-toast"
+          >
+            {t("review.remember_repeat_hint")}
           </div>
         )}
       </div>

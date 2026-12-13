@@ -8,16 +8,18 @@ import { EXTRA_6 } from "./i18n-extra-6";
 import { EXTRA_7 } from "./i18n-extra-7";
 
 // Все дополнительные переводы одним словарём: код языка -> ключ -> строка.
-export const EXTRA_TRANSLATIONS: Record<string, Record<string, string>> = Object.assign(
-  {},
-  EXTRA_1,
-  EXTRA_2,
-  EXTRA_3,
-  EXTRA_4,
-  EXTRA_5,
-  EXTRA_6,
-  EXTRA_7
-);
+// ВАЖНО: порции пересекаются по языкам (EXTRA_7 добавляет ключи «зеркала» к 18
+// языкам из EXTRA_1..6), поэтому сливаем по-язычно, а не заменой целых блоков.
+const EXTRA_PARTS: Record<string, Record<string, string>>[] = [
+  EXTRA_1, EXTRA_2, EXTRA_3, EXTRA_4, EXTRA_5, EXTRA_6, EXTRA_7,
+];
+const extraMerged: Record<string, Record<string, string>> = {};
+for (const part of EXTRA_PARTS) {
+  for (const lang of Object.keys(part)) {
+    extraMerged[lang] = Object.assign({}, extraMerged[lang], part[lang]);
+  }
+}
+export const EXTRA_TRANSLATIONS: Record<string, Record<string, string>> = extraMerged;
 
 export interface ClerkTitles {
   signInTitle: string;

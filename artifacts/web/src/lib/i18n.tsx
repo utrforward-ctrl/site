@@ -79,6 +79,7 @@ const translations: Translations = {
   "stats.levels": { ru: "Распределение по уровням", en: "Level Distribution", es: "Distribución por nivel" },
   "review.forgot": { ru: "Не помню", en: "Forgot", es: "Olvidé" },
   "review.remember": { ru: "Помню", en: "Remember", es: "Recuerdo" },
+  "review.remember_repeat_hint": { ru: "Кнопка не изменяет прогресс при повторном нажатии в одной сессии.", en: "The button does not change progress when pressed again in the same session.", es: "El botón no cambia el progreso al pulsarlo de nuevo en la misma sesión." },
   "review.manual": { ru: "Ручная", en: "Manual", es: "Manual" },
   "review.session_progress": { ru: "Сессия", en: "Session", es: "Sesión" },
   "review.show_answer": { ru: "Показать ответ", en: "Show Answer", es: "Mostrar respuesta" },
