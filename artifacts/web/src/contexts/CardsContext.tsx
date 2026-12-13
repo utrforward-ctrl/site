@@ -283,7 +283,7 @@ const DEMO_SEED: Card[] = (() => {
     { id: "demo25", front: "Y · yes", back: "uai · sí", tags: ["alfabeto inglés"], createdAt: addDays(t, -6), reviewAt: day(120), rememberCount: 5, totalReviews: 11 },
     { id: "demo26", front: "Z · zoo", back: "zi · el zoológico", tags: ["alfabeto inglés"], createdAt: addDays(t, -5), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
   ];
-})();;
+})();
 
 const DEMO_DAYS: string[] = Array.from({ length: 6 }, (_, i) => {
   const d = new Date(addDays(Date.now(), -(6 - i)));
