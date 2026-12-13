@@ -15,6 +15,7 @@ import SignInPage from "@/pages/sign-in";
 import SignUpPage from "@/pages/sign-up";
 import NotFound from "@/pages/not-found";
 import DoorPage from "@/pages/door";
+import Marketplace from "@/pages/marketplace";
 import { CLERK_TITLES } from "@/lib/i18n-extra";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -172,6 +173,11 @@ function Router() {
       <Route path="/custom-deck">
         <AuthRequired>
           <CustomDeck />
+        </AuthRequired>
+      </Route>
+      <Route path="/marketplace">
+        <AuthRequired>
+          <Marketplace />
         </AuthRequired>
       </Route>
       <Route path="/demo" component={DemoEntryPage} />

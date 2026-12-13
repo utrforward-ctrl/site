@@ -1,11 +1,13 @@
 import { useCards } from "@/contexts/CardsContext";
 import { useT } from "@/lib/i18n";
 import { Layout } from "@/components/layout";
-import { Inbox } from "lucide-react";
+import { Inbox, Store } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function Home() {
   const { t } = useT();
   const { cards, ready } = useCards();
+  const [, setLocation] = useLocation();
 
   if (!ready) {
     return (
@@ -39,6 +41,14 @@ export default function Home() {
             </p>
           </div>
         )}
+
+        <button
+          onClick={() => setLocation("/marketplace")}
+          className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+        >
+          <Store size={18} />
+          {t("marketplace.button")}
+        </button>
       </div>
     </Layout>
   );
