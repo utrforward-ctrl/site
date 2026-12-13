@@ -283,7 +283,7 @@ const DEMO_SEED: Card[] = (() => {
     { id: "demo25", front: "Y · yes", back: "uai · sí", tags: ["alfabeto inglés"], createdAt: addDays(t, -6), reviewAt: day(120), rememberCount: 5, totalReviews: 11 },
     { id: "demo26", front: "Z · zoo", back: "zi · el zoológico", tags: ["alfabeto inglés"], createdAt: addDays(t, -5), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
   ];
-})();
+})();;
 
 const DEMO_DAYS: string[] = Array.from({ length: 6 }, (_, i) => {
   const d = new Date(addDays(Date.now(), -(6 - i)));
@@ -624,4 +624,87 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
 
     for (const inCard of incoming) {
       const k = cardKey(inCard);
-...[truncated]
+      const existing = existingMap.get(k);
+
+      if (existing) {
+        const mergedTags = [...new Set([...existing.tags, ...inCard.tags])];
+        if (mergedTags.length > existing.tags.length) {
+          updates.set(existing.id, { tags: mergedTags });
+          // Later rows must merge into the accumulated tags, not the first row.
+          existingMap.set(k, { ...existing, tags: mergedTags });
+        }
+      } else {
+        toAdd.push(inCard);
+        existingMap.set(k, inCard);
+        added++;
+      }
+    }
+
+    setCards(prev => {
+      const applyTags = (c: Card): Card => updates.has(c.id)
+        ? { ...c, ...updates.get(c.id), updatedAt: Math.max(Date.now(), (c.updatedAt ?? 0) + 1) }
+        : c;
+      const next = [
+        ...toAdd.map(applyTags),
+        ...prev.map(applyTags),
+      ];
+      scheduleSync(next, daysRef.current, deletedRef.current);
+      return next;
+    });
+
+    // Count distinct cards whose tags changed, not duplicate spreadsheet rows.
+    return { added, merged: updates.size };
+  }, [scheduleSync]);
+
+  const deduplicateCards = useCallback((): number => {
+    const prev = cardsRef.current;
+    const seen = new Map<string, Card>();
+    const toDelete: string[] = [];
+
+    for (const card of prev) {
+      const k = cardKey(card);
+      const existing = seen.get(k);
+
+      if (!existing) {
+        seen.set(k, card);
+      } else {
+        const keepExisting =
+          existing.tags.length > card.tags.length ||
+          (existing.tags.length === card.tags.length &&
+            (existing.totalReviews ?? 0) >= (card.totalReviews ?? 0));
+
+        if (keepExisting) {
+          toDelete.push(card.id);
+        } else {
+          toDelete.push(existing.id);
+          seen.set(k, card);
+        }
+      }
+    }
+
+    if (toDelete.length > 0) {
+      const deleteSet = new Set(toDelete);
+      const newDeleted = mergeDeletedIds(deletedRef.current, toDelete);
+      setDeletedIds(newDeleted);
+      setCards(() => {
+        const next = prev.filter(c => !deleteSet.has(c.id));
+        scheduleSync(next, daysRef.current, newDeleted);
+        return next;
+      });
+    }
+
+    return toDelete.length;
+  }, [scheduleSync]);
+
+  return (
+    <CardsContext.Provider value={{ cards, reviewedDays, ready, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards, plan, trialExpired, cardLimitBlocked }}>
+      {children}
+    </CardsContext.Provider>
+  );
+}
+
+export function useCards() {
+  const ctx = useContext(CardsContext);
+  if (!ctx) throw new Error("useCards must be used within CardsProvider");
+  return ctx;
+}
