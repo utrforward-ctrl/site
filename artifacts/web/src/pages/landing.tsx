@@ -320,7 +320,6 @@ export default function Landing() {
           <li><Rich text={L("s3.d1")} /></li>
           <li><Rich text={L("s3.d2")} /></li>
           <li><Rich text={L("s3.d3")} /></li>
-          <li><Rich text={L("s3.d4")} /></li>
         </ul>
       </TextSection>
 

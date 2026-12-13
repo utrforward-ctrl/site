@@ -36,8 +36,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "s3.decks": "**Колоды в боковой панели** собирают карточки за вас:",
     "s3.d1": "**«На сегодня»** — то, что назначено на повторение именно сейчас;",
     "s3.d2": "**«Просроченные»** — пропущенные за прошлые дни;",
-    "s3.d3": "**«По поиску»** — сессия по любому вашему запросу;",
-    "s3.d4": "**«Все карточки»** — вся база: просмотр и редактирование.",
+    "s3.d3": "**«По поиску»** — сессия по любому вашему запросу.",
 
     "s4.title": "Несколько каналов восприятия",
     "s4.p1": "Память охотнее удерживает то, что приходило к ней разными путями. Сами карточки — база, своего рода физкультура. К ним добавляются другие каналы:",
@@ -95,8 +94,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "s3.decks": "**Las barajas del panel lateral** reúnen las tarjetas por ti:",
     "s3.d1": "**«Hoy»** — lo asignado a repasar justo ahora;",
     "s3.d2": "**«Atrasadas»** — lo perdido en días anteriores;",
-    "s3.d3": "**«Búsqueda»** — una sesión con cualquier consulta tuya;",
-    "s3.d4": "**«Todas las tarjetas»** — toda la base: ver y editar.",
+    "s3.d3": "**«Búsqueda»** — una sesión con cualquier consulta tuya.",
 
     "s4.title": "Varios canales de percepción",
     "s4.p1": "La memoria retiene mejor lo que le llega por caminos distintos. Las tarjetas en sí son la base, tu gimnasia básica. A ellas se suman otros canales:",
