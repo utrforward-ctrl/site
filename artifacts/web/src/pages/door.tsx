@@ -62,8 +62,8 @@ const DOOR_CSS = `
 .door-phrase { position: absolute; font-size: clamp(11px, 1.9vh, 20px); font-weight: 500; line-height: 1.35; }
 .door-block { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: min(84vh, 56.9vw); aspect-ratio: 1.618; container-type: size; }
 .door-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(3, 1fr); gap: 1.1%; width: 100%; height: 100%; }
-.door-btn { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid currentColor; border-radius: clamp(8px, 1.4vh, 16px); background: transparent; cursor: pointer; padding: 2% 4%; line-height: 1.2; font-weight: 600; font-family: inherit; transition: background 0.15s ease, transform 0.15s ease; }
-.door-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); transform: translateY(-2px); }
+.door-btn { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid currentColor; border-radius: clamp(8px, 1.4vh, 16px); background: #000000; color: var(--primary); cursor: pointer; padding: 2% 4%; line-height: 1.2; font-weight: 600; font-family: inherit; transition: background 0.15s ease, transform 0.15s ease; }
+.door-btn:hover { background: color-mix(in srgb, var(--primary) 18%, #000000); transform: translateY(-2px); }
 .door-btn .door-label { font-size: min(2.4vh, 2.05cqw); }
 .door-btn.door-long .door-label { font-size: min(1.75vh, 1.42cqw); }
 @media (max-aspect-ratio: 1/1) {
@@ -74,10 +74,11 @@ const DOOR_CSS = `
 
 // Страница-дверь: показывается при первом заходе на сайт.
 // 21 кнопка (3 ряда по 7) в прямоугольнике золотого сечения, вокруг —
-// фразы «выбери свой родной язык» на всех 21 языках, бирюзовый и бежевый.
+// фразы «выбери свой родной язык» на всех 21 языках; фон горчичный (амбер сайта),
+// кнопки чёрные с бирюзовым текстом.
 export default function DoorPage({ onChoose }: { onChoose: (l: Language) => void }) {
   return (
-    <div className="fixed inset-0 z-[100] bg-background overflow-hidden">
+    <div className="fixed inset-0 z-[100] overflow-hidden" style={{ background: "#fbbf24" }}>
       <style>{DOOR_CSS}</style>
       {PHRASE_SPOTS.map((spot) => (
         <span
@@ -91,24 +92,17 @@ export default function DoorPage({ onChoose }: { onChoose: (l: Language) => void
       ))}
       <div className="door-block">
         <div className="door-grid">
-          {LANGUAGES.map((l, i) => {
-            const row = Math.floor(i / 7);
-            const col = i % 7;
-            // В шахматном порядке соседние кнопки всегда разного цвета.
-            const teal = (row + col) % 2 === 0;
-            return (
+          {LANGUAGES.map((l) => (
               <button
                 key={l.code}
                 type="button"
                 className={"door-btn" + (l.native.length >= 13 ? " door-long" : "")}
-                style={{ color: teal ? "var(--primary)" : "var(--foreground)" }}
                 onClick={() => onChoose(l.code)}
                 aria-label={l.native}
               >
                 <span className="door-label">{l.native}</span>
               </button>
-            );
-          })}
+          ))}
         </div>
       </div>
     </div>
