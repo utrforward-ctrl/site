@@ -64,11 +64,10 @@ export function applyManual(card: Card): Partial<Card> {
   };
 }
 
-export function scheduleLabel(rememberCount: number): string {
-  const days = SCHEDULE_DAYS[Math.min(rememberCount, SCHEDULE_DAYS.length - 1)];
-  if (days < 30) return `+${days} дн.`;
-  if (days < 365) return `+${Math.round(days / 30)} мес.`;
-  return "+1 год";
+export function scheduleLabel(rememberCount: number, t: (key: string) => string): string {
+  // Подпись прогресса под кнопкой «Помню» переводится (ключи review.next_*).
+  const keys = ["review.next_1d", "review.next_4d", "review.next_25d", "review.next_120d", "review.next_365d"];
+  return t(keys[Math.min(rememberCount, keys.length - 1)]);
 }
 
 export function startOfDay(ms: number): number {

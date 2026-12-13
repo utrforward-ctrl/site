@@ -536,7 +536,7 @@ export default function Session() {
                 />
                 <SrsBtn
                   label={t("review.remember")}
-                  sub={mirror ? undefined : scheduleLabel(card.rememberCount ?? 0)}
+                  sub={mirror ? undefined : scheduleLabel(card.rememberCount ?? 0, t)}
                   color="hsl(var(--primary))"
                   bgAlpha="18"
                   borderAlpha="55"
