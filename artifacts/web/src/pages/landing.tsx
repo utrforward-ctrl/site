@@ -1,16 +1,18 @@
 import { useLocation } from "wouter";
 import { Show } from "@clerk/react";
 import { useDemoMode } from "@/App";
+import { useT } from "@/lib/i18n";
 import {
   BookOpen, Repeat, Brain, ArrowRight, Smartphone, Monitor,
   CheckCircle2, Zap, BarChart2, Tag, Upload, Moon,
-  Layers, Sun, AlertCircle, Search, Settings, Plus, Download, ChevronRight,
+  Layers, Sun, AlertCircle, Search, Settings, Plus, Download, ChevronRight, Store,
 } from "lucide-react";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 function NavBar() {
   const [, setLocation] = useLocation();
+  const { t } = useT();
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="flex items-center gap-2.5">
@@ -23,6 +25,13 @@ function NavBar() {
         <a href="#mobile" className="hover:text-foreground transition-colors">Мобильное</a>
       </nav>
       <div className="flex items-center gap-2">
+        <button
+          onClick={() => setLocation("/marketplace")}
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-foreground text-sm font-medium hover:bg-muted/50 transition-colors"
+        >
+          <Store size={15} />
+          {t("marketplace.button")}
+        </button>
         <Show when="signed-in">
           <button
             onClick={() => setLocation("/")}

@@ -1,24 +1,122 @@
+import { useEffect, useState } from "react";
 import { useT } from "@/lib/i18n";
+import { useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
-import { Download } from "lucide-react";
+import { Download, CheckCircle2 } from "lucide-react";
+import type { Card } from "@/lib/srs";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+type DeckCard = {
+  id: string;
+  front: string;
+  back: string;
+  audioFront?: string;
+  audioBack?: string;
+  tags?: string[];
+};
+
+type Deck = {
+  id: string;
+  name: string;
+  cardCount?: number;
+  cards: DeckCard[];
+};
+
+// Ключ дедупликации — тот же, что в importCards (CardsContext).
+const cardKey = (front: string, back: string) =>
+  front.trim().toLowerCase() + "|||" + back.trim().toLowerCase();
+
+// Аудио-ссылка живёт в тексте карточки — как в демо-колоде и в Excel-импорте.
+const withAudio = (text: string, url?: string) => (url ? text + "\n" + url : text);
+
 export default function Marketplace() {
   const { t } = useT();
+  const { cards, importCards } = useCards();
+  const [deck, setDeck] = useState<Deck | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(basePath + "/decks/alfabeto-ingles.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json() as Promise<Deck>;
+      })
+      .then((d) => {
+        if (alive) setDeck(d);
+      })
+      .catch(() => {
+        if (alive) setFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Постоянная индикация: карточки колоды уже в базе аккаунта (данные
+  // синхронизированы, поэтому отметка видна с любого устройства).
+  // Дата скачивания — самая ранняя createdAt среди совпавших карточек.
+  const importedAt = (() => {
+    if (!deck || cards.length === 0) return null;
+    const byKey = new Map(cards.map((c) => [cardKey(c.front, c.back), c.createdAt]));
+    let min: number | null = null;
+    for (const dc of deck.cards) {
+      const created = byKey.get(cardKey(withAudio(dc.front, dc.audioFront), withAudio(dc.back, dc.audioBack)));
+      if (created !== undefined && (min === null || created < min)) min = created;
+    }
+    return min;
+  })();
+
+  const fmtDate = (ms: number) => {
+    const d = new Date(ms);
+    const p = (n: number) => String(n).padStart(2, "0");
+    return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear();
+  };
+
+  // «Скачать» загружает колоду в базу карточек аккаунта, а не выгружает файл.
+  // Повторное нажатие не создаёт дубликатов: importCards сливает по front+back.
+  const handleDownload = () => {
+    if (!deck) return;
+    const now = Date.now();
+    const incoming: Card[] = deck.cards.map((c, i) => ({
+      id: (now + i).toString(36) + Math.random().toString(36).slice(2, 8),
+      front: withAudio(c.front, c.audioFront),
+      back: withAudio(c.back, c.audioBack),
+      tags: c.tags ?? [],
+      createdAt: now + i,
+      reviewAt: now + i,
+      rememberCount: 0,
+      updatedAt: now + i,
+    }));
+    importCards(incoming);
+  };
+
   return (
     <Layout>
       <div className="flex flex-col items-center justify-center h-full text-center px-6 py-16">
         <h1 className="text-2xl font-semibold text-foreground">{t("marketplace.title")}</h1>
         <p className="text-sm text-muted-foreground mt-3 max-w-md">{t("marketplace.deck_desc")}</p>
-        <a
-          href={`${basePath}/decks/alfabeto-ingles.json`}
-          download="alfabeto-ingles.json"
-          className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
-        >
-          <Download size={18} />
-          {t("marketplace.download")}
-        </a>
+
+        {failed ? (
+          <p className="mt-8 text-sm text-red-400">{t("marketplace.error")}</p>
+        ) : (
+          <button
+            onClick={handleDownload}
+            disabled={!deck}
+            className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+          >
+            <Download size={18} />
+            {t("marketplace.download")}
+          </button>
+        )}
+
+        {importedAt !== null && (
+          <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary">
+            <CheckCircle2 size={15} />
+            {t("marketplace.imported_on").replace("{date}", fmtDate(importedAt))}
+          </p>
+        )}
       </div>
     </Layout>
   );
