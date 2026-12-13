@@ -256,14 +256,32 @@ const DEMO_SEED: Card[] = (() => {
   const t = Date.now();
   const day = (n: number) => addDays(startOfDay(t), n);
   return [
-    { id: "demo1", front: "se souvenir de", back: "помнить / вспоминать", tags: ["verbe", "mémoire"], createdAt: addDays(t, -10), reviewAt: day(0), rememberCount: 2, totalReviews: 5, lastReviewAt: addDays(t, -4), lastReviewResult: "remember" as const },
-    { id: "demo2", front: "apprendre par cœur", back: "выучить наизусть", tags: ["expression"], createdAt: addDays(t, -8), reviewAt: day(0), rememberCount: 0, totalReviews: 1, lastReviewAt: addDays(t, -1), lastReviewResult: "forget" as const },
-    { id: "demo3", front: "la répétition espacée", back: "интервальное повторение", tags: ["méthode"], createdAt: addDays(t, -15), reviewAt: day(-1), rememberCount: 1, totalReviews: 3, lastReviewAt: addDays(t, -5) },
-    { id: "demo4", front: "maîtriser", back: "освоить в совершенстве", tags: ["verbe"], createdAt: addDays(t, -5), reviewAt: day(-2), rememberCount: 0, totalReviews: 2 },
-    { id: "demo5", front: "le vocabulaire", back: "словарный запас", tags: ["nom"], createdAt: addDays(t, -20), reviewAt: day(4), rememberCount: 3, totalReviews: 7, lastReviewAt: addDays(t, -1) },
-    { id: "demo6", front: "progresser", back: "прогрессировать", tags: ["verbe"], createdAt: addDays(t, -12), reviewAt: day(25), rememberCount: 4, totalReviews: 9 },
-    { id: "demo7", front: "la grammaire", back: "грамматика", tags: ["nom", "base"], createdAt: addDays(t, -30), reviewAt: day(120), rememberCount: 5, totalReviews: 12 },
-    { id: "demo8", front: "réviser", back: "повторять, пересматривать", tags: ["verbe", "mémoire"], createdAt: addDays(t, -7), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
+    { id: "demo1", front: "A · apple", back: "ei · la manzana", tags: ["alfabeto inglés"], createdAt: addDays(t, -30), reviewAt: day(0), rememberCount: 1, totalReviews: 3, lastReviewAt: addDays(t, -1), lastReviewResult: "remember" as const },
+    { id: "demo2", front: "B · book", back: "bi · el libro", tags: ["alfabeto inglés"], createdAt: addDays(t, -29), reviewAt: day(0), rememberCount: 0, totalReviews: 1, lastReviewAt: addDays(t, -2), lastReviewResult: "forget" as const },
+    { id: "demo3", front: "C · cat", back: "si · el gato", tags: ["alfabeto inglés"], createdAt: addDays(t, -28), reviewAt: day(0), rememberCount: 2, totalReviews: 4, lastReviewAt: addDays(t, -1), lastReviewResult: "remember" as const },
+    { id: "demo4", front: "D · dog", back: "di · el perro", tags: ["alfabeto inglés"], createdAt: addDays(t, -27), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
+    { id: "demo5", front: "E · egg", back: "i · el huevo", tags: ["alfabeto inglés"], createdAt: addDays(t, -26), reviewAt: day(0), rememberCount: 0, totalReviews: 1, lastReviewAt: addDays(t, -3), lastReviewResult: "forget" as const },
+    { id: "demo6", front: "F · fish", back: "ef · el pez", tags: ["alfabeto inglés"], createdAt: addDays(t, -25), reviewAt: day(-1), rememberCount: 1, totalReviews: 3, lastReviewAt: addDays(t, -5) },
+    { id: "demo7", front: "G · girl", back: "yi · la niña", tags: ["alfabeto inglés"], createdAt: addDays(t, -24), reviewAt: day(-2), rememberCount: 0, totalReviews: 2 },
+    { id: "demo8", front: "H · house", back: "eich · la casa", tags: ["alfabeto inglés"], createdAt: addDays(t, -23), reviewAt: day(0), rememberCount: 2, totalReviews: 5, lastReviewAt: addDays(t, -1), lastReviewResult: "remember" as const },
+    { id: "demo9", front: "I · ice", back: "ai · el hielo", tags: ["alfabeto inglés"], createdAt: addDays(t, -22), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
+    { id: "demo10", front: "J · juice", back: "yei · el jugo", tags: ["alfabeto inglés"], createdAt: addDays(t, -21), reviewAt: day(0), rememberCount: 0, totalReviews: 1 },
+    { id: "demo11", front: "K · key", back: "kei · la llave", tags: ["alfabeto inglés"], createdAt: addDays(t, -20), reviewAt: day(0), rememberCount: 1, totalReviews: 3, lastReviewAt: addDays(t, -2), lastReviewResult: "remember" as const },
+    { id: "demo12", front: "L · lamp", back: "el · la lámpara", tags: ["alfabeto inglés"], createdAt: addDays(t, -19), reviewAt: day(4), rememberCount: 2, totalReviews: 5, lastReviewAt: addDays(t, -1) },
+    { id: "demo13", front: "M · milk", back: "em · la leche", tags: ["alfabeto inglés"], createdAt: addDays(t, -18), reviewAt: day(4), rememberCount: 3, totalReviews: 6, lastReviewAt: addDays(t, -1) },
+    { id: "demo14", front: "N · nose", back: "en · la nariz", tags: ["alfabeto inglés"], createdAt: addDays(t, -17), reviewAt: day(-1), rememberCount: 0, totalReviews: 2 },
+    { id: "demo15", front: "O · orange", back: "ou · la naranja", tags: ["alfabeto inglés"], createdAt: addDays(t, -16), reviewAt: day(0), rememberCount: 2, totalReviews: 4, lastReviewAt: addDays(t, -1), lastReviewResult: "remember" as const },
+    { id: "demo16", front: "P · pen", back: "pi · el bolígrafo", tags: ["alfabeto inglés"], createdAt: addDays(t, -15), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
+    { id: "demo17", front: "Q · queen", back: "kiu · la reina", tags: ["alfabeto inglés"], createdAt: addDays(t, -14), reviewAt: day(0), rememberCount: 0, totalReviews: 1, lastReviewAt: addDays(t, -2), lastReviewResult: "forget" as const },
+    { id: "demo18", front: "R · rain", back: "ar · la lluvia", tags: ["alfabeto inglés"], createdAt: addDays(t, -13), reviewAt: day(0), rememberCount: 1, totalReviews: 3, lastReviewAt: addDays(t, -1), lastReviewResult: "remember" as const },
+    { id: "demo19", front: "S · sun", back: "es · el sol", tags: ["alfabeto inglés"], createdAt: addDays(t, -12), reviewAt: day(0), rememberCount: 2, totalReviews: 5, lastReviewAt: addDays(t, -1), lastReviewResult: "remember" as const },
+    { id: "demo20", front: "T · tree", back: "ti · el árbol", tags: ["alfabeto inglés"], createdAt: addDays(t, -11), reviewAt: day(4), rememberCount: 2, totalReviews: 4, lastReviewAt: addDays(t, -1) },
+    { id: "demo21", front: "U · umbrella", back: "iu · el paraguas", tags: ["alfabeto inglés"], createdAt: addDays(t, -10), reviewAt: day(4), rememberCount: 3, totalReviews: 7, lastReviewAt: addDays(t, -1) },
+    { id: "demo22", front: "V · voice", back: "vi · la voz", tags: ["alfabeto inglés"], createdAt: addDays(t, -9), reviewAt: day(25), rememberCount: 4, totalReviews: 9 },
+    { id: "demo23", front: "W · water", back: "dábliu · el agua", tags: ["alfabeto inglés"], createdAt: addDays(t, -8), reviewAt: day(25), rememberCount: 4, totalReviews: 8 },
+    { id: "demo24", front: "X · box", back: "eks · la caja", tags: ["alfabeto inglés"], createdAt: addDays(t, -7), reviewAt: day(120), rememberCount: 5, totalReviews: 12 },
+    { id: "demo25", front: "Y · yes", back: "uai · sí", tags: ["alfabeto inglés"], createdAt: addDays(t, -6), reviewAt: day(120), rememberCount: 5, totalReviews: 11 },
+    { id: "demo26", front: "Z · zoo", back: "zi · el zoológico", tags: ["alfabeto inglés"], createdAt: addDays(t, -5), reviewAt: day(0), rememberCount: 1, totalReviews: 2 },
   ];
 })();
 
@@ -606,87 +624,4 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
 
     for (const inCard of incoming) {
       const k = cardKey(inCard);
-      const existing = existingMap.get(k);
-
-      if (existing) {
-        const mergedTags = [...new Set([...existing.tags, ...inCard.tags])];
-        if (mergedTags.length > existing.tags.length) {
-          updates.set(existing.id, { tags: mergedTags });
-          // Later rows must merge into the accumulated tags, not the first row.
-          existingMap.set(k, { ...existing, tags: mergedTags });
-        }
-      } else {
-        toAdd.push(inCard);
-        existingMap.set(k, inCard);
-        added++;
-      }
-    }
-
-    setCards(prev => {
-      const applyTags = (c: Card): Card => updates.has(c.id)
-        ? { ...c, ...updates.get(c.id), updatedAt: Math.max(Date.now(), (c.updatedAt ?? 0) + 1) }
-        : c;
-      const next = [
-        ...toAdd.map(applyTags),
-        ...prev.map(applyTags),
-      ];
-      scheduleSync(next, daysRef.current, deletedRef.current);
-      return next;
-    });
-
-    // Count distinct cards whose tags changed, not duplicate spreadsheet rows.
-    return { added, merged: updates.size };
-  }, [scheduleSync]);
-
-  const deduplicateCards = useCallback((): number => {
-    const prev = cardsRef.current;
-    const seen = new Map<string, Card>();
-    const toDelete: string[] = [];
-
-    for (const card of prev) {
-      const k = cardKey(card);
-      const existing = seen.get(k);
-
-      if (!existing) {
-        seen.set(k, card);
-      } else {
-        const keepExisting =
-          existing.tags.length > card.tags.length ||
-          (existing.tags.length === card.tags.length &&
-            (existing.totalReviews ?? 0) >= (card.totalReviews ?? 0));
-
-        if (keepExisting) {
-          toDelete.push(card.id);
-        } else {
-          toDelete.push(existing.id);
-          seen.set(k, card);
-        }
-      }
-    }
-
-    if (toDelete.length > 0) {
-      const deleteSet = new Set(toDelete);
-      const newDeleted = mergeDeletedIds(deletedRef.current, toDelete);
-      setDeletedIds(newDeleted);
-      setCards(() => {
-        const next = prev.filter(c => !deleteSet.has(c.id));
-        scheduleSync(next, daysRef.current, newDeleted);
-        return next;
-      });
-    }
-
-    return toDelete.length;
-  }, [scheduleSync]);
-
-  return (
-    <CardsContext.Provider value={{ cards, reviewedDays, ready, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards, plan, trialExpired, cardLimitBlocked }}>
-      {children}
-    </CardsContext.Provider>
-  );
-}
-
-export function useCards() {
-  const ctx = useContext(CardsContext);
-  if (!ctx) throw new Error("useCards must be used within CardsProvider");
-  return ctx;
-}
+...[truncated]
