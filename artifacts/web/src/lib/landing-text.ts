@@ -1,7 +1,15 @@
 // Тексты главной страницы сайта (лендинг): ключ → язык → строка.
 // В строках **жирным** выделяется описание функционала и кнопок
 // (парсер ** в pages/landing.tsx превращает их в <strong>).
-// Языки без перевода (пока есть только ru и es) показывают русский.
+// ru и es — здесь; остальные 19 языков — в порциях landing-text-extra-1..6.
+// Язык без перевода пока не существует: все 21 язык сайта покрыты.
+import { LANDING_EXTRA_1 } from "./landing-text-extra-1";
+import { LANDING_EXTRA_2 } from "./landing-text-extra-2";
+import { LANDING_EXTRA_3 } from "./landing-text-extra-3";
+import { LANDING_EXTRA_4 } from "./landing-text-extra-4";
+import { LANDING_EXTRA_5 } from "./landing-text-extra-5";
+import { LANDING_EXTRA_6 } from "./landing-text-extra-6";
+
 export const LANDING_TEXT: Record<string, Record<string, string>> = {
   ru: {
     "brand": "Учебное пространство",
@@ -121,4 +129,10 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "cta.signup": "Crear cuenta",
     "cta.demo": "Primero ver la demo",
   },
+  ...LANDING_EXTRA_1,
+  ...LANDING_EXTRA_2,
+  ...LANDING_EXTRA_3,
+  ...LANDING_EXTRA_4,
+  ...LANDING_EXTRA_5,
+  ...LANDING_EXTRA_6,
 };
