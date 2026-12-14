@@ -4,6 +4,7 @@ import { shadcn } from "@clerk/themes";
 import { Switch, Route, useLocation, Redirect, Router as WouterRouter } from "wouter";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CardsProvider, setAuthTokenGetter } from "@/contexts/CardsContext";
+import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext";
 import { LanguageProvider, useT, type Language } from "@/lib/i18n";
 import Home from "@/pages/home";
 import Landing from "@/pages/landing";
@@ -194,16 +195,18 @@ function CardsApp({ demo }: { demo: boolean }) {
   setAuthTokenGetter(() => getToken());
   return (
     <CardsProvider key={demo ? "demo" : (userId ?? "signed-out")} demo={demo} userId={userId ?? undefined}>
-      {demo ? (
-        <div className="flex flex-col" style={{ height: "100dvh" }}>
-          <DemoBanner />
-          <div className="flex-1 min-h-0">
-            <Router />
+      <AudioPlayerProvider>
+        {demo ? (
+          <div className="flex flex-col" style={{ height: "100dvh" }}>
+            <DemoBanner />
+            <div className="flex-1 min-h-0">
+              <Router />
+            </div>
           </div>
-        </div>
-      ) : (
-        <Router />
-      )}
+        ) : (
+          <Router />
+        )}
+      </AudioPlayerProvider>
     </CardsProvider>
   );
 }

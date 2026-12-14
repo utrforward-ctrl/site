@@ -7,9 +7,11 @@ import { AudioRecorder } from "@/components/AudioRecorder";
 import { useLocation } from "wouter";
 import {
   SlidersHorizontal, Play, FileSpreadsheet, Tag, Film, X,
-  Calendar, Mic, Trash2, ChevronRight,
+  Calendar, Mic, Trash2, ChevronRight, Volume2,
 } from "lucide-react";
 import type { Card } from "@/lib/srs";
+import { extractAudioUrls } from "@/components/LinkifiedText";
+import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
 
 const FILTERS_KEY = "uchebnoe_custom_deck_filters_v1";
 const CUSTOM_IDS_KEY = "uchebnoe_custom_deck_ids";
@@ -240,6 +242,12 @@ export default function CustomDeck() {
 
   const filteredCards = useMemo(() => applyFilters(cards, filters), [cards, filters]);
 
+  const { start: startAudioSession } = useAudioPlayer();
+  const audioCards = useMemo(
+    () => filteredCards.filter(c => extractAudioUrls(c.front).length + extractAudioUrls(c.back).length > 0),
+    [filteredCards]
+  );
+
   const updateFilter = useCallback(<K extends keyof Filters>(key: K, val: Filters[K]) => {
     setFilters(prev => {
       const next = { ...prev, [key]: val };
@@ -262,6 +270,12 @@ export default function CustomDeck() {
     sessionStorage.setItem(CUSTOM_IDS_KEY, JSON.stringify(filteredCards.map(c => c.id)));
     navigate("/session?deck=custom");
   }, [filteredCards, navigate]);
+
+  // ── Action: background listening ──
+  const handleListen = useCallback(() => {
+    if (audioCards.length === 0) return;
+    startAudioSession(audioCards, t("cdeck.title"));
+  }, [audioCards, startAudioSession, t]);
 
   // ── Action: export ──
   const handleExport = useCallback(() => {
@@ -565,6 +579,28 @@ export default function CustomDeck() {
                   <Play size={13} />
                   {t("cdeck.play")}
                 </button>
+              </ActionBlock>
+
+              <Divider />
+
+              {/* Background listening */}
+              <ActionBlock
+                icon={<Volume2 size={14} />}
+                title={t("cdeck.listen")}
+                desc={t("cdeck.listen_desc")}
+              >
+                {audioCards.length > 0 ? (
+                  <button
+                    onClick={handleListen}
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-background text-sm font-medium text-foreground hover:bg-muted/50 transition-colors"
+                  >
+                    <Volume2 size={13} />
+                    {t("audio.play")}
+                    <span className="text-xs text-muted-foreground">({audioCards.length})</span>
+                  </button>
+                ) : (
+                  <p className="text-xs text-muted-foreground">{t("cdeck.listen_none")}</p>
+                )}
               </ActionBlock>
 
               <Divider />
