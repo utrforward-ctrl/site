@@ -146,7 +146,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     };
 
     if (plan?.plan === "free") {
-      requestAudioPlay(item.url).then(proceed).catch(() => proceed(false));
+      requestAudioPlay(item.url).then(res => proceed(res !== "denied")).catch(() => proceed(true));
     } else {
       proceed(true);
     }
@@ -186,34 +186,31 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resume = useCallback(() => {
-    setState(s => {
-      if (!s.active || s.status !== "paused") return s;
-      if (audioRef.current && !endedRef.current) {
-        // continue the current file from the pause point
-        const gen = generationRef.current;
-        audioRef.current.onended = () => {
+    const gen = generationRef.current;
+    if (audioRef.current && !endedRef.current) {
+      // continue the current file from the pause point
+      audioRef.current.onended = () => {
+        if (gen !== generationRef.current) return;
+        endedRef.current = true;
+        const dur = audioRef.current?.duration ?? 0;
+        const gap = dur > 0 ? dur * 1000 : 2000;
+        timerRef.current = setTimeout(() => {
           if (gen !== generationRef.current) return;
-          endedRef.current = true;
-          const dur = audioRef.current?.duration ?? 0;
-          const gap = dur > 0 ? dur * 1000 : 2000;
-          timerRef.current = setTimeout(() => {
-            if (gen !== generationRef.current) return;
-            playItemRef.current(currentIdxRef.current + 1);
-          }, gap);
-        };
-        audioRef.current.play().catch(() => {
+          playItemRef.current(currentIdxRef.current + 1);
+        }, gap);
+      };
+      audioRef.current.play().catch(() => {
+        if (gen !== generationRef.current) return;
+        timerRef.current = setTimeout(() => {
           if (gen !== generationRef.current) return;
-          timerRef.current = setTimeout(() => {
-            if (gen !== generationRef.current) return;
-            playItemRef.current(currentIdxRef.current + 1);
-          }, 500);
-        });
-      } else {
-        // paused during the gap between files
-        playItemRef.current(currentIdxRef.current + 1);
-      }
-      return { ...s, status: "playing" };
-    });
+          playItemRef.current(currentIdxRef.current + 1);
+        }, 500);
+      });
+    } else {
+      // paused during the gap between files: move on to the next item
+      playItemRef.current(currentIdxRef.current + 1);
+    }
+    setState(s => (s.active ? { ...s, status: "playing" } : s));
   }, []);
 
   const api: AudioPlayerApi = {
