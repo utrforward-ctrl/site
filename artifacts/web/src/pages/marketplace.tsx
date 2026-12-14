@@ -24,7 +24,7 @@ type Deck = {
 };
 
 // Колоды витрины. JSON-файлы лежат в public/decks, Vite копирует их в dist.
-const DECK_FILES = ["alfabeto-ingles.json", "angrezi-varnamala.json"];
+const DECK_FILES = ["alfabeto-ingles.json", "angrezi-varnamala.json", "angliiska-abetka.json"];
 
 // Ключ дедупликации — тот же, что в importCards (CardsContext).
 const cardKey = (front: string, back: string) =>
