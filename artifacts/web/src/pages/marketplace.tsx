@@ -23,6 +23,9 @@ type Deck = {
   cards: DeckCard[];
 };
 
+// Колоды витрины. JSON-файлы лежат в public/decks, Vite копирует их в dist.
+const DECK_FILES = ["alfabeto-ingles.json", "angrezi-varnamala.json"];
+
 // Ключ дедупликации — тот же, что в importCards (CardsContext).
 const cardKey = (front: string, back: string) =>
   front.trim().toLowerCase() + "|||" + back.trim().toLowerCase();
@@ -33,22 +36,24 @@ const withAudio = (text: string, url?: string) => (url ? text + "\n" + url : tex
 export default function Marketplace() {
   const { t } = useT();
   const { cards, importCards } = useCards();
-  const [deck, setDeck] = useState<Deck | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [decks, setDecks] = useState<(Deck | null)[]>(() => DECK_FILES.map(() => null));
+  const [failed, setFailed] = useState<boolean[]>(() => DECK_FILES.map(() => false));
 
   useEffect(() => {
     let alive = true;
-    fetch(basePath + "/decks/alfabeto-ingles.json")
-      .then((res) => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json() as Promise<Deck>;
-      })
-      .then((d) => {
-        if (alive) setDeck(d);
-      })
-      .catch(() => {
-        if (alive) setFailed(true);
-      });
+    DECK_FILES.forEach((file, i) => {
+      fetch(basePath + "/decks/" + file)
+        .then((res) => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json() as Promise<Deck>;
+        })
+        .then((d) => {
+          if (alive) setDecks((prev) => prev.map((p, j) => (j === i ? d : p)));
+        })
+        .catch(() => {
+          if (alive) setFailed((prev) => prev.map((p, j) => (j === i ? true : p)));
+        });
+    });
     return () => {
       alive = false;
     };
@@ -57,8 +62,8 @@ export default function Marketplace() {
   // Постоянная индикация: карточки колоды уже в базе аккаунта (данные
   // синхронизированы, поэтому отметка видна с любого устройства).
   // Дата скачивания — самая ранняя createdAt среди совпавших карточек.
-  const importedAt = (() => {
-    if (!deck || cards.length === 0) return null;
+  const importedAt = (deck: Deck) => {
+    if (cards.length === 0) return null;
     const byKey = new Map(cards.map((c) => [cardKey(c.front, c.back), c.createdAt]));
     let min: number | null = null;
     for (const dc of deck.cards) {
@@ -66,18 +71,17 @@ export default function Marketplace() {
       if (created !== undefined && (min === null || created < min)) min = created;
     }
     return min;
-  })();
+  };
 
   const fmtDate = (ms: number) => {
     const d = new Date(ms);
     const p = (n: number) => String(n).padStart(2, "0");
-    return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear();
+    return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + p(d.getFullYear());
   };
 
   // «Скачать» загружает колоду в базу карточек аккаунта, а не выгружает файл.
   // Повторное нажатие не создаёт дубликатов: importCards сливает по front+back.
-  const handleDownload = () => {
-    if (!deck) return;
+  const handleDownload = (deck: Deck) => {
     const now = Date.now();
     const incoming: Card[] = deck.cards.map((c, i) => ({
       id: (now + i).toString(36) + Math.random().toString(36).slice(2, 8),
@@ -98,25 +102,38 @@ export default function Marketplace() {
         <h1 className="text-2xl font-semibold text-foreground">{t("marketplace.title")}</h1>
         <p className="text-sm text-muted-foreground mt-3 max-w-md">{t("marketplace.deck_desc")}</p>
 
-        {failed ? (
-          <p className="mt-8 text-sm text-red-400">{t("marketplace.error")}</p>
-        ) : (
-          <button
-            onClick={handleDownload}
-            disabled={!deck}
-            className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
-          >
-            <Download size={18} />
-            {t("marketplace.download")}
-          </button>
-        )}
+        <div className="mt-10 flex flex-col gap-10 w-full max-w-md">
+          {DECK_FILES.map((file, i) => {
+            const deck = decks[i];
+            const at = deck ? importedAt(deck) : null;
+            return (
+              <div key={file} className="flex flex-col items-center gap-3">
+                {failed[i] ? (
+                  <p className="text-sm text-red-400">{t("marketplace.error")}</p>
+                ) : (
+                  <>
+                    <p className="text-lg font-medium text-foreground">{deck ? deck.name : "…"}</p>
+                    <button
+                      onClick={() => deck && handleDownload(deck)}
+                      disabled={!deck}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+                    >
+                      <Download size={18} />
+                      {t("marketplace.download")}
+                    </button>
+                  </>
+                )}
 
-        {importedAt !== null && (
-          <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary">
-            <CheckCircle2 size={15} />
-            {t("marketplace.imported_on").replace("{date}", fmtDate(importedAt))}
-          </p>
-        )}
+                {at !== null && (
+                  <p className="inline-flex items-center gap-1.5 text-sm text-primary">
+                    <CheckCircle2 size={15} />
+                    {t("marketplace.imported_on").replace("{date}", fmtDate(at))}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </Layout>
   );
