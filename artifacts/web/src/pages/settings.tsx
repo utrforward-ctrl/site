@@ -162,54 +162,43 @@ export default function Settings() {
         <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("settings.title")}</h1>
 
         <SettingsBlock title={t("settings.language")}>
-          <LanguageSelect lang={lang} setLang={setLang} />
-        </SettingsBlock>
-
-        <SettingsBlock title={t("settings.theme")}>
-          <div className="flex gap-2">
-            <ThemeBtn active={theme === "dark"} onClick={() => setTheme("dark")} data-testid="btn-theme-dark">
-              <Moon size={14} /> {t("settings.dark")}
-            </ThemeBtn>
-            <ThemeBtn active={theme === "light"} onClick={() => setTheme("light")} data-testid="btn-theme-light">
-              <Sun size={14} /> {t("settings.light")}
-            </ThemeBtn>
+          <div className="space-y-4">
+            <LanguageSelect lang={lang} setLang={setLang} />
+            <div>
+              <p className="text-sm font-medium text-foreground">{t("settings.theme")}</p>
+              <div className="flex gap-2 mt-2">
+                <ThemeBtn active={theme === "dark"} onClick={() => setTheme("dark")} data-testid="btn-theme-dark">
+                  <Moon size={14} /> {t("settings.dark")}
+                </ThemeBtn>
+                <ThemeBtn active={theme === "light"} onClick={() => setTheme("light")} data-testid="btn-theme-light">
+                  <Sun size={14} /> {t("settings.light")}
+                </ThemeBtn>
+              </div>
+            </div>
           </div>
         </SettingsBlock>
 
-        <SettingsBlock title={t("settings.mode")} desc={t("settings.mode_desc")}>
-          <div className="flex gap-2">
-            <ThemeBtn active={!mirror} onClick={() => setMirror(false)} data-testid="btn-mode-normal">
-              <Layers size={14} /> {t("settings.mode_normal")}
-            </ThemeBtn>
-            <ThemeBtn active={mirror} onClick={() => setMirror(true)} data-testid="btn-mode-mirror">
-              <ArrowLeftRight size={14} /> {t("settings.mode_mirror")}
-            </ThemeBtn>
-          </div>
-        </SettingsBlock>
-
-        <SettingsBlock title={t("settings.account")} desc={t("settings.account_desc")}>
+        {/* ── Пользовательская колода ── */}
+        <SettingsBlock title={t("cdeck.settings_entry")}>
+          <p className="text-sm text-muted-foreground -mt-1">{t("cdeck.settings_entry_desc")}</p>
           <button
-            type="button"
-            onClick={handleSignOut}
-            disabled={loggingOut}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-red-300 dark:border-red-800 bg-background text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors disabled:opacity-50 disabled:cursor-wait"
-            data-testid="btn-sign-out"
+            onClick={() => navigate("/custom-deck")}
+            disabled={cards.length === 0}
+            className="w-full flex items-center justify-between px-5 py-4 rounded-2xl border border-border bg-background transition-all text-left hover:opacity-90 active:scale-[0.99] disabled:opacity-40 disabled:cursor-default"
           >
-            <LogOut size={14} />
-            {loggingOut ? t("settings.logging_out") : t("settings.logout")}
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center border border-border bg-muted/30">
+                <SlidersHorizontal size={16} className="text-foreground" />
+              </div>
+              <div>
+                <p className="font-semibold text-sm text-foreground">{t("cdeck.settings_entry")}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{t("cdeck.desc")}</p>
+              </div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-muted-foreground shrink-0">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </button>
-        </SettingsBlock>
-
-        <SettingsBlock title={t("settings.export")} desc={t("settings.export_desc")}>
-          <button
-            onClick={exportData}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-foreground hover:bg-muted/50 transition-colors"
-            data-testid="btn-export"
-          >
-            <Download size={14} />
-            {t("settings.export_btn")}
-          </button>
-          <p className="text-xs text-muted-foreground mt-2">{cards.length} {t("settings.cards_count")}</p>
         </SettingsBlock>
 
         <SettingsBlock title={t("settings.import")} desc={t("settings.import_desc")}>
@@ -254,53 +243,39 @@ export default function Settings() {
           </div>
         </SettingsBlock>
 
-        {/* ── Все карточки ── */}
-        <SettingsBlock title={t("section.all")}>
+        <SettingsBlock title={t("settings.export")} desc={t("settings.export_desc")}>
           <button
-            onClick={() => navigate("/session?deck=all")}
-            disabled={cards.length === 0}
-            data-testid="settings-deck-all"
-            className="w-full flex flex-col px-5 py-5 rounded-2xl border border-border bg-background transition-all text-left min-h-[120px] hover:opacity-90 active:scale-[0.99] disabled:opacity-40 disabled:cursor-default"
+            onClick={exportData}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-foreground hover:bg-muted/50 transition-colors"
+            data-testid="btn-export"
           >
-            <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0"
-              style={{ background: "var(--all)22", borderColor: "var(--all)55" }}
-            >
-              <Layers size={18} style={{ color: "var(--all)" }} />
-            </div>
-            <div className="mt-3 flex-1">
-              <p className="font-semibold text-sm text-foreground">{t("deck.all")}</p>
-              <p className="text-xs text-muted-foreground mt-1">{cards.length ? t("deck.all.sub.has") : t("deck.all.sub.empty")}</p>
-            </div>
-            <div className="flex items-center justify-end gap-1.5 mt-auto pt-2">
-              <span className="text-2xl font-bold" style={{ color: cards.length > 0 ? "var(--all)" : "var(--muted-foreground)", letterSpacing: "-0.04em" }}>{cards.length}</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-muted-foreground">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </div>
+            <Download size={14} />
+            {t("settings.export_btn")}
           </button>
+          <p className="text-xs text-muted-foreground mt-2">{cards.length} {t("settings.cards_count")}</p>
         </SettingsBlock>
 
-        {/* ── Пользовательская колода ── */}
-        <SettingsBlock title={t("cdeck.settings_entry")}>
-          <p className="text-sm text-muted-foreground -mt-1">{t("cdeck.settings_entry_desc")}</p>
+        <SettingsBlock title={t("settings.mode")} desc={t("settings.mode_desc")}>
+          <div className="flex gap-2">
+            <ThemeBtn active={!mirror} onClick={() => setMirror(false)} data-testid="btn-mode-normal">
+              <Layers size={14} /> {t("settings.mode_normal")}
+            </ThemeBtn>
+            <ThemeBtn active={mirror} onClick={() => setMirror(true)} data-testid="btn-mode-mirror">
+              <ArrowLeftRight size={14} /> {t("settings.mode_mirror")}
+            </ThemeBtn>
+          </div>
+        </SettingsBlock>
+
+        <SettingsBlock title={t("settings.account")} desc={t("settings.account_desc")}>
           <button
-            onClick={() => navigate("/custom-deck")}
-            disabled={cards.length === 0}
-            className="w-full flex items-center justify-between px-5 py-4 rounded-2xl border border-border bg-background transition-all text-left hover:opacity-90 active:scale-[0.99] disabled:opacity-40 disabled:cursor-default"
+            type="button"
+            onClick={handleSignOut}
+            disabled={loggingOut}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-red-300 dark:border-red-800 bg-background text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors disabled:opacity-50 disabled:cursor-wait"
+            data-testid="btn-sign-out"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center border border-border bg-muted/30">
-                <SlidersHorizontal size={16} className="text-foreground" />
-              </div>
-              <div>
-                <p className="font-semibold text-sm text-foreground">{t("cdeck.settings_entry")}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{t("cdeck.desc")}</p>
-              </div>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-muted-foreground shrink-0">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
+            <LogOut size={14} />
+            {loggingOut ? t("settings.logging_out") : t("settings.logout")}
           </button>
         </SettingsBlock>
 
