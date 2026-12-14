@@ -244,7 +244,7 @@ export default function CustomDeck() {
 
   const { start: startAudioSession } = useAudioPlayer();
   const audioCards = useMemo(
-    () => filteredCards.filter(c => extractAudioUrls(c.front).length + extractAudioUrls(c.back).length > 0),
+    () => filteredCards.filter(c => extractAudioUrls(c.front).length > 0 && extractAudioUrls(c.back).length > 0),
     [filteredCards]
   );
 

@@ -3,11 +3,13 @@ import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
-import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home } from "lucide-react";
+import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2 } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
 import { matchesCardSearch } from "@/lib/cardSearch";
 import { isMirror } from "@/lib/mirror";
+import { extractAudioUrls } from "@/components/LinkifiedText";
+import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
 
 export function Layout({ children, onSearch, searchQuery }: {
   children: ReactNode;
@@ -42,6 +44,18 @@ export function Layout({ children, onSearch, searchQuery }: {
   const searchCount = useMemo(() => {
     return cards.filter(c => matchesCardSearch(c, query)).length;
   }, [cards, query]);
+
+  const { start: startAudioSession } = useAudioPlayer();
+  const hasAudioBoth = (c: (typeof cards)[number]) =>
+    extractAudioUrls(c.front).length > 0 && extractAudioUrls(c.back).length > 0;
+  const todayAudioCards = useMemo(
+    () => cards.filter(c => c.reviewAt >= sToday && c.reviewAt < sTomorrow && hasAudioBoth(c)),
+    [cards, sToday, sTomorrow],
+  );
+  const allAudioCards = useMemo(
+    () => cards.filter(hasAudioBoth),
+    [cards],
+  );
 
   const openDeck = (deck: string) => {
     // Reopening the active deck must start a fresh queue, even when its path
@@ -230,6 +244,26 @@ export function Layout({ children, onSearch, searchQuery }: {
             />
           </section>
 
+          {/* Фоновое прослушивание */}
+          <section className="shrink-0 mt-5 space-y-2">
+            <ListenBtn
+              icon={<Volume2 size={16} />}
+              label={t("home.listen_today")}
+              count={todayAudioCards.length}
+              disabled={todayAudioCards.length === 0}
+              onClick={() => startAudioSession(todayAudioCards, t("deck.today"))}
+              testId="listen-today"
+            />
+            <ListenBtn
+              icon={<Volume2 size={16} />}
+              label={t("home.listen_custom")}
+              count={allAudioCards.length}
+              disabled={allAudioCards.length === 0}
+              onClick={() => startAudioSession(allAudioCards, t("cdeck.title"))}
+              testId="listen-custom"
+            />
+          </section>
+
         </div>
 
         {/* Bottom nav */}
@@ -327,6 +361,30 @@ function DeckBtn({ icon, accentColor, title, subtitle, count, active, disabled, 
           <polyline points="9 18 15 12 9 6" />
         </svg>
       </div>
+    </button>
+  );
+}
+
+function ListenBtn({ icon, label, count, disabled, onClick, testId }: {
+  icon: ReactNode; label: string; count: number; disabled?: boolean; onClick: () => void; testId?: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      data-testid={testId}
+      className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl border border-border bg-card transition-all text-left
+        ${disabled ? "opacity-45 cursor-default" : "hover:opacity-90 active:scale-[0.99] cursor-pointer"}`}
+    >
+      <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-border bg-muted/30 text-foreground">
+        {icon}
+      </div>
+      <span className="flex-1 min-w-0 text-sm font-medium text-foreground">{label}</span>
+      {count > 0 && (
+        <span className="text-xs font-bold min-w-[24px] h-6 flex items-center justify-center rounded-full px-1.5 bg-muted text-foreground shrink-0">
+          {count}
+        </span>
+      )}
     </button>
   );
 }

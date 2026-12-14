@@ -1,5 +1,5 @@
 import { createContext, useContext, useRef, useState, useCallback, useEffect, type ReactNode } from "react";
-import { Volume2, Play, Pause, X, CheckCircle2 } from "lucide-react";
+import { Volume2, Play, Pause, X, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { useCards, requestAudioPlay } from "@/contexts/CardsContext";
 import { extractAudioUrls } from "@/components/LinkifiedText";
@@ -19,8 +19,6 @@ interface AudioPlayerState {
   label: string;
   cardNum: number;   // 1-based
   cardsTotal: number;
-  fileNum: number;   // 1-based
-  filesTotal: number;
   side: Side;
   limitNotice: boolean;
 }
@@ -30,6 +28,7 @@ interface AudioPlayerApi extends AudioPlayerState {
   pause: () => void;
   resume: () => void;
   stop: () => void;
+  skipToCard: (delta: number) => void;
 }
 
 const AudioPlayerContext = createContext<AudioPlayerApi | null>(null);
@@ -50,13 +49,12 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     label: "",
     cardNum: 0,
     cardsTotal: 0,
-    fileNum: 0,
-    filesTotal: 0,
     side: "front",
     limitNotice: false,
   });
 
   const queueRef = useRef<QueueItem[]>([]);
+  const cardsRef = useRef<Card[]>([]);
   const generationRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -102,7 +100,6 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       ...s,
       active: true,
       status: "playing",
-      fileNum: idx + 1,
       cardNum: item.cardIndex + 1,
       side: item.side,
     }));
@@ -163,6 +160,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     });
     if (queue.length === 0) return;
     queueRef.current = queue;
+    cardsRef.current = cards;
     endedRef.current = false;
     setState(s => ({
       ...s,
@@ -171,8 +169,6 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       label,
       cardNum: queue[0].cardIndex + 1,
       cardsTotal: cards.length,
-      fileNum: 1,
-      filesTotal: queue.length,
       side: queue[0].side,
       limitNotice: false,
     }));
@@ -213,12 +209,30 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     setState(s => (s.active ? { ...s, status: "playing" } : s));
   }, []);
 
+  // Перемотка на соседнюю карточку (не файл): delta = -1 / +1.
+  const skipToCard = useCallback((delta: number) => {
+    const queue = queueRef.current;
+    if (queue.length === 0) return;
+    const curCard = queue[currentIdxRef.current]?.cardIndex;
+    if (curCard == null) return;
+    const target = curCard + delta;
+    if (target < 0 || target >= cardsRef.current.length) return;
+    const idx = queue.findIndex(q => q.cardIndex === target);
+    if (idx < 0) return;
+    generationRef.current++;
+    clearTimer();
+    killAudio();
+    endedRef.current = false;
+    playItemRef.current(idx);
+  }, []);
+
   const api: AudioPlayerApi = {
     ...state,
     start,
     pause,
     resume,
     stop,
+    skipToCard,
   };
 
   // Stop playback when the provider unmounts (account switch, logout).
@@ -269,30 +283,43 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
                 <div className="h-1.5 rounded-full bg-muted overflow-hidden">
                   <div
                     className="h-full rounded-full bg-primary transition-all"
-                    style={{ width: `${state.filesTotal ? (state.fileNum / state.filesTotal) * 100 : 0}%` }}
+                    style={{ width: `${state.cardsTotal ? (state.cardNum / state.cardsTotal) * 100 : 0}%` }}
                   />
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">
-                    {fmt("audio.files_progress", state.fileNum, state.filesTotal)}
-                  </span>
+                <div className="flex items-center justify-center gap-3">
+                  <button
+                    onClick={() => skipToCard(-1)}
+                    title={t("audio.prev_card")}
+                    data-testid="audio-prev-card"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-foreground hover:bg-muted/50 transition-colors"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
                   {state.status === "playing" ? (
                     <button
                       onClick={pause}
                       title={t("audio.pause")}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                     >
-                      <Pause size={14} />
+                      <Pause size={15} />
                     </button>
                   ) : (
                     <button
                       onClick={resume}
                       title={t("audio.play")}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                     >
-                      <Play size={14} />
+                      <Play size={15} />
                     </button>
                   )}
+                  <button
+                    onClick={() => skipToCard(1)}
+                    title={t("audio.next_card")}
+                    data-testid="audio-next-card"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-foreground hover:bg-muted/50 transition-colors"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
                 </div>
               </>
             )}
