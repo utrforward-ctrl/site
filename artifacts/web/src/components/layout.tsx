@@ -3,13 +3,14 @@ import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
-import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2 } from "lucide-react";
+import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2, Printer } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
 import { matchesCardSearch } from "@/lib/cardSearch";
 import { isMirror } from "@/lib/mirror";
 import { extractAudioUrls } from "@/components/LinkifiedText";
 import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
+import { PrintDeckDialog } from "@/components/PrintDeckDialog";
 
 export function Layout({ children, onSearch, searchQuery }: {
   children: ReactNode;
@@ -70,6 +71,7 @@ export function Layout({ children, onSearch, searchQuery }: {
 
   const [limitNotice, setLimitNotice] = useState(false);
   const [mirrorNotice, setMirrorNotice] = useState(false);
+  const [printOpen, setPrintOpen] = useState(false);
 
   const handleAdd = () => {
     if (isMirror()) {
@@ -293,6 +295,16 @@ export function Layout({ children, onSearch, searchQuery }: {
           >
             <Download size={16} />
           </button>
+          <button
+            onClick={() => setPrintOpen(true)}
+            disabled={cards.length === 0}
+            title={t("print.title")}
+            aria-label={t("print.title")}
+            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium transition-colors text-muted-foreground hover:bg-sidebar-accent hover:text-foreground disabled:opacity-30 disabled:cursor-default"
+            data-testid="nav-print"
+          >
+            <Printer size={16} />
+          </button>
         </div>
       </nav>
 
@@ -300,6 +312,8 @@ export function Layout({ children, onSearch, searchQuery }: {
       <main className="flex-1 min-h-0 overflow-y-auto">
         {children}
       </main>
+
+      {printOpen && <PrintDeckDialog onClose={() => setPrintOpen(false)} />}
     </div>
   );
 }
