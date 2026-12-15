@@ -25,10 +25,14 @@ const DOOR_PHRASES: Record<Language, string> = {
   hu: "Válaszd ki az anyanyelvedet",
 };
 
-// Центры 21 экрана на фоновой картинке (800×432), в % от сцены:
-// 3 ряда по 7 колонок. Порядок языков в LANGUAGES = порядок экранов.
-const SCREEN_X = [26.1, 36.0, 45.9, 55.6, 65.2, 74.9, 85.2];
-const SCREEN_Y = [22.3, 36.3, 50.4];
+// Центры 21 экрана на фоновой картинке (800×432), в % от сцены,
+// измерены по пикселям (видимой части экрана; нижний ряд частично
+// закрыт людьми, поэтому его центры выше). Порядок = порядок LANGUAGES.
+const SCREENS: Array<[number, number]> = [
+  [25.9, 22.2], [35.9, 22.2], [45.8, 22.2], [55.4, 22.2], [65.1, 22.2], [74.8, 22.2], [85.1, 22.2],
+  [25.9, 36.0], [35.9, 36.0], [45.8, 36.0], [55.4, 36.0], [65.8, 36.0], [75.5, 36.0], [85.8, 36.0],
+  [25.9, 48.8], [35.9, 49.0], [45.8, 49.2], [55.4, 49.4], [65.1, 49.2], [74.8, 49.3], [85.1, 49.2],
+];
 
 const DOOR_CSS = `
 .door-wrap { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #140d05; }
@@ -41,10 +45,8 @@ const DOOR_CSS = `
 .door-btn:focus-visible { outline: 2px solid rgba(255, 216, 130, 0.9); outline-offset: 3px; border-radius: 6px; }
 .door-label { position: relative; color: #2b1a04; font-size: clamp(7px, 1.5cqw, 21px); font-weight: 700; line-height: 1.15; text-shadow: 0 1px 4px rgba(255, 236, 190, 0.6); }
 .door-btn.door-long .door-label { font-size: clamp(6px, 1.18cqw, 17px); }
-.door-floor { position: absolute; left: 5%; right: 5%; top: 63%; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2.4cqw; row-gap: 0.5cqh; transform: perspective(26cqw) rotateX(44deg); transform-origin: 50% 0; pointer-events: none; }
-.door-floor span { font-size: clamp(9px, 1.35cqw, 19px); font-weight: 600; line-height: 1.3; white-space: nowrap; }
-.door-floor .door-p1 { color: #5a2e08; }
-.door-floor .door-p2 { color: #7c4a10; }
+.door-floor { position: absolute; left: 5%; right: 5%; top: 77%; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2.4cqw; row-gap: 0.5cqh; transform: perspective(26cqw) rotateX(44deg); transform-origin: 50% 0; pointer-events: none; }
+.door-floor span { color: var(--primary); font-size: clamp(9px, 1.35cqw, 19px); font-weight: 600; line-height: 1.3; white-space: nowrap; text-shadow: 0 1px 5px rgba(30, 20, 8, 0.45); }
 @media (max-aspect-ratio: 1/1) { .door-scene { width: 100vw; } }
 `;
 
@@ -63,7 +65,7 @@ export default function DoorPage({ onChoose }: { onChoose: (l: Language) => void
             key={l.code}
             type="button"
             className={"door-btn" + (l.native.length >= 13 ? " door-long" : "")}
-            style={{ left: SCREEN_X[i % 7] + "%", top: SCREEN_Y[Math.floor(i / 7)] + "%" }}
+            style={{ left: SCREENS[i][0] + "%", top: SCREENS[i][1] + "%" }}
             onClick={() => onChoose(l.code)}
             aria-label={l.native}
           >
@@ -71,8 +73,8 @@ export default function DoorPage({ onChoose }: { onChoose: (l: Language) => void
           </button>
         ))}
         <div className="door-floor">
-          {LANGUAGES.map((l, i) => (
-            <span key={l.code} className={i % 2 ? "door-p2" : "door-p1"} dir={l.code === "ar" ? "rtl" : undefined}>
+          {LANGUAGES.map((l) => (
+            <span key={l.code} dir={l.code === "ar" ? "rtl" : undefined}>
               {DOOR_PHRASES[l.code]}
             </span>
           ))}
