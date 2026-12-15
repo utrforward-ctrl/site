@@ -8,7 +8,7 @@ const UPDATED = "15.12.2026";
 const PRIVACY_EN: Section[] = [
   { h: "General", p: [
     "This policy describes what personal data the «Учебное пространство» service (linghammer.com, the “Service”) processes, why, and on what terms.",
-    "Data controller: Serhii Ritchie (utrforward project). Contact for all privacy-related questions and requests: utrforward@gmail.com.",
+    "Data controller: Serhii Ritchie (utrforward project). Contact for all privacy-related questions and requests: info@linghammer.com.",
   ]},
   { h: "Data we process", p: [
     "Account data: your email address (authentication is handled by Clerk).",
@@ -33,7 +33,7 @@ const PRIVACY_EN: Section[] = [
     "No advertising trackers or third-party user analytics are used, therefore no tracking-consent banner is presented.",
   ]},
   { h: "Your rights", p: [
-    "You may request access to your data, its correction or deletion, and withdraw your consent. Send requests to utrforward@gmail.com; we respond within 30 days.",
+    "You may request access to your data, its correction or deletion, and withdraw your consent. Send requests to info@linghammer.com; we respond within 30 days.",
     "EU residents are entitled to GDPR rights; residents of Ukraine — to rights under the Ukrainian personal data protection law.",
   ]},
   { h: "Security and disclaimer", p: [
@@ -51,7 +51,7 @@ const PRIVACY_EN: Section[] = [
 const TERMS_EN: Section[] = [
   { h: "Acceptance", p: [
     "By using the «Учебное пространство» service (linghammer.com, the “Service”), you agree to these terms. If you do not agree, do not use the Service.",
-    "Service operator: Serhii Ritchie (utrforward project), contact: utrforward@gmail.com.",
+    "Service operator: Serhii Ritchie (utrforward project), contact: info@linghammer.com.",
   ]},
   { h: "Service description", p: [
     "The Service is a flashcard application with spaced repetition.",
