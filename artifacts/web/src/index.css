@@ -138,4 +138,13 @@
   html { @apply h-full; }
   body { @apply h-full; }
   #root { @apply h-full; }
+
+  /* Курсор-«рука» на всех кликабельных элементах.
+     Утилитарные классы (cursor-not-allowed и т.п.) перекрывают это правило. */
+  :where(button, [role="button"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="tab"], [role="checkbox"], [role="switch"], summary, label[for]) {
+    cursor: pointer;
+  }
+  :where(button:disabled, [role="button"]:disabled, [aria-disabled="true"]) {
+    cursor: default;
+  }
 }
