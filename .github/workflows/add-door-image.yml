@@ -1,0 +1,25 @@
+name: add-door-image
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download door image
+        run: |
+          curl -fsSL -A "Mozilla/5.0" "https://mistralaichatupprodswe.blob.core.windows.net/chat-images/assistant/7b/f6/31/7bf631d4-d65e-4358-956f-3d21d65d65dc/22518824-ef7f-4c74-806d-cd6aa6b69531/425e3ca6-af2b-4a18-847a-35f22b5d9be7.jpg" -o artifacts/web/public/door.jpg
+          SIZE=$(stat -c%s artifacts/web/public/door.jpg)
+          MAGIC=$(head -c 3 artifacts/web/public/door.jpg | od -An -tx1 | tr -d ' \n')
+          echo "size=$SIZE magic=$MAGIC"
+          if [ "$SIZE" -lt 100000 ] || [ "$SIZE" -gt 900000 ]; then echo "BAD SIZE"; exit 1; fi
+          if [ "$MAGIC" != "ffd8ff" ]; then echo "NOT JPEG"; exit 1; fi
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add artifacts/web/public/door.jpg
+          git commit -qm "add door.jpg (door page background)"
+          git push
