@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { LANGUAGES, type Language } from "@/lib/i18n";
 
 // Фразы «выбери свой родной язык» — по одной на каждый из 21 языка.
@@ -26,82 +25,56 @@ const DOOR_PHRASES: Record<Language, string> = {
   hu: "Válaszd ki az anyanyelvedet",
 };
 
-// Хаотичная раскладка фраз вокруг блока кнопок (координаты в долях окна).
-// teal: true — бирюзовый, false — бежевый; соседние по пространству не совпадают.
-type Spot = { code: Language; style: CSSProperties; teal: boolean; side?: boolean };
-
-const PHRASE_SPOTS: Spot[] = [
-  // верхняя полоса
-  { code: "es", teal: true,  style: { left: "2%", top: "1.5vh" } },
-  { code: "ja", teal: false, style: { left: "21%", top: "4.6vh" } },
-  { code: "it", teal: true,  style: { left: "39%", top: "1.2vh" } },
-  { code: "pl", teal: false, style: { left: "57%", top: "5vh" } },
-  { code: "tr", teal: true,  style: { left: "75%", top: "1.6vh" } },
-  { code: "ko", teal: false, style: { right: "2%", top: "4.2vh" } },
-  // нижняя полоса
-  { code: "de", teal: false, style: { left: "3%", bottom: "4.4vh" } },
-  { code: "fr", teal: true,  style: { left: "22%", bottom: "1.3vh" } },
-  { code: "pt", teal: false, style: { left: "41%", bottom: "4.9vh" } },
-  { code: "hi", teal: true,  style: { left: "60%", bottom: "1.5vh" } },
-  { code: "sv", teal: false, style: { left: "78%", bottom: "4.6vh" } },
-  { code: "cs", teal: true,  style: { right: "2.5%", bottom: "1.4vh" } },
-  // левая полоса
-  { code: "nl", teal: true,  side: true, style: { left: "1.5%", top: "17%", maxWidth: "10vw" } },
-  { code: "el", teal: false, side: true, style: { left: "2.6%", top: "34%", maxWidth: "10vw" } },
-  { code: "ro", teal: true,  side: true, style: { left: "1%", top: "52%", maxWidth: "10vw" } },
-  { code: "uk", teal: false, side: true, style: { left: "2.3%", top: "69%", maxWidth: "10vw" } },
-  { code: "hu", teal: true,  side: true, style: { left: "1.2%", top: "86%", maxWidth: "10vw" } },
-  // правая полоса
-  { code: "ar", teal: false, side: true, style: { right: "1%", top: "20%", maxWidth: "10vw" } },
-  { code: "sh", teal: true,  side: true, style: { right: "2.4%", top: "42%", maxWidth: "10vw" } },
-  { code: "ru", teal: false, side: true, style: { right: "1.2%", top: "63%", maxWidth: "10vw" } },
-  { code: "en", teal: true,  side: true, style: { right: "2%", top: "82%", maxWidth: "10vw" } },
-];
+// Центры 21 экрана на фоновой картинке (800×432), в % от сцены:
+// 3 ряда по 7 колонок. Порядок языков в LANGUAGES = порядок экранов.
+const SCREEN_X = [26.1, 36.0, 45.9, 55.6, 65.2, 74.9, 85.2];
+const SCREEN_Y = [22.3, 36.3, 50.4];
 
 const DOOR_CSS = `
-.door-phrase { position: absolute; font-size: clamp(11px, 1.9vh, 20px); font-weight: 500; line-height: 1.35; }
-.door-block { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: min(84vh, 56.9vw); aspect-ratio: 1.618; container-type: size; }
-.door-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(3, 1fr); gap: 1.1%; width: 100%; height: 100%; }
-.door-btn { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid currentColor; border-radius: clamp(8px, 1.4vh, 16px); background: #000000; color: #5eead4; cursor: pointer; padding: 2% 4%; line-height: 1.2; font-weight: 600; font-family: inherit; transition: background 0.15s ease, transform 0.15s ease; }
-.door-btn:hover { background: color-mix(in srgb, #5eead4 18%, #000000); transform: translateY(-2px); }
-.door-btn .door-label { font-size: min(2.4vh, 2.05cqw); }
-.door-btn.door-long .door-label { font-size: min(1.75vh, 1.42cqw); }
-@media (max-aspect-ratio: 1/1) {
-  .door-block { height: auto; width: 92vw; }
-  .door-side { display: none; }
-}
+.door-wrap { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #140d05; }
+.door-scene { position: relative; width: min(100vw, 185.2vh); aspect-ratio: 800 / 432; container-type: size; }
+.door-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.door-btn { position: absolute; transform: translate(-50%, -50%); width: 11%; height: 15%; display: flex; align-items: center; justify-content: center; padding: 0; background: transparent; border: 0; cursor: pointer; font-family: inherit; }
+.door-btn::before { content: ""; position: absolute; inset: -14%; border-radius: 999px; background: radial-gradient(closest-side, rgba(255, 216, 130, 0.8), rgba(255, 216, 130, 0)); opacity: 0; transition: opacity 0.18s ease; pointer-events: none; }
+.door-btn:hover::before, .door-btn:focus-visible::before { opacity: 1; }
+.door-btn:focus { outline: none; }
+.door-btn:focus-visible { outline: 2px solid rgba(255, 216, 130, 0.9); outline-offset: 3px; border-radius: 6px; }
+.door-label { position: relative; color: #2b1a04; font-size: clamp(7px, 1.5cqw, 21px); font-weight: 700; line-height: 1.15; text-shadow: 0 1px 4px rgba(255, 236, 190, 0.6); }
+.door-btn.door-long .door-label { font-size: clamp(6px, 1.18cqw, 17px); }
+.door-floor { position: absolute; left: 5%; right: 5%; top: 63%; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2.4cqw; row-gap: 0.5cqh; transform: perspective(26cqw) rotateX(44deg); transform-origin: 50% 0; pointer-events: none; }
+.door-floor span { font-size: clamp(9px, 1.35cqw, 19px); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.door-floor .door-p1 { color: #5a2e08; }
+.door-floor .door-p2 { color: #7c4a10; }
+@media (max-aspect-ratio: 1/1) { .door-scene { width: 100vw; } }
 `;
 
 // Страница-дверь: показывается при первом заходе на сайт.
-// 21 кнопка (3 ряда по 7) в прямоугольнике золотого сечения, вокруг —
-// фразы «выбери свой родной язык» на всех 21 языках; фон горчичный (амбер сайта),
-// кнопки чёрные с бирюзовым текстом.
+// Фон — зал с 21 «ламповым» экраном; каждый экран — кнопка выбора языка
+// (при наведении экран светится ярче). На полу в перспективе — фразы
+// «выбери свой родной язык» на всех 21 языках.
 export default function DoorPage({ onChoose }: { onChoose: (l: Language) => void }) {
   return (
-    <div className="fixed inset-0 z-[100] overflow-hidden" style={{ background: "#fbbf24" }}>
+    <div className="door-wrap">
       <style>{DOOR_CSS}</style>
-      {PHRASE_SPOTS.map((spot) => (
-        <span
-          key={spot.code}
-          className={"door-phrase" + (spot.side ? " door-side" : "")}
-          dir={spot.code === "ar" ? "rtl" : undefined}
-          style={{ ...spot.style, color: spot.teal ? "var(--primary)" : "var(--foreground)" }}
-        >
-          {DOOR_PHRASES[spot.code]}
-        </span>
-      ))}
-      <div className="door-block">
-        <div className="door-grid">
-          {LANGUAGES.map((l) => (
-              <button
-                key={l.code}
-                type="button"
-                className={"door-btn" + (l.native.length >= 13 ? " door-long" : "")}
-                onClick={() => onChoose(l.code)}
-                aria-label={l.native}
-              >
-                <span className="door-label">{l.native}</span>
-              </button>
+      <div className="door-scene">
+        <img className="door-bg" src="/door.jpg" alt="" draggable={false} />
+        {LANGUAGES.map((l, i) => (
+          <button
+            key={l.code}
+            type="button"
+            className={"door-btn" + (l.native.length >= 13 ? " door-long" : "")}
+            style={{ left: SCREEN_X[i % 7] + "%", top: SCREEN_Y[Math.floor(i / 7)] + "%" }}
+            onClick={() => onChoose(l.code)}
+            aria-label={l.native}
+          >
+            <span className="door-label">{l.native}</span>
+          </button>
+        ))}
+        <div className="door-floor">
+          {LANGUAGES.map((l, i) => (
+            <span key={l.code} className={i % 2 ? "door-p2" : "door-p1"} dir={l.code === "ar" ? "rtl" : undefined}>
+              {DOOR_PHRASES[l.code]}
+            </span>
           ))}
         </div>
       </div>
