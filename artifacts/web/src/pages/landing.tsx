@@ -1,4 +1,4 @@
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Show } from "@clerk/react";
 import { useDemoMode } from "@/App";
 import { useT } from "@/lib/i18n";
@@ -255,6 +255,7 @@ function TextSection({ id, title, children, muted }: {
 export default function Landing() {
   const [, setLocation] = useLocation();
   const { enterDemo } = useDemoMode();
+  const { lang } = useT();
   const L = useL();
 
   const handleDemo = () => {
@@ -384,6 +385,8 @@ export default function Landing() {
           <a href="#goals" className="hover:text-foreground transition-colors">{L("nav.link1")}</a>
           <a href="#srs" className="hover:text-foreground transition-colors">{L("nav.link2")}</a>
           <a href="#scenarios" className="hover:text-foreground transition-colors">{L("nav.link3")}</a>
+          <Link href="/privacy" className="hover:text-foreground transition-colors">{lang === "ru" ? "Конфиденциальность" : "Privacy"}</Link>
+          <Link href="/terms" className="hover:text-foreground transition-colors">{lang === "ru" ? "Правила" : "Terms"}</Link>
         </div>
         <span>© 2025 {L("brand")}</span>
       </footer>
