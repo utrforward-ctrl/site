@@ -1,4 +1,4 @@
-// Индекс дополнительных переводов: объединяет 11 порций и содержит заголовки Clerk (вход/регистрация).
+// Индекс дополнительных переводов: объединяет 12 порций и содержит заголовки Clerk (вход/регистрация).
 import { EXTRA_1 } from "./i18n-extra-1";
 import { EXTRA_2 } from "./i18n-extra-2";
 import { EXTRA_3 } from "./i18n-extra-3";
@@ -10,12 +10,13 @@ import { EXTRA_8 } from "./i18n-extra-8";
 import { EXTRA_9 } from "./i18n-extra-9";
 import { EXTRA_10 } from "./i18n-extra-10";
 import { EXTRA_11 } from "./i18n-extra-11";
+import { EXTRA_12 } from "./i18n-extra-12";
 
 // Все дополнительные переводы одним словарём: код языка -> ключ -> строка.
 // ВАЖНО: порции пересекаются по языкам (EXTRA_7 добавляет ключи «зеркала» к 18
 // языкам из EXTRA_1..6), поэтому сливаем по-язычно, а не заменой целых блоков.
 const EXTRA_PARTS: Record<string, Record<string, string>>[] = [
-  EXTRA_1, EXTRA_2, EXTRA_3, EXTRA_4, EXTRA_5, EXTRA_6, EXTRA_7, EXTRA_8, EXTRA_9, EXTRA_10, EXTRA_11,
+  EXTRA_1, EXTRA_2, EXTRA_3, EXTRA_4, EXTRA_5, EXTRA_6, EXTRA_7, EXTRA_8, EXTRA_9, EXTRA_10, EXTRA_11, EXTRA_12,
 ];
 const extraMerged: Record<string, Record<string, string>> = {};
 for (const part of EXTRA_PARTS) {

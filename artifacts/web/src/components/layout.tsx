@@ -3,6 +3,7 @@ import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
+import { useAuth } from "@clerk/react";
 import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2, Printer } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
@@ -11,6 +12,71 @@ import { isMirror } from "@/lib/mirror";
 import { extractAudioUrls } from "@/components/LinkifiedText";
 import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
 import { PrintDeckDialog } from "@/components/PrintDeckDialog";
+
+// Блок подписки на экране истечения пробного периода.
+// Показывается только когда продажа включена на сервере (app_config billing_enabled).
+function ExpiredSubscribe({ t }: { t: (key: string) => string }) {
+  const { getToken } = useAuth();
+  const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState<"" | "monthly" | "yearly">("");
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/billing/status")
+      .then((r) => r.json())
+      .then((d) => { if (alive) setEnabled(!!d.enabled); })
+      .catch(() => { if (alive) setEnabled(false); });
+    return () => { alive = false; };
+  }, []);
+
+  const startCheckout = async (tier: "monthly" | "yearly") => {
+    setBusy(tier);
+    setError(false);
+    try {
+      const token = await getToken();
+      const res = await fetch(`/api/billing/checkout?tier=${tier}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.url === "string" && data.url) {
+          window.location.href = data.url;
+          return;
+        }
+      }
+      setError(true);
+    } catch {
+      setError(true);
+    }
+    setBusy("");
+  };
+
+  if (enabled !== true) return null;
+
+  return (
+    <div className="w-full flex flex-col gap-2 mt-2">
+      <p className="text-sm font-medium text-foreground">{t("plan.sub_heading")}</p>
+      <button
+        type="button"
+        disabled={busy !== ""}
+        onClick={() => startCheckout("monthly")}
+        className="h-10 rounded-2xl bg-primary text-primary-foreground text-sm font-medium transition-colors hover:bg-primary/90 disabled:opacity-60"
+      >
+        {busy === "monthly" ? "…" : t("plan.sub_month")}
+      </button>
+      <button
+        type="button"
+        disabled={busy !== ""}
+        onClick={() => startCheckout("yearly")}
+        className="h-10 rounded-2xl border border-border bg-card text-foreground text-sm font-medium transition-colors hover:bg-sidebar-accent disabled:opacity-60"
+      >
+        {busy === "yearly" ? "…" : t("plan.sub_year")}
+      </button>
+      {error && <p className="text-xs text-destructive">{t("plan.sub_err")}</p>}
+    </div>
+  );
+}
 
 export function Layout({ children, onSearch, searchQuery }: {
   children: ReactNode;
@@ -109,6 +175,7 @@ export function Layout({ children, onSearch, searchQuery }: {
           <AlertCircle size={40} className="text-destructive" />
           <h1 className="text-xl font-bold text-foreground">{t("plan.expired_title")}</h1>
           <p className="text-sm text-muted-foreground leading-relaxed">{t("plan.expired_text")}</p>
+          <ExpiredSubscribe t={t} />
           <Link
             href="/landing"
             className="mt-2 inline-flex items-center gap-1.5 h-10 px-4 rounded-2xl border border-border bg-card text-foreground text-sm font-medium transition-colors hover:bg-sidebar-accent"
