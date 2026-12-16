@@ -4,7 +4,7 @@ import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
 import { useAuth } from "@clerk/react";
-import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2, Printer } from "lucide-react";
+import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
 import { matchesCardSearch } from "@/lib/cardSearch";
@@ -12,6 +12,7 @@ import { isMirror } from "@/lib/mirror";
 import { extractAudioUrls } from "@/components/LinkifiedText";
 import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
 import { PrintDeckDialog } from "@/components/PrintDeckDialog";
+import { APP_APK_URL, APP_DOWNLOAD_LABEL } from "@/lib/downloadApp";
 
 // Блок подписки на экране истечения пробного периода.
 // Показывается только когда продажа включена на сервере (app_config billing_enabled).
@@ -83,7 +84,7 @@ export function Layout({ children, onSearch, searchQuery }: {
   onSearch?: (q: string) => void;
   searchQuery?: string;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const { theme } = useTheme();
   const { cards, addBlankCard, plan, trialExpired, cardLimitBlocked } = useCards();
   const [location, navigate] = useLocation();
@@ -372,6 +373,15 @@ export function Layout({ children, onSearch, searchQuery }: {
           >
             <Printer size={16} />
           </button>
+          <a
+            href={APP_APK_URL}
+            title={APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
+            aria-label={APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
+            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium transition-colors text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+            data-testid="nav-download-app"
+          >
+            <Smartphone size={16} />
+          </a>
         </div>
       </nav>
 
