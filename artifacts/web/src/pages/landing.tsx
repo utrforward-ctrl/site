@@ -10,6 +10,31 @@ import {
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+// Подпись кнопки скачивания Android-приложения (на всех 21 языках сайта).
+const DOWNLOAD_LABEL: Record<string, string> = {
+  ru: "Скачать для Android",
+  en: "Download for Android",
+  es: "Descargar para Android",
+  pt: "Baixar para Android",
+  de: "Für Android herunterladen",
+  fr: "Télécharger pour Android",
+  ja: "Android向けにダウンロード",
+  tr: "Android için indir",
+  ko: "Android용 다운로드",
+  hi: "Android के लिए डाउनलोड करें",
+  it: "Scarica per Android",
+  pl: "Pobierz na Androida",
+  uk: "Завантажити для Android",
+  nl: "Downloaden voor Android",
+  ro: "Descarcă pentru Android",
+  ar: "حمّل لنظام Android",
+  sh: "Preuzmi za Android",
+  el: "Λήψη για Android",
+  cs: "Stáhnout pro Android",
+  sv: "Ladda ner för Android",
+  hu: "Letöltés Androidra",
+};
+
 // Текст лендинга на языке приложения; пока нет перевода — русский.
 function useL() {
   const { lang } = useT();
@@ -289,6 +314,13 @@ export default function Landing() {
           >
             {L("hero.demo")}
           </button>
+          <a
+            href="https://github.com/utrforward-ctrl/app/releases/latest/download/uchebnoe.apk"
+            className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-border text-foreground font-semibold hover:bg-muted/50 transition-colors text-base"
+          >
+            <Download size={17} />
+            {DOWNLOAD_LABEL[lang] ?? DOWNLOAD_LABEL.en}
+          </a>
         </div>
         <AppPreview tryLabel={L("preview.try")} onDemo={handleDemo} />
       </section>
