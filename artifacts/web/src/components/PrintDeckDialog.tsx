@@ -7,6 +7,7 @@
 // и тот же HTML в iframe (print печатает только содержимое iframe).
 import { useMemo, useRef, useState } from "react";
 import { Printer, X } from "lucide-react";
+import { useAuth } from "@clerk/react";
 import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
@@ -29,6 +30,31 @@ const DECK_LABEL_KEY: Record<DeckId, string> = {
   today: "deck.today",
   overdue: "deck.overdue",
   custom: "cdeck.title",
+};
+
+// Сообщение об исчерпании бесплатного лимита распечаток (21 язык сайта).
+const PRINT_LIMIT_NOTICE: Record<string, string> = {
+  ru: "Лимит распечаток исчерпан. Печать без ограничений — в платной версии.",
+  en: "Print limit reached. Unlimited printing is available in the paid plan.",
+  es: "Has alcanzado el límite de impresiones. La impresión ilimitada está disponible en el plan de pago.",
+  pt: "Limite de impressões atingido. A impressão ilimitada está disponível no plano pago.",
+  de: "Drucklimit erreicht. Unbegrenztes Drucken ist im Bezahlplan verfügbar.",
+  fr: "Limite d'impression atteinte. L'impression illimitée est disponible dans l'offre payante.",
+  ja: "印刷の上限に達しました。無制限の印刷は有料プランでご利用いただけます。",
+  tr: "Baskı sınırına ulaşıldı. Sınırsız baskı ücretli planda mevcuttur.",
+  ko: "인쇄 한도에 도달했습니다. 무제한 인쇄는 유료 플랜에서 이용할 수 있습니다.",
+  hi: "प्रिंट सीमा पूरी हो गई है। असीमित प्रिंटिंग सशुल्क प्लान में उपलब्ध है।",
+  it: "Limite di stampe raggiunto. La stampa illimitata è disponibile nel piano a pagamento.",
+  pl: "Osiągnięto limit wydruków. Nieograniczony druk jest dostępny w planie płatnym.",
+  uk: "Ліміт роздруківок вичерпано. Необмежений друк — у платному тарифі.",
+  nl: "Printlimiet bereikt. Onbeperkt printen is beschikbaar in het betaalde abonnement.",
+  ro: "Limita de imprimări a fost atinsă. Tipărirea nelimitată este disponibilă în planul plătit.",
+  ar: "لقد بلغت حد الطباعة. الطباعة غير المحدودة متاحة في الخطة المدفوعة.",
+  sh: "Dostigli ste limit štampanja. Neograničeno štampanje je dostupno u plaćenom planu.",
+  el: "Εφτάσατε το όριο εκτύπωσης. Η απεριόριστη εκτύπωση είναι διαθέσιμη στο πληρωμένο πακέτο.",
+  cs: "Dosažen limit tisků. Neomezený tisk je k dispozici v placeném tarifu.",
+  sv: "Utskriftsgränsen har uppnåtts. Obegränsad utskrift finns i betalplanen.",
+  hu: "Elérte a nyomtatási limitet. Korlátlan nyomtatás a fizetős csomagban érhető el.",
 };
 
 function escapeHtml(s: string): string {
@@ -106,8 +132,10 @@ const PREVIEW_H = 1123;
 const PREVIEW_SCALE = 0.62;
 
 export function PrintDeckDialog({ onClose }: { onClose: () => void }) {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const { getToken } = useAuth();
   const { cards } = useCards();
+  const [printBlocked, setPrintBlocked] = useState(false);
   const [deck, setDeck] = useState<DeckId>("today");
   const [presetIdx, setPresetIdx] = useState(2);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -129,7 +157,25 @@ export function PrintDeckDialog({ onClose }: { onClose: () => void }) {
   const sheets = Math.max(1, Math.ceil(deckCards.length / preset.perPage));
   const html = useMemo(() => buildPrintHtml(deckCards, preset), [deckCards, preset]);
 
-  const handlePrint = () => {
+  // Перед печатью спрашиваем разрешение у сервера: бесплатный план —
+  // ограниченное число распечаток на аккаунт (PRINT_LIMIT), pro — без лимита.
+  const handlePrint = async () => {
+    try {
+      const token = await getToken();
+      const res = await fetch("/api/print-job", {
+        method: "POST",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (res.status === 403) {
+        const data = await res.json().catch(() => null);
+        if (data && data.code === "PRINT_LIMIT") {
+          setPrintBlocked(true);
+          return;
+        }
+      }
+    } catch {
+      // сервер недоступен — не мешаем печати
+    }
     const win = iframeRef.current?.contentWindow;
     if (win) {
       win.focus();
@@ -244,6 +290,11 @@ export function PrintDeckDialog({ onClose }: { onClose: () => void }) {
 
         {/* Подсказка и кнопка */}
         <p className="text-xs text-muted-foreground leading-relaxed">{t("print.hint")}</p>
+        {printBlocked && (
+          <p className="text-xs text-destructive" data-testid="print-limit-notice">
+            {PRINT_LIMIT_NOTICE[lang] ?? PRINT_LIMIT_NOTICE.en}
+          </p>
+        )}
         <div className="flex items-center justify-end gap-2">
           <button
             onClick={onClose}
