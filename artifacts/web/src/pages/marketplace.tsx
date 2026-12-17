@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
-import { Download, CheckCircle2 } from "lucide-react";
+import { Download, CheckCircle2, ArrowDownToLine } from "lucide-react";
+import { APP_APK_URL } from "@/lib/downloadApp";
 import type { Card } from "@/lib/srs";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -101,6 +102,15 @@ export default function Marketplace() {
       <div className="flex flex-col items-center justify-center h-full text-center px-6 py-16">
         <h1 className="text-2xl font-semibold text-foreground">{t("marketplace.title")}</h1>
         <p className="text-sm text-muted-foreground mt-3 max-w-md">{t("marketplace.deck_desc")}</p>
+
+        {/* Мобильное приложение: скачать APK бесплатно */}
+        <a
+          href={APP_APK_URL}
+          className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-card text-foreground font-semibold hover:opacity-90 transition-opacity"
+        >
+          <ArrowDownToLine size={18} className="text-primary" />
+          {t("marketplace.app_free")}
+        </a>
 
         <div className="mt-10 flex flex-col gap-10 w-full max-w-md">
           {DECK_FILES.map((file, i) => {

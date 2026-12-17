@@ -6,7 +6,7 @@ import { LANDING_TEXT } from "@/lib/landing-text";
 import { APP_APK_URL, APP_DOWNLOAD_LABEL } from "@/lib/downloadApp";
 import {
   ArrowRight, Sun, AlertCircle, Search, BarChart2, Settings, Plus,
-  Layers, Download, ChevronRight, Store,
+  Layers, Download, ChevronRight, Store, ArrowDownToLine,
 } from "lucide-react";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -32,7 +32,7 @@ function Rich({ text }: { text: string }) {
 
 function NavBar() {
   const [, setLocation] = useLocation();
-  const { t } = useT();
+  const { t, lang } = useT();
   const L = useL();
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-background/80 backdrop-blur-md">
@@ -46,8 +46,17 @@ function NavBar() {
         <a href="#scenarios" className="hover:text-foreground transition-colors">{L("nav.link3")}</a>
       </nav>
       <div className="flex items-center gap-2">
+        <a
+          href={APP_APK_URL}
+          title={APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
+          aria-label={APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-foreground text-sm font-medium hover:bg-muted/50 transition-colors"
+        >
+          <ArrowDownToLine size={15} />
+          <span className="hidden md:inline">{APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}</span>
+        </a>
         <button
-          onClick={() => setLocation("/marketplace")}
+          onClick={() => setLocation("/marketplace")
           className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-foreground text-sm font-medium hover:bg-muted/50 transition-colors"
         >
           <Store size={15} />

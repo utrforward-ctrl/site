@@ -7,6 +7,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Готовые колоды для изучения языков: буква, частотное слово, транскрипция, перевод и озвучка.",
     "marketplace.imported_on": "Скачан на аккаунт {date}",
     "marketplace.error": "Не удалось загрузить колоду. Попробуйте ещё раз.",
+    "marketplace.app_free": "Скачать бесплатно",
   },
   en: {
     "marketplace.button": "Marketplace",
@@ -15,6 +16,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Ready-made decks for learning languages: letter, frequent word, transcription, translation and audio.",
     "marketplace.imported_on": "Downloaded to your account on {date}",
     "marketplace.error": "Could not load the deck. Please try again.",
+    "marketplace.app_free": "Download for free",
   },
   es: {
     "marketplace.button": "Mercado",
@@ -23,6 +25,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Mazos listos para aprender idiomas: letra, palabra frecuente, transcripción, traducción y audio.",
     "marketplace.imported_on": "Descargado a tu cuenta el {date}",
     "marketplace.error": "No se pudo cargar el mazo. Inténtalo de nuevo.",
+    "marketplace.app_free": "Descargar gratis",
   },
   pt: {
     "marketplace.button": "Mercado",
@@ -31,6 +34,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Baralhos prontos para aprender idiomas: letra, palavra frequente, transcrição, tradução e áudio.",
     "marketplace.imported_on": "Baixado para sua conta em {date}",
     "marketplace.error": "Não foi possível carregar o baralho. Tente novamente.",
+    "marketplace.app_free": "Baixar grátis",
   },
   de: {
     "marketplace.button": "Marktplatz",
@@ -39,6 +43,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Fertige Kartensets zum Sprachenlernen: Buchstabe, häufiges Wort, Transkription, Übersetzung und Audio.",
     "marketplace.imported_on": "Am {date} auf dein Konto heruntergeladen",
     "marketplace.error": "Das Deck konnte nicht geladen werden. Bitte versuche es erneut.",
+    "marketplace.app_free": "Kostenlos herunterladen",
   },
   fr: {
     "marketplace.button": "Marché",
@@ -47,6 +52,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Jeux de cartes prêts à l'emploi pour apprendre les langues : lettre, mot fréquent, transcription, traduction et audio.",
     "marketplace.imported_on": "Téléchargé sur votre compte le {date}",
     "marketplace.error": "Impossible de charger le paquet. Veuillez réessayer.",
+    "marketplace.app_free": "Télécharger gratuitement",
   },
   ja: {
     "marketplace.button": "マーケットプレイス",
@@ -55,6 +61,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "言語学習用の準備済みカードセット：文字、頻出単語、発音記号、翻訳、音声。",
     "marketplace.imported_on": "{date} にアカウントへダウンロード済み",
     "marketplace.error": "デッキを読み込めませんでした。もう一度お試しください。",
+    "marketplace.app_free": "無料でダウンロード",
   },
   tr: {
     "marketplace.button": "Market",
@@ -63,6 +70,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Dil öğrenmek için hazır kart desteleri: harf, sık kullanılan kelime, transkripsiyon, çeviri ve ses.",
     "marketplace.imported_on": "{date} tarihinde hesabınıza indirildi",
     "marketplace.error": "Deste yüklenemedi. Lütfen tekrar deneyin.",
+    "marketplace.app_free": "Ücretsiz indir",
   },
   ko: {
     "marketplace.button": "마켓플레이스",
@@ -71,6 +79,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "언어 학습을 위한 준비된 카드 덱: 문자, 빈도 높은 단어, 발음, 번역 및 오디오.",
     "marketplace.imported_on": "{date}에 계정에 다운로드됨",
     "marketplace.error": "덱을 불러올 수 없습니다. 다시 시도해 주세요.",
+    "marketplace.app_free": "무료 다운로드",
   },
   hi: {
     "marketplace.button": "मार्केटप्लेस",
@@ -79,6 +88,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "भाषाएँ सीखने के लिए तैयार डेक: अक्षर, आम शब्द, उच्चारण, अनुवाद और ऑडियो।",
     "marketplace.imported_on": "{date} को आपके खाते में डाउनलोड किया गया",
     "marketplace.error": "डेक लोड नहीं हो सका। कृपया पुनः प्रयास करें।",
+    "marketplace.app_free": "मुफ़्त डाउनलोड करें",
   },
   it: {
     "marketplace.button": "Mercato",
@@ -87,6 +97,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Mazzi pronti per imparare le lingue: lettera, parola frequente, trascrizione, traduzione e audio.",
     "marketplace.imported_on": "Scaricato sul tuo account il {date}",
     "marketplace.error": "Impossibile caricare il mazzo. Riprova.",
+    "marketplace.app_free": "Scarica gratis",
   },
   pl: {
     "marketplace.button": "Marketplace",
@@ -95,6 +106,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Gotowe talie do nauki języków: litera, częste słowo, transkrypcja, tłumaczenie i audio.",
     "marketplace.imported_on": "Pobrano na twoje konto {date}",
     "marketplace.error": "Nie udało się wczytać talii. Spróbuj ponownie.",
+    "marketplace.app_free": "Pobierz za darmo",
   },
   uk: {
     "marketplace.button": "Маркетплейс",
@@ -103,6 +115,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Готові колоди для вивчення мов: літера, частотне слово, транскрипція, переклад і аудіо.",
     "marketplace.imported_on": "Завантажено на акаунт {date}",
     "marketplace.error": "Не вдалося завантажити колоду. Спробуйте ще раз.",
+    "marketplace.app_free": "Завантажити безкоштовно",
   },
   nl: {
     "marketplace.button": "Marketplace",
@@ -111,6 +124,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Klaarstaande kaartensets voor het leren van talen: letter, veelvoorkomend woord, transcriptie, vertaling en audio.",
     "marketplace.imported_on": "Op {date} gedownload naar je account",
     "marketplace.error": "Kon het deck niet laden. Probeer het opnieuw.",
+    "marketplace.app_free": "Gratis downloaden",
   },
   ro: {
     "marketplace.button": "Marketplace",
@@ -119,6 +133,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Pachete gata făcute pentru învățarea limbilor: literă, cuvânt frecvent, transcriere, traducere și audio.",
     "marketplace.imported_on": "Descărcat în contul tău pe {date}",
     "marketplace.error": "Nu s-a putut încărca pachetul. Încercați din nou.",
+    "marketplace.app_free": "Descarcă gratuit",
   },
   ar: {
     "marketplace.button": "السوق",
@@ -127,6 +142,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "مجموعات جاهزة لتعلم اللغات: حرف، كلمة شائعة، نطق، ترجمة وصوت.",
     "marketplace.imported_on": "تم التنزيل إلى حسابك في {date}",
     "marketplace.error": "تعذر تحميل المجموعة. حاول مرة أخرى.",
+    "marketplace.app_free": "حمّل مجانًا",
   },
   sh: {
     "marketplace.button": "Marketplace",
@@ -135,6 +151,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Spremni špilovi za učenje jezika: slovo, učestala reč, transkripcija, prevod i audio.",
     "marketplace.imported_on": "Preuzeto na vaš račun {date}",
     "marketplace.error": "Nije moguće učitati špil. Pokušajte ponovo.",
+    "marketplace.app_free": "Preuzmi besplatno",
   },
   el: {
     "marketplace.button": "Αγορά",
@@ -143,6 +160,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Έτοιμα πακέτα για μάθηση γλωσσών: γράμμα, συχνή λέξη, μεταγραφή, μετάφραση και ήχος.",
     "marketplace.imported_on": "Λήψη στον λογαριασμό σας στις {date}",
     "marketplace.error": "Δεν ήταν δυνατή η φόρτωση του τράπουλου. Δοκιμάστε ξανά.",
+    "marketplace.app_free": "Δωρεάν λήψη",
   },
   cs: {
     "marketplace.button": "Marketplace",
@@ -151,6 +169,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Připravené balíčky pro učení jazyků: písmeno, časté slovo, transkripce, překlad a audio.",
     "marketplace.imported_on": "Staženo na váš účet {date}",
     "marketplace.error": "Balíček se nepodařilo načíst. Zkuste to znovu.",
+    "marketplace.app_free": "Stáhnout zdarma",
   },
   sv: {
     "marketplace.button": "Marknadsplats",
@@ -159,6 +178,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Färdiga kortlekar för att lära sig språk: bokstav, vanligt ord, transkription, översättning och ljud.",
     "marketplace.imported_on": "Nedladdat till ditt konto {date}",
     "marketplace.error": "Kunde inte ladda kortleken. Försök igen.",
+    "marketplace.app_free": "Ladda ner gratis",
   },
   hu: {
     "marketplace.button": "Piactér",
@@ -167,5 +187,6 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.deck_desc": "Kész kártyacsomagok nyelvtanuláshoz: betű, gyakori szó, átírás, fordítás és hanganyag.",
     "marketplace.imported_on": "Letöltve a fiókodba {date}",
     "marketplace.error": "A pakli betöltése nem sikerült. Próbáld újra.",
+    "marketplace.app_free": "Ingyenes letöltés",
   },
 };
