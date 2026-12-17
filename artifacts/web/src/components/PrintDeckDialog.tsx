@@ -8,6 +8,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Printer, X } from "lucide-react";
 import { useAuth } from "@clerk/react";
+import { useDemoMode } from "@/App";
 import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
@@ -55,6 +56,31 @@ const PRINT_LIMIT_NOTICE: Record<string, string> = {
   cs: "Dosažen limit tisků. Neomezený tisk je k dispozici v placeném tarifu.",
   sv: "Utskriftsgränsen har uppnåtts. Obegränsad utskrift finns i betalplanen.",
   hu: "Elérte a nyomtatási limitet. Korlátlan nyomtatás a fizetős csomagban érhető el.",
+};
+
+// Сообщение, когда бесплатному плану недоступен сервер (оффлайн) — печать закрыта.
+const PRINT_OFFLINE_NOTICE: Record<string, string> = {
+  ru: "Нет связи с сервером. Печать станет доступна, когда вернётся интернет.",
+  en: "No connection to the server. Printing will be available when the internet is back.",
+  es: "Sin conexión con el servidor. La impresión estará disponible cuando vuelva el internet.",
+  pt: "Sem conexão com o servidor. A impressão ficará disponível quando a internet voltar.",
+  de: "Keine Verbindung zum Server. Das Drucken ist verfügbar, sobald das Internet wieder da ist.",
+  fr: "Pas de connexion au serveur. L'impression sera disponible dès le retour d'internet.",
+  ja: "サーバーに接続できません。インターネットが戻ると印刷できます。",
+  tr: "Sunucu bağlantısı yok. İnternet geri geldiğinde yazdırma kullanılabilir olacak.",
+  ko: "서버에 연결할 수 없습니다. 인터넷이 복구되면 인쇄할 수 있습니다.",
+  hi: "सर्वर से कनेक्शन नहीं है। इंटरनेट वापस आने पर प्रिंटिंग उपलब्ध होगी।",
+  it: "Nessuna connessione al server. La stampa sarà disponibile quando tornerà internet.",
+  pl: "Brak połączenia z serwerem. Drukowanie będzie dostępne po powrocie internetu.",
+  uk: "Немає зв'язку з сервером. Друк стане доступним, коли повернеться інтернет.",
+  nl: "Geen verbinding met de server. Printen wordt beschikbaar zodra het internet terug is.",
+  ro: "Fără conexiune la server. Tipărirea va fi disponibilă când revine internetul.",
+  ar: "لا يوجد اتصال بالخادم. ستتوفر الطباعة عند عودة الإنترنت.",
+  sh: "Nema veze sa serverom. Štampanje će biti dostupno kada se internet vrati.",
+  el: "Δεν υπάρχει σύνδεση με τον διακομιστή. Η εκτύπωση θα είναι διαθέσιμη όταν επιστρέψει το διαδίκτυο.",
+  cs: "Žádné spojení se serverem. Tisk bude k dispozici, jakmile se vrátí internet.",
+  sv: "Ingen anslutning till servern. Utskrift blir tillgänglig när internet är tillbaka.",
+  hu: "Nincs kapcsolat a szerverrel. A nyomtatás elérhető lesz, amikor visszatér az internet.",
 };
 
 function escapeHtml(s: string): string {
@@ -134,8 +160,10 @@ const PREVIEW_SCALE = 0.62;
 export function PrintDeckDialog({ onClose }: { onClose: () => void }) {
   const { t, lang } = useT();
   const { getToken } = useAuth();
-  const { cards } = useCards();
+  const { cards, plan } = useCards();
+  const { demo } = useDemoMode();
   const [printBlocked, setPrintBlocked] = useState(false);
+  const [printOffline, setPrintOffline] = useState(false);
   const [deck, setDeck] = useState<DeckId>("today");
   const [presetIdx, setPresetIdx] = useState(2);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -157,24 +185,39 @@ export function PrintDeckDialog({ onClose }: { onClose: () => void }) {
   const sheets = Math.max(1, Math.ceil(deckCards.length / preset.perPage));
   const html = useMemo(() => buildPrintHtml(deckCards, preset), [deckCards, preset]);
 
-  // Перед печатью спрашиваем разрешение у сервера: бесплатный план —
-  // ограниченное число распечаток на аккаунт (PRINT_LIMIT), pro — без лимита.
+  // Печать с серверной квотой: демо и pro — свободно; бесплатный план —
+  // только после явного разрешения сервера (оффлайн печать закрыта, чтобы
+  // лимит нельзя было обойти отключением интернета).
   const handlePrint = async () => {
-    try {
-      const token = await getToken();
-      const res = await fetch("/api/print-job", {
-        method: "POST",
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      if (res.status === 403) {
-        const data = await res.json().catch(() => null);
-        if (data && data.code === "PRINT_LIMIT") {
-          setPrintBlocked(true);
-          return;
+    if (!demo && plan?.plan !== "pro") {
+      let verdict: "ok" | "denied" | "offline" = "offline";
+      try {
+        const token = await getToken();
+        const res = await fetch("/api/print-job", {
+          method: "POST",
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+        if (res.ok) {
+          verdict = "ok";
+        } else if (res.status === 403) {
+          const data = await res.json().catch(() => null);
+          if (data && data.code === "PRINT_LIMIT") verdict = "denied";
         }
+      } catch {
+        // сеть недоступна — остаёмся на "offline"
       }
-    } catch {
-      // сервер недоступен — не мешаем печати
+      if (verdict === "denied") {
+        setPrintBlocked(true);
+        setPrintOffline(false);
+        return;
+      }
+      if (verdict === "offline") {
+        setPrintOffline(true);
+        setPrintBlocked(false);
+        return;
+      }
+      setPrintBlocked(false);
+      setPrintOffline(false);
     }
     const win = iframeRef.current?.contentWindow;
     if (win) {
@@ -293,6 +336,11 @@ export function PrintDeckDialog({ onClose }: { onClose: () => void }) {
         {printBlocked && (
           <p className="text-xs text-destructive" data-testid="print-limit-notice">
             {PRINT_LIMIT_NOTICE[lang] ?? PRINT_LIMIT_NOTICE.en}
+          </p>
+        )}
+        {printOffline && (
+          <p className="text-xs text-destructive" data-testid="print-offline-notice">
+            {PRINT_OFFLINE_NOTICE[lang] ?? PRINT_OFFLINE_NOTICE.en}
           </p>
         )}
         <div className="flex items-center justify-end gap-2">
