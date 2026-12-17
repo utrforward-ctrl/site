@@ -56,7 +56,7 @@ function NavBar() {
           <span className="hidden md:inline">{APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}</span>
         </a>
         <button
-          onClick={() => setLocation("/marketplace")
+          onClick={() => setLocation("/marketplace")}
           className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-foreground text-sm font-medium hover:bg-muted/50 transition-colors"
         >
           <Store size={15} />
@@ -96,8 +96,7 @@ function AppPreview({ tryLabel, onDemo }: { tryLabel: string; onDemo: () => void
   const searchColor = "#818cf8";
 
   return (
-    <div className="relative
- w-full max-w-3xl mx-auto">
+    <div className="relative w-full max-w-3xl mx-auto">
       <div className="rounded-2xl border border-border bg-card shadow-2xl overflow-hidden">
         {/* Browser chrome */}
         <div className="flex items-center gap-1.5 px-4 py-3 bg-muted/40 border-b border-border">
@@ -131,8 +130,7 @@ function AppPreview({ tryLabel, onDemo }: { tryLabel: string; onDemo: () => void
                     <Layers size={11} className="text-muted-foreground" />
                     <span className="text-base font-bold" style={{ letterSpacing: "-0.04em" }}>47</span>
                   </div>
-                  <span className="text-[9px] text-muted-foreground upp
-ercase tracking-wider font-medium">Total</span>
+                  <span className="text-[9px] text-muted-foreground uppercase tracking-wider font-medium">Total</span>
                 </div>
                 <div className="w-px bg-border" />
                 {/* Today */}
@@ -170,7 +168,6 @@ ercase tracking-wider font-medium">Total</span>
               <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-widest px-1 shrink-0">Today&apos;s session</p>
 
               {/* Deck: Today */}
-
               <MockDeckBtn icon={<Sun size={16} style={{ color: todayColor }} />} accentColor={todayColor} title="Today" subtitle="For review now" count={5} active />
               {/* Deck: Overdue */}
               <MockDeckBtn icon={<AlertCircle size={16} style={{ color: overdueColor }} />} accentColor={overdueColor} title="Overdue" subtitle="Missed from previous days" count={3} />
@@ -199,8 +196,7 @@ ercase tracking-wider font-medium">Total</span>
               <div className="rounded-2xl border border-border bg-background p-5 text-center shadow-sm">
                 <p className="text-lg font-bold text-foreground mb-1" style={{ letterSpacing: "-0.02em" }}>A · apple</p>
                 <div className="w-8 h-px bg-border mx-auto my-3" />
-                <p
- className="text-sm text-muted-foreground">ei · la manzana</p>
+                <p className="text-sm text-muted-foreground">ei · la manzana</p>
                 <div className="flex gap-2 mt-4 justify-center">
                   <div className="flex-1 max-w-[90px] py-2 rounded-xl border border-border text-[11px] font-semibold text-muted-foreground text-center cursor-default">Forgot</div>
                   <div className="flex-1 max-w-[90px] py-2 rounded-xl text-[11px] font-semibold text-center cursor-default" style={{ background: todayColor, color: "#0f1419" }}>Remember!</div>
@@ -239,8 +235,7 @@ function MockDeckBtn({ icon, accentColor, title, subtitle, count, active, disabl
       </div>
       <div className="flex items-center gap-1 shrink-0">
         {count > 0 && (
-          <span className="
-text-[11px] font-bold min-w-[20px] h-5 flex items-center justify-center rounded-full px-1"
+          <span className="text-[11px] font-bold min-w-[20px] h-5 flex items-center justify-center rounded-full px-1"
             style={{ background: accentColor + "22", color: accentColor }}>
             {count}
           </span>
@@ -294,8 +289,7 @@ export default function Landing() {
         <div className="flex flex-col sm:flex-row gap-3 mb-16">
           <button
             onClick={() => setLocation("/sign-up")}
-            className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-primary-foreground fon
-t-semibold hover:opacity-90 transition-opacity text-base"
+            className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity text-base"
           >
             {L("hero.signup")}
             <ArrowRight size={17} />
@@ -343,8 +337,7 @@ t-semibold hover:opacity-90 transition-opacity text-base"
         <p><Rich text={L("s3.decks")} /></p>
         <ul className="space-y-3 pl-1">
           <li><Rich text={L("s3.d1")} /></li>
-          <li><Rich text={L(
-"s3.d2")} /></li>
+          <li><Rich text={L("s3.d2")} /></li>
           <li><Rich text={L("s3.d3")} /></li>
         </ul>
       </TextSection>
@@ -390,8 +383,7 @@ t-semibold hover:opacity-90 transition-opacity text-base"
               {L("cta.signup")}
               <ArrowRight size={17} />
             </button>
-            <bu
-tton
+            <button
               onClick={handleDemo}
               className="px-7 py-3.5 rounded-xl border border-border text-foreground font-semibold hover:bg-muted/50 transition-colors text-base"
             >
