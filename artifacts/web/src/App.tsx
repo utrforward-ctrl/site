@@ -5,6 +5,7 @@ import { Switch, Route, useLocation, Redirect, Router as WouterRouter } from "wo
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CardsProvider, setAuthTokenGetter } from "@/contexts/CardsContext";
 import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext";
+import { useOverdueDemotion } from "@/hooks/useOverdueDemotion";
 import { LanguageProvider, useT, type Language } from "@/lib/i18n";
 import Home from "@/pages/home";
 import Landing from "@/pages/landing";
@@ -192,6 +193,12 @@ function Router() {
   );
 }
 
+// Разовая демотация просроченных карточек при загрузке (см. hooks/useOverdueDemotion).
+function OverdueDemotionPass() {
+  useOverdueDemotion();
+  return null;
+}
+
 function CardsApp({ demo }: { demo: boolean }) {
   const { userId, getToken } = useAuth();
   // Register the token source before the keyed CardsProvider mounts and starts
@@ -199,6 +206,7 @@ function CardsApp({ demo }: { demo: boolean }) {
   setAuthTokenGetter(() => getToken());
   return (
     <CardsProvider key={demo ? "demo" : (userId ?? "signed-out")} demo={demo} userId={userId ?? undefined}>
+      <OverdueDemotionPass />
       <AudioPlayerProvider>
         {demo ? (
           <div className="flex flex-col" style={{ height: "100dvh" }}>
