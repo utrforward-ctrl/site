@@ -7,6 +7,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "revisão em 25 dias",
     "stats.repeat_120": "revisão em 120 dias",
     "stats.repeat_365": "revisão em 1 ano",
+    "stats.avg_cards": "Cartões resolvidos por dia",
+    "stats.avg_solutions": "Soluções totais por dia",
   },
   de: {
     "stats.repeat_1": "Wiederholung in 1 Tag",
@@ -14,6 +16,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "Wiederholung in 25 Tagen",
     "stats.repeat_120": "Wiederholung in 120 Tagen",
     "stats.repeat_365": "Wiederholung in 1 Jahr",
+    "stats.avg_cards": "Gelöste Karten pro Tag",
+    "stats.avg_solutions": "Lösungen gesamt pro Tag",
   },
   fr: {
     "stats.repeat_1": "révision dans 1 jour",
@@ -21,6 +25,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "révision dans 25 jours",
     "stats.repeat_120": "révision dans 120 jours",
     "stats.repeat_365": "révision dans 1 an",
+    "stats.avg_cards": "Cartes résolues par jour",
+    "stats.avg_solutions": "Solutions totales par jour",
   },
   ja: {
     "stats.repeat_1": "1日後に復習",
@@ -28,6 +34,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "25日後に復習",
     "stats.repeat_120": "120日後に復習",
     "stats.repeat_365": "1年後に復習",
+    "stats.avg_cards": "1日に解いたカード数",
+    "stats.avg_solutions": "1日の合計解答数",
   },
   tr: {
     "stats.repeat_1": "1 gün sonra tekrar",
@@ -35,6 +43,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "25 gün sonra tekrar",
     "stats.repeat_120": "120 gün sonra tekrar",
     "stats.repeat_365": "1 yıl sonra tekrar",
+    "stats.avg_cards": "Günde çözülen kart",
+    "stats.avg_solutions": "Günlük toplam çözüm",
   },
   ko: {
     "stats.repeat_1": "1일 후 복습",
@@ -42,6 +52,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "25일 후 복습",
     "stats.repeat_120": "120일 후 복습",
     "stats.repeat_365": "1년 후 복습",
+    "stats.avg_cards": "하루에 푼 카드 수",
+    "stats.avg_solutions": "하루 총 풀이 수",
   },
   hi: {
     "stats.repeat_1": "1 दिन में दोहराव",
@@ -49,6 +61,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "25 दिनों में दोहराव",
     "stats.repeat_120": "120 दिनों में दोहराव",
     "stats.repeat_365": "1 वर्ष में दोहराव",
+    "stats.avg_cards": "प्रति दिन हल किए गए कार्ड",
+    "stats.avg_solutions": "प्रति दिन कुल हल",
   },
   it: {
     "stats.repeat_1": "ripasso tra 1 giorno",
@@ -56,6 +70,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "ripasso tra 25 giorni",
     "stats.repeat_120": "ripasso tra 120 giorni",
     "stats.repeat_365": "ripasso tra 1 anno",
+    "stats.avg_cards": "Carte risolte al giorno",
+    "stats.avg_solutions": "Soluzioni totali al giorno",
   },
   pl: {
     "stats.repeat_1": "powtórka za 1 dzień",
@@ -63,6 +79,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "powtórka za 25 dni",
     "stats.repeat_120": "powtórka za 120 dni",
     "stats.repeat_365": "powtórka za 1 rok",
+    "stats.avg_cards": "Rozwiązane karty dziennie",
+    "stats.avg_solutions": "Rozwiązania łącznie dziennie",
   },
   uk: {
     "stats.repeat_1": "повторення через 1 день",
@@ -70,6 +88,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "повторення через 25 днів",
     "stats.repeat_120": "повторення через 120 днів",
     "stats.repeat_365": "повторення через 1 рік",
+    "stats.avg_cards": "Розв'язаних карток на день",
+    "stats.avg_solutions": "Усього розв'язань на день",
   },
   nl: {
     "stats.repeat_1": "herhaling over 1 dag",
@@ -77,6 +97,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "herhaling over 25 dagen",
     "stats.repeat_120": "herhaling over 120 dagen",
     "stats.repeat_365": "herhaling over 1 jaar",
+    "stats.avg_cards": "Kaarten opgelost per dag",
+    "stats.avg_solutions": "Totale oplossingen per dag",
   },
   ro: {
     "stats.repeat_1": "repetare peste 1 zi",
@@ -84,6 +106,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "repetare peste 25 de zile",
     "stats.repeat_120": "repetare peste 120 de zile",
     "stats.repeat_365": "repetare peste 1 an",
+    "stats.avg_cards": "Carduri rezolvate pe zi",
+    "stats.avg_solutions": "Soluții totale pe zi",
   },
   ar: {
     "stats.repeat_1": "مراجعة بعد يوم واحد",
@@ -91,6 +115,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "مراجعة بعد 25 يومًا",
     "stats.repeat_120": "مراجعة بعد 120 يومًا",
     "stats.repeat_365": "مراجعة بعد سنة واحدة",
+    "stats.avg_cards": "بطاقات محلولة يوميًا",
+    "stats.avg_solutions": "إجمالي الحلول يوميًا",
   },
   sh: {
     "stats.repeat_1": "ponavljanje za 1 dan",
@@ -98,6 +124,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "ponavljanje za 25 dana",
     "stats.repeat_120": "ponavljanje za 120 dana",
     "stats.repeat_365": "ponavljanje za 1 godinu",
+    "stats.avg_cards": "Rešene kartice dnevno",
+    "stats.avg_solutions": "Ukupno rešenja dnevno",
   },
   el: {
     "stats.repeat_1": "επανάληψη σε 1 ημέρα",
@@ -105,6 +133,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "επανάληψη σε 25 ημέρες",
     "stats.repeat_120": "επανάληψη σε 120 ημέρες",
     "stats.repeat_365": "επανάληψη σε 1 χρόνο",
+    "stats.avg_cards": "Κάρτες που λύθηκαν ανά ημέρα",
+    "stats.avg_solutions": "Συνολικές λύσεις ανά ημέρα",
   },
   cs: {
     "stats.repeat_1": "opakování za 1 den",
@@ -112,6 +142,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "opakování za 25 dní",
     "stats.repeat_120": "opakování za 120 dní",
     "stats.repeat_365": "opakování za 1 rok",
+    "stats.avg_cards": "Vyřešené karty za den",
+    "stats.avg_solutions": "Celkem řešení za den",
   },
   sv: {
     "stats.repeat_1": "repetition om 1 dag",
@@ -119,6 +151,8 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "repetition om 25 dagar",
     "stats.repeat_120": "repetition om 120 dagar",
     "stats.repeat_365": "repetition om 1 år",
+    "stats.avg_cards": "Lösta kort per dag",
+    "stats.avg_solutions": "Totala lösningar per dag",
   },
   hu: {
     "stats.repeat_1": "ismétlés 1 nap múlva",
@@ -126,5 +160,7 @@ export const EXTRA_13: Record<string, Record<string, string>> = {
     "stats.repeat_25": "ismétlés 25 nap múlva",
     "stats.repeat_120": "ismétlés 120 nap múlva",
     "stats.repeat_365": "ismétlés 1 év múlva",
+    "stats.avg_cards": "Megoldott kártyák naponta",
+    "stats.avg_solutions": "Összes megoldás naponta",
   },
 };

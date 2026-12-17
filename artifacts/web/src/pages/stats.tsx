@@ -55,9 +55,12 @@ export default function Stats() {
   }, [reviewedDays]);
 
   const totalReviewed = cards.filter(c => c.lastReviewAt).length;
-  const avgPerDay = reviewedDays.length > 0 ? (totalReviewed / reviewedDays.length).toFixed(1) : "0";
-
   const totalSolutions = cards.reduce((s, c) => s + (c.totalReviews ?? 0), 0);
+  const activeDays = reviewedDays.length;
+  // «Решено карточек в день»: карточки, хоть раз повторённые, / дни занятий.
+  const avgCardsPerDay = activeDays > 0 ? (totalReviewed / activeDays).toFixed(1) : "0";
+  // «Всего решений в день»: каждое нажатие «Помню/Не помню» / дни занятий.
+  const avgSolutionsPerDay = activeDays > 0 ? (totalSolutions / activeDays).toFixed(1) : "0";
   const totalForgets = cards.reduce((s, c) => s + (c.forgetCount ?? 0), 0);
 
   const uniqueWords = useMemo(() => {
@@ -83,11 +86,12 @@ export default function Stats() {
           <MiniStat label={t("stats.total")} value={cards.length} />
           <MiniStat label={t("stats.mastered")} value={mastered} />
           <MiniStat label={t("stats.streak")} value={streak} />
-          <MiniStat label={t("stats.avg")} value={avgPerDay} />
+          <MiniStat label={t("stats.avg_cards")} value={avgCardsPerDay} />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <MiniStat label={t("stats.total_solutions")} value={totalSolutions} />
+          <MiniStat label={t("stats.avg_solutions")} value={avgSolutionsPerDay} />
           <MiniStat label={t("stats.total_forgets")} value={totalForgets} />
           <MiniStat
             label={t("stats.unique_words")}

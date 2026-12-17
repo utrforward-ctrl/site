@@ -74,6 +74,8 @@ const translations: Translations = {
   "stats.mastered": { ru: "Освоено (ур. 4)", en: "Mastered (lv. 4)", es: "Dominadas (niv. 4)" },
   "stats.streak": { ru: "Дней подряд", en: "Day Streak", es: "Días seguidos" },
   "stats.avg": { ru: "В среднем/день", en: "Avg/Day", es: "Promedio/día" },
+  "stats.avg_cards": { ru: "Решено карточек в день", en: "Cards solved per day", es: "Tarjetas resueltas al día" },
+  "stats.avg_solutions": { ru: "Всего решений в день", en: "Total solutions per day", es: "Soluciones totales al día" },
   "stats.title": { ru: "Статистика", en: "Statistics", es: "Estadísticas" },
   "stats.14days": { ru: "Повторений за 14 дней", en: "Reviews over 14 days", es: "Repasos en 14 días" },
   "stats.levels": { ru: "Распределение по уровням", en: "Level Distribution", es: "Distribución por nivel" },
