@@ -6,6 +6,9 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, PieCha
 
 const LEVEL_COLORS = ["hsl(var(--muted-foreground))", "#60a5fa", "#a78bfa", "#34d399", "#f59e0b"];
 
+// Пояснение к уровню: через сколько дней следующий показ (лестница SRS 1/4/25/120/365).
+const LEVEL_REPEAT_KEYS = ["stats.repeat_1", "stats.repeat_4", "stats.repeat_25", "stats.repeat_120", "stats.repeat_365"];
+
 export default function Stats() {
   const { t } = useT();
   const { cards, reviewedDays } = useCards();
@@ -123,8 +126,8 @@ export default function Stats() {
               {levelDist.map((entry, i) => (
                 <div key={i} className="flex items-center gap-2.5">
                   <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: LEVEL_COLORS[i] }} />
-                  <span className="text-sm text-muted-foreground w-16">{t("stats.level")} {i}</span>
-                  <div className="flex-1 bg-muted rounded-full h-1.5">
+                  <span className="text-sm text-muted-foreground">{t("stats.level")} {i} <span className="text-muted-foreground/70">({t(LEVEL_REPEAT_KEYS[i])})</span></span>
+                  <div className="flex-1 min-w-[24px] bg-muted rounded-full h-1.5">
                     <div className="h-1.5 rounded-full" style={{ width: `${cards.length > 0 ? (entry.value / cards.length) * 100 : 0}%`, background: LEVEL_COLORS[i] }} />
                   </div>
                   <span className="text-sm font-semibold text-foreground w-6 text-right">{entry.value}</span>
