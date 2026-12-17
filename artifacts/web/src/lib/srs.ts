@@ -13,6 +13,7 @@ export type Card = {
   forgetCount?: number;
   lastReviewAt?: number;
   lastReviewResult?: ReviewResult;
+  demotedAt?: number;
   updatedAt?: number;
 };
 
@@ -60,6 +61,31 @@ export function applyManual(card: Card): Partial<Card> {
     totalReviews: (card.totalReviews ?? 0) + 1,
     lastReviewAt: now,
     lastReviewResult: "manual",
+    updatedAt: now,
+  };
+}
+
+/**
+ * Демотация просроченной карточки: одна ступень вниз по лестнице
+ * SCHEDULE_DAYS, не чаще одного раза между показами карточки.
+ * Карточки нижней ступени (+1 день) не демотируются и остаются
+ * в колоде «Просроченные». Возвращает patch для updateCard
+ * или null, если демотация не нужна.
+ */
+export function overdueDemotion(card: Card, now = Date.now()): Partial<Card> | null {
+  const today = startOfDay(now);
+  const overdueDays = Math.round((today - startOfDay(card.reviewAt)) / 86_400_000);
+  if (overdueDays < 2) return null; // просрочка 0-1 день: не трогаем
+  const count = card.rememberCount ?? 0;
+  if (count < 1) return null; // нижняя ступень: остаётся в «Просроченных»
+  if (card.demotedAt != null && card.demotedAt >= (card.lastReviewAt ?? 0)) {
+    return null; // уже демотирована с последнего показа
+  }
+  const newCount = count - 1;
+  return {
+    rememberCount: newCount,
+    reviewAt: addDays(today, SCHEDULE_DAYS[newCount]),
+    demotedAt: now,
     updatedAt: now,
   };
 }
