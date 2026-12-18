@@ -6,7 +6,7 @@ import { startOfDay, startOfTomorrow } from "@/lib/srs";
 import { useAuth } from "@clerk/react";
 import { Sun, AlertCircle, Search, Layers, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone, CreditCard } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
-import { exportCardsToExcel } from "@/lib/exportExcel";
+import { exportCardsToCsv } from "@/lib/exportCsv";
 import { matchesCardSearch } from "@/lib/cardSearch";
 import { isMirror } from "@/lib/mirror";
 import { extractAudioUrls } from "@/components/LinkifiedText";
@@ -356,7 +356,7 @@ export function Layout({ children, onSearch, searchQuery }: {
             <CreditCard size={16} />
           </Link>
           <button
-            onClick={() => exportCardsToExcel(cards)}
+            onClick={() => exportCardsToCsv(cards, t, lang)}
             disabled={cards.length === 0}
             title={t("btn.export_excel")}
             className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium transition-colors text-muted-foreground hover:bg-sidebar-accent hover:text-foreground disabled:opacity-30 disabled:cursor-default"

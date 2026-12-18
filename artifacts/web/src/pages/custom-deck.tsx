@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
-import { exportCardsToExcel } from "@/lib/exportExcel";
+import { exportCardsToCsv } from "@/lib/exportCsv";
 import { AudioRecorder } from "@/components/AudioRecorder";
 import { useLocation } from "wouter";
 import {
@@ -144,7 +144,7 @@ function FeedbackMsg({ msg, ok }: { msg: string; ok?: boolean }) {
 
 // ── Main page ──────────────────────────────────────────────────────────────
 export default function CustomDeck() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const { cards, updateCard } = useCards();
   const [, navigate] = useLocation();
 
@@ -191,7 +191,7 @@ export default function CustomDeck() {
 
   // ── Action: export ──
   const handleExport = useCallback(() => {
-    exportCardsToExcel(filteredCards);
+    exportCardsToCsv(filteredCards, t, lang);
   }, [filteredCards]);
 
   // ── Action: set scenario ──

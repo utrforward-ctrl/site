@@ -1,7 +1,5 @@
-import * as XLSX from "xlsx";
-
 /** Empty cells are optional; a populated, unreadable date must never become today. */
-export function parseImportDate(value: unknown, date1904 = false): number | undefined {
+export function parseImportDate(value: unknown): number | undefined {
   if (value == null) return undefined;
   if (value instanceof Date) {
     if (Number.isFinite(value.getTime())) return value.getTime();
@@ -10,7 +8,7 @@ export function parseImportDate(value: unknown, date1904 = false): number | unde
   if (typeof value === "string") {
     const text = value.replace(/[\u00a0\u202f]/g, " ").trim();
     if (text === "" || text === "—" || text === "-") return undefined;
-    // The app exports local Russian dates, not month-first US dates.
+    // The app exports local day-first dates, not month-first US dates.
     const local = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
     if (local) {
       return localTimestamp(+local[3], +local[2], +local[1], +(local[4] ?? 0), +(local[5] ?? 0), +(local[6] ?? 0));
@@ -27,12 +25,6 @@ export function parseImportDate(value: unknown, date1904 = false): number | unde
         localTimestamp(year, month, day, 0, 0, 0);
         return ms;
       }
-    }
-  }
-  if (typeof value === "number" && Number.isFinite(value)) {
-    const parts = XLSX.SSF.parse_date_code(value, { date1904 });
-    if (parts && parts.y >= 1900) {
-      return localTimestamp(parts.y, parts.m, parts.d, parts.H, parts.M, parts.S);
     }
   }
   throw new Error("Некорректная дата");

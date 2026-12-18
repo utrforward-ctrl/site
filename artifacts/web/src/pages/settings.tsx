@@ -5,8 +5,8 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { clearCardsLocalCache, useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
 import { Sun, Moon, Download, Globe, FileSpreadsheet, Upload, Trash2, Tag, Calendar, HelpCircle, Layers, ArrowLeftRight, SlidersHorizontal, LogOut, BarChart2 } from "lucide-react";
-import { exportCardsToExcel, downloadTemplate } from "@/lib/exportExcel";
-import { importCardsFromExcel } from "@/lib/importExcel";
+import { downloadCsvTemplate } from "@/lib/exportCsv";
+import { importCardsFromCsvFile } from "@/lib/importCsv";
 import { DatePicker } from "@/components/DatePicker";
 import { useLocation } from "wouter";
 import { useMirror, setMirror } from "@/lib/mirror";
@@ -63,7 +63,7 @@ export default function Settings() {
     setImportStatus(null);
     setImportError(null);
     try {
-      const result = await importCardsFromExcel(file);
+      const result = await importCardsFromCsvFile(file, t);
       const { added, merged } = importCards(result.cards);
       setImportStatus({ added, merged, skipped: result.skipped });
     } catch (error) {
@@ -71,7 +71,7 @@ export default function Settings() {
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
-  }, [importCards]);
+  }, [importCards, t]);
 
   // ── Dedup ──────────────────────────────────────────────────────────────
   const [dedupResult, setDedupResult] = useState<number | null>(null);
@@ -214,7 +214,7 @@ export default function Settings() {
         <SettingsBlock title={t("settings.import")} desc={t("settings.import_desc")}>
           <div className="space-y-3">
             <button
-              onClick={() => downloadTemplate()}
+              onClick={() => downloadCsvTemplate(t, lang)}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-foreground hover:bg-muted/50 transition-colors"
             >
               <FileSpreadsheet size={14} />
@@ -225,7 +225,7 @@ export default function Settings() {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".xlsx"
+                accept=".csv"
                 className="hidden"
                 onChange={handleImport}
               />

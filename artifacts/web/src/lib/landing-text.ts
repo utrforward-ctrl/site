@@ -55,7 +55,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
 
     "s5.title": "Пользовательская колода — для локальных тем",
     "s5.p1": "Помимо общего потока повторений, есть раздел **«Пользовательская колода»**. Он служит для целевой проработки отдельных тем и слов. Здесь работает простой принцип: слово, встреченное в нескольких разных контекстах, закрепляется в памяти заметно прочнее, чем слово из одного-единственного примера, — у воспоминания появляется больше точек привязки. Заведите «квартиру», «аэропорт» или слово, которое всё время выскакивает из головы, в разных карточках и разных темах — и оно осядет.",
-    "s5.p2": "**Что умеет пользовательская колода:** фильтры по тегам, сценариям, словам и датам; пакетные действия — **присвоить тег или сценарий, сменить дату показа, прикрепить или удалить аудио**; **экспорт в Excel** и **импорт обратно по нашему шаблону**; прослушивание карточек колоды.",
+    "s5.p2": "**Что умеет пользовательская колода:** фильтры по тегам, сценариям, словам и датам; пакетные действия — **присвоить тег или сценарий, сменить дату показа, прикрепить или удалить аудио**; **экспорт в CSV** и **импорт обратно по нашему шаблону**; прослушивание карточек колоды.",
     "s5.p3": "Пользовательская колода — это ещё и место для правки карточек: вы подгоняете их под свои задачи, а задачи по мере изучения языка меняются. Простора для творческого подхода здесь сколько угодно.",
 
     "s6.title": "Сценарии: вишенка на торте",
@@ -114,7 +114,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
 
     "s5.title": "Baraja personalizada — para temas concretos",
     "s5.p1": "Además del flujo general de repeticiones existe la sección **«Baraja personalizada»**. Sirve para trabajar a fondo temas y palabras concretos. Aquí actúa un principio sencillo: una palabra encontrada en varios contextos distintos se fija en la memoria bastante mejor que una palabra de un único ejemplo — el recuerdo gana más puntos de anclaje. Crea «el piso», «el aeropuerto» o esa palabra que siempre se te escapa en tarjetas y temas distintos — y se quedará.",
-    "s5.p2": "**Qué sabe hacer la baraja personalizada:** filtros por etiquetas, escenarios, palabras y fechas; acciones en lote — **asignar etiqueta o escenario, cambiar la fecha de muestra, adjuntar o eliminar audio**; **exportar a Excel** e **importar de vuelta con nuestra plantilla**; escuchar las tarjetas de la baraja.",
+    "s5.p2": "**Qué sabe hacer la baraja personalizada:** filtros por etiquetas, escenarios, palabras y fechas; acciones en lote — **asignar etiqueta o escenario, cambiar la fecha de muestra, adjuntar o eliminar audio**; **exportar a CSV** e **importar de vuelta con nuestra plantilla**; escuchar las tarjetas de la baraja.",
     "s5.p3": "La baraja personalizada es también el lugar para retocar tarjetas: las ajustas a tus tareas, y las tareas cambian a medida que avanzas en el idioma. Espacio para el enfoque creativo aquí hay de sobra.",
 
     "s6.title": "Escenarios: la guinda del pastel",
