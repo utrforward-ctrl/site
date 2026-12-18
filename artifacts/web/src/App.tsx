@@ -18,6 +18,7 @@ import SignUpPage from "@/pages/sign-up";
 import NotFound from "@/pages/not-found";
 import DoorPage from "@/pages/door";
 import Marketplace from "@/pages/marketplace";
+import Pricing from "@/pages/pricing";
 import { PrivacyPage, TermsPage } from "@/pages/legal";
 import { CLERK_TITLES } from "@/lib/i18n-extra";
 
@@ -182,6 +183,11 @@ function Router() {
       <Route path="/marketplace">
         <AuthRequired>
           <Marketplace />
+        </AuthRequired>
+      </Route>
+      <Route path="/pricing">
+        <AuthRequired>
+          <Pricing />
         </AuthRequired>
       </Route>
       <Route path="/demo" component={DemoEntryPage} />

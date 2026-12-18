@@ -4,7 +4,7 @@ import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
 import { useAuth } from "@clerk/react";
-import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone } from "lucide-react";
+import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone, CreditCard } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
 import { matchesCardSearch } from "@/lib/cardSearch";
@@ -353,6 +353,15 @@ export function Layout({ children, onSearch, searchQuery }: {
           >
             <Settings size={16} />
             <span>{t("nav.settings")}</span>
+          </Link>
+          <Link
+            href="/pricing"
+            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium transition-colors text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+            data-testid="nav-pricing"
+            title={t("nav.pricing")}
+            aria-label={t("nav.pricing")}
+          >
+            <CreditCard size={16} />
           </Link>
           <button
             onClick={() => exportCardsToExcel(cards)}
