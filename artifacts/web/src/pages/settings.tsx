@@ -4,7 +4,7 @@ import { useT, LANGUAGES, type Language } from "@/lib/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 import { clearCardsLocalCache, useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
-import { Sun, Moon, Download, Globe, FileSpreadsheet, Upload, Trash2, Tag, Calendar, HelpCircle, Layers, ArrowLeftRight, SlidersHorizontal, LogOut } from "lucide-react";
+import { Sun, Moon, Download, Globe, FileSpreadsheet, Upload, Trash2, Tag, Calendar, HelpCircle, Layers, ArrowLeftRight, SlidersHorizontal, LogOut, BarChart2 } from "lucide-react";
 import { exportCardsToExcel, downloadTemplate } from "@/lib/exportExcel";
 import { importCardsFromExcel } from "@/lib/importExcel";
 import { DatePicker } from "@/components/DatePicker";
@@ -159,7 +159,17 @@ export default function Settings() {
   return (
     <Layout>
       <div className="p-5 space-y-5 max-w-md mx-auto">
-        <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("settings.title")}</h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">{t("settings.title")}</h1>
+          <button
+            onClick={() => navigate("/stats")}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-card text-sm font-medium text-foreground hover:bg-muted/50 transition-colors"
+            data-testid="settings-open-stats"
+          >
+            <BarChart2 size={16} />
+            <span>{t("nav.stats")}</span>
+          </button>
+        </div>
 
         <SettingsBlock title={t("settings.language")}>
           <div className="space-y-4">

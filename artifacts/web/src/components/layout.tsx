@@ -4,7 +4,7 @@ import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
 import { useAuth } from "@clerk/react";
-import { Sun, AlertCircle, Search, Layers, BarChart2, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone, CreditCard } from "lucide-react";
+import { Sun, AlertCircle, Search, Layers, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone, CreditCard } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToExcel } from "@/lib/exportExcel";
 import { matchesCardSearch } from "@/lib/cardSearch";
@@ -338,14 +338,6 @@ export function Layout({ children, onSearch, searchQuery }: {
 
         {/* Bottom nav */}
         <div className="px-4 pb-4 pt-2 border-t border-sidebar-border flex gap-2">
-          <Link
-            href="/stats"
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-colors ${location === "/stats" ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"}`}
-            data-testid="nav-stats"
-          >
-            <BarChart2 size={16} />
-            <span>{t("nav.stats")}</span>
-          </Link>
           <Link
             href="/settings"
             className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-colors ${location === "/settings" ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"}`}
