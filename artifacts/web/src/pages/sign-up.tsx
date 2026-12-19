@@ -1,14 +1,18 @@
 import { SignUp } from "@clerk/react";
 
+import { useSearch } from "wouter";
+
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export default function SignUpPage() {
+  const market = new URLSearchParams(useSearch()).get("next") === "marketplace";
   return (
     <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4">
       <SignUp
         routing="path"
         path={`${basePath}/sign-up`}
-        signInUrl={`${basePath}/sign-in`}
+        signInUrl={`${basePath}/sign-in${market ? "?next=marketplace" : ""}`}
+        forceRedirectUrl={market ? `${basePath}/marketplace` : undefined}
       />
     </div>
   );

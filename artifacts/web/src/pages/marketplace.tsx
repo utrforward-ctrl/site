@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
 import { Download, CheckCircle2, ArrowDownToLine } from "lucide-react";
-import { APP_APK_URL } from "@/lib/downloadApp";
+import { APP_APK_URL, APP_DOWNLOAD_LABEL } from "@/lib/downloadApp";
 import type { Card } from "@/lib/srs";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -35,7 +35,7 @@ const cardKey = (front: string, back: string) =>
 const withAudio = (text: string, url?: string) => (url ? text + "\n" + url : text);
 
 export default function Marketplace() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const { cards, importCards } = useCards();
   const [decks, setDecks] = useState<(Deck | null)[]>(() => DECK_FILES.map(() => null));
   const [failed, setFailed] = useState<boolean[]>(() => DECK_FILES.map(() => false));
@@ -109,7 +109,7 @@ export default function Marketplace() {
           className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-card text-foreground font-semibold hover:opacity-90 transition-opacity"
         >
           <ArrowDownToLine size={18} className="text-primary" />
-          {t("marketplace.app_free")}
+          {APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
         </a>
 
         <div className="mt-10 flex flex-col gap-10 w-full max-w-md">

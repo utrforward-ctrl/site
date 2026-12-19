@@ -35,17 +35,17 @@ function NavBar() {
   const { t, lang } = useT();
   const L = useL();
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-background/80 backdrop-blur-md">
+    <header className="relative z-50 flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6 border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="flex items-center gap-2.5">
         <img src={`${basePath}/logo.svg`} alt="logo" className="w-8 h-8" />
         <span className="font-bold text-foreground tracking-tight">{L("brand")}</span>
       </div>
-      <nav className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
+      <nav className="hidden xl:flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
         <a href="#goals" className="hover:text-foreground transition-colors">{L("nav.link1")}</a>
         <a href="#srs" className="hover:text-foreground transition-colors">{L("nav.link2")}</a>
         <a href="#scenarios" className="hover:text-foreground transition-colors">{L("nav.link3")}</a>
       </nav>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 max-w-full [&>*]:max-w-full [overflow-wrap:anywhere]">
         <a
           href={APP_APK_URL}
           title={APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
@@ -53,7 +53,7 @@ function NavBar() {
           className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-foreground text-sm font-medium hover:bg-muted/50 transition-colors"
         >
           <ArrowDownToLine size={15} />
-          <span className="hidden md:inline">{APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}</span>
+          <span className="hidden xl:inline">{APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}</span>
         </a>
         <button
           onClick={() => setLocation("/marketplace")}
@@ -279,7 +279,7 @@ export default function Landing() {
       <NavBar />
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="pt-28 pb-24 px-6 flex flex-col items-center text-center">
+      <section className="pt-10 pb-24 px-6 flex flex-col items-center text-center">
         <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-[1.15] mb-6 max-w-3xl mx-auto" style={{ letterSpacing: "-0.04em" }}>
           {L("hero.title")}
         </h1>

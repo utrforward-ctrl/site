@@ -103,10 +103,12 @@ const translations: Translations = {
   "review.done": { ru: "Сессия завершена!", en: "Session Complete!", es: "¡Sesión completada!" },
   "review.done_sub": { ru: "Все карточки просмотрены.", en: "All cards reviewed.", es: "Todas las tarjetas repasadas." },
   "review.session_stats": { ru: "Итог сессии:", en: "Session Summary:", es: "Resumen de sesión:" },
-  "search.placeholder": { ru: "Поиск...", en: "Search...", es: "Buscar..." },
+  "search.placeholder": { ru: "Поиск по вопросу или ответу", en: "Search questions or answers", es: "Buscar..." },
   "empty.no_cards": { ru: "Пока нет карточек", en: "No cards yet", es: "Aún no hay tarjetas" },
   "empty.no_cards_sub": { ru: "Нажмите «+», чтобы создать первую", en: "Press «+» to create your first card", es: "Pulsa «+» para crear la primera" },
   "btn.add": { ru: "Добавить", en: "Add", es: "Añadir" },
+  "card.blank": { ru: "Добавьте текст или аудио хотя бы на одну сторону карточки.", en: "Add text or audio to at least one side.", es: "Añade texto o audio en al menos un lado." },
+  "audio.failed": { ru: "Аудио не прикреплено. Проверьте формат и соединение, затем повторите.", en: "Could not attach audio. Check the format and connection and try again.", es: "No se adjuntó el audio. Revisa el formato y la conexión." },
   "btn.delete": { ru: "Удалить", en: "Delete", es: "Eliminar" },
   "btn.cancel": { ru: "Отмена", en: "Cancel", es: "Cancelar" },
   "btn.save": { ru: "Сохранить", en: "Save", es: "Guardar" },
@@ -292,6 +294,7 @@ const LanguageContext = createContext<LanguageContextType | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Language>("ru");
+
 
   useEffect(() => {
     const saved = localStorage.getItem("uchebnoe_lang") as Language;
