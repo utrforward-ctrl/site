@@ -87,11 +87,16 @@ export default function Stats() {
       }
       return norm.match(WORD_RE) ?? [];
     };
+    // Однобуквенные выбрасываем только для алфавитов с пробелами: корейский
+    // слоговой блок и канси/кана-иероглиф — полноценное слово в один символ.
+    // Однобуквенные частицы японского (は, を) иероглифами не являются и не считаются.
+    const SINGLE_CHAR_WORD_RE = /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
+    const isWord = (w: string): boolean => w.length > 1 || SINGLE_CHAR_WORD_RE.test(w);
     const wordSet = new Set<string>();
     for (const card of cards) {
       const text = card.back.replace(/(?:https?:\/\/|www\.)\S+/g, " ");
       for (const w of tokenize(text)) {
-        if (w.length > 1) wordSet.add(w);
+        if (isWord(w)) wordSet.add(w);
       }
     }
     return wordSet.size;
