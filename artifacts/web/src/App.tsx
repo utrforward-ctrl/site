@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { ClerkProvider, Show, useAuth } from "@clerk/react";
 import { shadcn } from "@clerk/themes";
+import { lazy, Suspense } from "react";
 import { Switch, Route, useLocation, Redirect, Router as WouterRouter } from "wouter";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CardsProvider, setAuthTokenGetter } from "@/contexts/CardsContext";
@@ -10,9 +11,9 @@ import { LanguageProvider, useT, type Language } from "@/lib/i18n";
 import Home from "@/pages/home";
 import Landing from "@/pages/landing";
 import Session from "@/pages/session";
-import Stats from "@/pages/stats";
-import Settings from "@/pages/settings";
-import CustomDeck from "@/pages/custom-deck";
+const Stats = lazy(() => import("@/pages/stats"));
+const Settings = lazy(() => import("@/pages/settings"));
+const CustomDeck = lazy(() => import("@/pages/custom-deck"));
 import SignInPage from "@/pages/sign-in";
 import SignUpPage from "@/pages/sign-up";
 import NotFound from "@/pages/not-found";
@@ -125,13 +126,14 @@ function DemoBanner() {
 // ─── Auth helpers ─────────────────────────────────────────────────────────────
 
 function AuthRequired({ children }: { children: React.ReactNode }) {
+  const [route] = useLocation();
   const { demo } = useDemoMode();
   if (demo) return <>{children}</>;
   return (
     <>
       <Show when="signed-in">{children}</Show>
       <Show when="signed-out">
-        <Redirect to="/sign-in" />
+        <Redirect to={route === "/marketplace" ? "/sign-in?next=marketplace" : "/sign-in"} />
       </Show>
     </>
   );
@@ -155,7 +157,27 @@ function HomeRoute() {
 // ─── Router ──────────────────────────────────────────────────────────────────
 
 function Router() {
+  const [route] = useLocation();
+  const { lang } = useT();
+  useEffect(() => {
+    const legal = route === "/terms" || route === "/privacy";
+    document.documentElement.lang = legal ? "en" : lang;
+    document.documentElement.dir = !legal && lang === "ar" ? "rtl" : "ltr";
+    const page = route === "/terms" ? "Terms of Use" : route === "/privacy" ? "Privacy Policy" : "";
+    document.title = page ? page + " | LingHammer" : "LingHammer — языковые карточки и интервальное повторение";
+    const description = document.querySelector('meta[name="description"]');
+    description?.setAttribute("content", page ? page + " for LingHammer language flashcards." :
+      "Учите слова и фразы с LingHammer. Создавайте карточки с озвучкой, собирайте колоды и повторяйте их по расписанию.");
+    const canonical = document.createElement("link");
+    if (legal || route === "/" || route === "/landing") {
+      canonical.rel = "canonical";
+      canonical.href = "https://linghammer.com" + (legal ? route : "/");
+      document.head.appendChild(canonical);
+    }
+    return () => canonical.remove();
+  }, [route, lang]);
   return (
+    <Suspense fallback={<p role="status">LingHammer…</p>}>
     <Switch>
       <Route path="/sign-in/*?" component={SignInPage} />
       <Route path="/sign-up/*?" component={SignUpPage} />
@@ -196,6 +218,7 @@ function Router() {
       <Route path="/terms" component={TermsPage} />
       <Route component={NotFound} />
     </Switch>
+    </Suspense>
   );
 }
 

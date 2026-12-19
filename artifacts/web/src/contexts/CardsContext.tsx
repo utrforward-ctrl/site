@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode, useRef, useCallback } from "react";
+import { hasContent } from "../lib/cardContent";
 import type { Card } from "@/lib/srs";
 import { addDays, startOfDay } from "@/lib/srs";
 import { beginAccountSync, createAccountSyncScope, isCurrentAccountSync } from "./accountSyncScope.js";
@@ -9,6 +10,8 @@ interface CardsContextType {
   reviewedDays: string[];
   ready: boolean;
   addBlankCard: () => Card;
+  draft: Card | null;
+  saveDraft: (card: Card) => void;
   updateCard: (id: string, updates: Partial<Card>) => void;
   deleteCard: (id: string) => void;
   deleteManyCards: (ids: string[]) => void;
@@ -521,6 +524,8 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     }, 800);
   }, [demo, userId]);
 
+  // Drafts never enter the synced collection, trial counter or review queue.
+  const [draft, setDraft] = useState<Card | null>(null);
   const addBlankCard = useCallback((): Card => {
     const now = Date.now();
     const newCard: Card = {
@@ -533,21 +538,32 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
       rememberCount: 0,
       updatedAt: now,
     };
+    setDraft(newCard);
+    return newCard;
+  }, []);
+
+  const saveDraft = useCallback((newCard: Card) => {
+    if (!hasContent(newCard)) return;
+    setDraft(null);
     setCards(prev => {
-      const next = [newCard, ...prev];
+      if (prev.some(c => c.id === newCard.id)) return prev;
+      const next = [{ ...newCard, updatedAt: Date.now() }, ...prev];
       scheduleSync(next, daysRef.current, deletedRef.current);
       return next;
     });
-    return newCard;
   }, [scheduleSync]);
 
   const updateCard = useCallback((id: string, updates: Partial<Card>) => {
+    if (draft?.id === id) {
+      setDraft(prev => prev?.id === id ? { ...prev, ...updates } : prev);
+      return;
+    }
     setCards(prev => {
       const next = prev.map(c => c.id === id ? { ...c, ...updates, updatedAt: Math.max(Date.now(), (c.updatedAt ?? 0) + 1) } : c);
       scheduleSync(next, daysRef.current, deletedRef.current);
       return next;
     });
-  }, [scheduleSync]);
+  }, [scheduleSync, draft]);
 
   const deleteCard = useCallback((id: string) => {
     setCardLimitBlocked(false);
@@ -697,7 +713,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   }, [scheduleSync]);
 
   return (
-    <CardsContext.Provider value={{ cards, reviewedDays, ready, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards, plan, trialExpired, cardLimitBlocked }}>
+    <CardsContext.Provider value={{ cards, reviewedDays, ready, draft, saveDraft, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards, plan, trialExpired, cardLimitBlocked }}>
       {children}
     </CardsContext.Provider>
   );

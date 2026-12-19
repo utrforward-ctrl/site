@@ -172,7 +172,7 @@ export default function DoorPage({ onChoose }: { onChoose: (l: Language) => void
               {DOOR_TEXT[shown].msg}
             </p>
             <img
-              className="door-art"
+              className="door-art" fetchPriority="high" loading="eager"
               src="/door-art.webp"
               alt=""
               draggable={false}

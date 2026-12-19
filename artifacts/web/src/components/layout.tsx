@@ -192,7 +192,7 @@ export function Layout({ children, onSearch, searchQuery }: {
   return (
     <div className={`h-full flex flex-col md:flex-row bg-background ${theme}`}>
       {/* SIDEBAR */}
-      <nav className="md:w-80 shrink-0 flex flex-col border-b md:border-b-0 md:border-r border-sidebar-border bg-sidebar">
+      <nav className={`${location === "/" ? "flex" : "hidden"} md:flex md:w-80 shrink-0 max-h-full overflow-y-auto flex-col border-b md:border-b-0 md:border-r border-sidebar-border bg-sidebar`}>
 
         {/* Header */}
         <div className="px-5 pt-5 pb-4 border-b border-sidebar-border">
@@ -256,7 +256,7 @@ export function Layout({ children, onSearch, searchQuery }: {
         </div>
 
         {/* Nav body — no scroll, fills remaining height */}
-        <div className="flex-1 overflow-hidden flex flex-col px-4 py-3 gap-3 min-h-0">
+        <div className="flex-1 overflow-y-auto flex flex-col px-4 py-3 gap-3 min-h-0">
 
           {/* Search */}
           <div className="relative shrink-0">
@@ -387,7 +387,12 @@ export function Layout({ children, onSearch, searchQuery }: {
       </nav>
 
       {/* MAIN */}
-      <main className="flex-1 min-h-0 overflow-y-auto">
+      {location !== "/" && !isSession && (
+        <Link href="/" className="md:hidden shrink-0 px-4 py-3 font-semibold text-primary">
+          ‹ {t("review.back_home")}
+        </Link>
+      )}
+      <main className={`${location === "/" ? "hidden md:block" : "block"} flex-1 min-w-0 min-h-0 overflow-y-auto`}>
         {children}
       </main>
 

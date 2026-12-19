@@ -7,6 +7,7 @@ import {
   scheduleLabel, startOfDay, startOfTomorrow, formatShort, formatCreated,
 } from "@/lib/srs";
 import type { Card } from "@/lib/srs";
+import { hasContent } from "../lib/cardContent";
 import { matchesCardSearch } from "@/lib/cardSearch";
 import { Layout } from "@/components/layout";
 import { extractAudioUrls, LinkifiedText, stripAudioUrls } from "@/components/LinkifiedText";
@@ -93,7 +94,7 @@ function addMonths(ms: number, m: number) {
 
 export default function Session() {
   const { t } = useT();
-  const { cards, updateCard, deleteCard, recordReview, addBlankCard } = useCards();
+  const { cards, draft, saveDraft, plan, updateCard, deleteCard, recordReview, addBlankCard } = useCards();
   const [, navigate] = useLocation();
 
   const search = useSearch();
@@ -217,7 +218,37 @@ export default function Session() {
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const cardId = sessionIds[index];
-  const card = cards.find(c => c.id === cardId);
+  // Clearing the last side while retyping must not sync a blank card.
+  const [cleared, setCleared] = useState<string | null>(null);
+  const saved = isNewFlow ? (draft?.id === cardId ? draft : undefined) : cards.find(c => c.id === cardId);
+  const card = saved && !isNewFlow && cleared === saved.id ? { ...saved, front: "", back: "" } : saved;
+  useEffect(() => { setCleared(null); }, [cardId, paramKey]);
+  const editCard = (id: string, patch: Partial<Card>) => {
+    if (card?.id !== id) return;
+    if (!isNewFlow && (patch.front !== undefined || patch.back !== undefined)) {
+      const next = { ...card, ...patch };
+      if (!hasContent(next)) {
+        setCleared(id);
+        return;
+      }
+      if (cleared === id) patch = { ...patch, front: next.front, back: next.back };
+      setCleared(null);
+    }
+    updateCard(id, patch);
+  };
+  const [validation, setValidation] = useState("");
+  useEffect(() => { setValidation(""); }, [cardId, card?.front, card?.back]);
+  const valid = useCallback(() => {
+    if (!card || !hasContent(card)) {
+      setValidation(t("card.blank"));
+      return false;
+    }
+    if (isNewFlow && plan?.cardLimit != null && cards.length >= plan.cardLimit) {
+      setValidation(t("plan.card_limit").replace("{n}", String(plan.cardLimit)));
+      return false;
+    }
+    return true;
+  }, [card, cards.length, plan, isNewFlow, t]);
   const isLast = index + 1 >= sessionIds.length;
 
   // Reset flip state when card changes (review mode)
@@ -287,17 +318,22 @@ export default function Session() {
   const handleManualSave = useCallback(() => {
     if (!card) return;
     if (mirror) mirrorUsedRef.current = true;
+    if (!valid()) return;
+    if (isNewFlow) {
+      saveDraft(card);
+      if (plan?.cardLimit != null && cards.length + 1 >= plan.cardLimit) {
+        navigate("/");
+      } else {
+        const next = addBlankCard();
+        navigate(`/session?deck=new&id=${next.id}`, { replace: true });
+      }
+      return;
+    }
     const patch = applyManual(card);
     recordReview(card.id, patch);
     setSessionStats(s => ({ ...s, manual: s.manual + 1 }));
-    if (isNewFlow) {
-      // Save and immediately open a fresh card creation
-      const next = addBlankCard();
-      navigate(`/session?deck=new&id=${next.id}`);
-    } else {
-      goNext();
-    }
-  }, [card, mirror, recordReview, isNewFlow, addBlankCard, navigate, goNext]);
+    goNext();
+  }, [card, mirror, recordReview, isNewFlow, addBlankCard, navigate, goNext, valid, saveDraft, cards.length, plan]);
 
   const handleDelete = useCallback(() => {
     if (!card) return;
@@ -323,7 +359,7 @@ export default function Session() {
   // Safety net: if a card disappeared from the data mid-session (e.g. synced deletion
   // from another device), remove it from the snapshot and advance rather than ending.
   useEffect(() => {
-    if (done || sessionIds.length === 0) return;
+    if (params.deck === "new" || done || sessionIds.length === 0) return;
     const currentId = sessionIds[index];
     if (!currentId) return;
     const exists = cards.some(c => c.id === currentId);
@@ -335,7 +371,7 @@ export default function Session() {
         return next;
       });
     }
-  }, [cards, done, sessionIds, index]);
+  }, [cards, done, sessionIds, index, params.deck]);
 
   // В «зеркале» создание карточек недоступно.
   if (isNewFlow && mirror) {
@@ -423,7 +459,7 @@ export default function Session() {
           <button
             onClick={() => navigate("/")}
             className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center hover:opacity-80 transition-opacity"
-            data-testid="btn-back"
+            aria-label={t("review.back_home")} data-testid="btn-back"
           >
             <ChevronLeft size={20} className="text-foreground" />
           </button>
@@ -433,7 +469,7 @@ export default function Session() {
             </p>
             <p className="text-xs text-muted-foreground">{t("review.session_progress")}: {index + 1} / {sessionIds.length}</p>
             <button
-              onClick={() => setMirror(!mirror)}
+              disabled={isNewFlow} onClick={() => setMirror(!mirror)}
               className={mirror
                 ? "mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border bg-primary/15 border-primary/40 text-primary"
                 : "mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border bg-muted border-border text-muted-foreground hover:text-foreground transition-colors"}
@@ -445,7 +481,7 @@ export default function Session() {
           </div>
           {isNewFlow ? (
             <button
-              onClick={() => navigate("/")}
+              onClick={() => { if (valid()) { saveDraft(card); navigate("/"); } }}
               className="px-3 py-1.5 rounded-xl bg-muted text-sm font-medium text-muted-foreground hover:text-foreground hover:opacity-80 transition-opacity"
               data-testid="btn-done-creating"
             >
@@ -466,13 +502,14 @@ export default function Session() {
             <button
               onClick={() => setConfirmDelete(true)}
               className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center hover:opacity-80 transition-opacity"
-              data-testid="btn-delete"
+              aria-label={t("btn.delete")} data-testid="btn-delete"
             >
               <Trash2 size={16} className="text-destructive" />
             </button>
           )}
         </div>
 
+        {(validation || cleared === card.id) && <p role="alert" className="text-center p-2 text-destructive">{validation || t("card.blank")}</p>}
         {/* Progress bar */}
         <div className="h-0.5 bg-muted shrink-0">
           <div
@@ -484,16 +521,16 @@ export default function Session() {
         {/* Card area */}
         <div className="flex-1 overflow-y-auto px-4 py-5">
           {!flipped ? (
-            <FrontCard card={card} isNew={isNewFlow} mirror={mirror} onBlocked={showBlocked} onFlip={() => setFlipped(true)} onUpdate={updateCard} />
+            <FrontCard card={card} isNew={isNewFlow} mirror={mirror} onBlocked={showBlocked} onFlip={() => { setFlipped(true); if (isNewFlow) setManualMode(true); }} onUpdate={editCard} />
           ) : (
-            <BackCard
+            <BackCard key={card.id}
               card={card}
               isNew={isNewFlow}
               mirror={mirror}
               manualMode={manualMode}
               onBlocked={showBlocked}
               onFlipBack={() => setFlipped(false)}
-              onUpdate={updateCard}
+              onUpdate={editCard}
             />
           )}
         </div>
@@ -531,7 +568,7 @@ export default function Session() {
                   bgAlpha="14"
                   borderAlpha="44"
                   icon={<X size={15} />}
-                  onClick={handleForget}
+                  onClick={() => { if (valid()) handleForget(); }}
                   testId="btn-forgot"
                 />
                 <SrsBtn
@@ -542,7 +579,7 @@ export default function Session() {
                   borderAlpha="55"
                   icon={<Check size={15} />}
                   flex="1.4"
-                  onClick={handleRemember}
+                  onClick={() => { if (valid()) handleRemember(); }}
                   testId="btn-remember"
                 />
                 <SrsBtn
@@ -718,21 +755,30 @@ function BackCard({ card, isNew, mirror, manualMode, onBlocked, onFlipBack, onUp
   const audioUrls = extractAudioUrls(card.back);
   const mirrorText = mirror ? card.front : card.back;
   const [reviewAt, setReviewAt] = useState(() => Math.max(card.reviewAt, Date.now()));
+  const latestBack = useRef(card.back);
+  latestBack.current = card.back;
+  const [audioError, setAudioError] = useState(false);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = async (file: File) => {
-    if (!file.type.startsWith("audio/") && !/\.(mp3|ogg|wav|m4a|aac)$/i.test(file.name)) return;
+    setAudioError(false);
+    if (!file.type.startsWith("audio/") && !/\.(mp3|ogg|wav|m4a|aac)$/i.test(file.name)) {
+      setAudioError(true);
+      return;
+    }
     setUploading(true);
     try {
       const url = await uploadAudioFile(file);
-      onUpdate(card.id, { back: insertAudioUrl(card.back, url, "", card.back.length, card.back.length) });
-    } catch { /* ignore */ } finally {
+      const text = latestBack.current;
+      if (!url || text.length + url.length + 1 > 3000) throw new Error("Audio link does not fit");
+      onUpdate(card.id, { back: insertAudioUrl(text, url, "", text.length, text.length) });
+    } catch { setAudioError(true); } finally {
       setUploading(false);
     }
   };
 
-  useEffect(() => { setEditingBack(true); }, [card.id]);
+  useEffect(() => { setAudioError(false); setEditingBack(true); }, [card.id]);
 
   useEffect(() => {
     setReviewAt(Math.max(card.reviewAt, Date.now()));
@@ -798,10 +844,11 @@ function BackCard({ card, isNew, mirror, manualMode, onBlocked, onFlipBack, onUp
               </button>
             </>
           )}
+          {audioError && <span role="alert" className="text-xs text-destructive">{t("audio.failed")}</span>}
           <button
             onClick={onFlipBack}
             className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center hover:opacity-80 transition-opacity"
-            data-testid="btn-flip-back"
+            aria-label={t("card.enter_front")} data-testid="btn-flip-back"
           >
             <RotateCcw size={14} className="text-foreground" />
           </button>
