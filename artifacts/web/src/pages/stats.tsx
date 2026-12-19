@@ -64,15 +64,35 @@ export default function Stats() {
   const totalForgets = cards.reduce((s, c) => s + (c.forgetCount ?? 0), 0);
 
   const uniqueWords = useMemo(() => {
+    // Слова собираем по Unicode-свойствам: \p{L} — любая буква любого языка
+    // (покрывает все 21 язык, включая укр. і/ї/є/ґ, корейский, хинди, арабский,
+    // греческий), \p{M} — комбинируемые знаки внутри слова. Апостроф склеивает
+    // части слова («ім'я», «l'école»). Японский/китайский пишутся без пробелов —
+    // их режет Intl.Segmenter (откат на общий токенайзер в старых браузерах).
+    const WORD_RE = /[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu;
+    const JA_RE = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
+    const segmenter = typeof Intl !== "undefined" && "Segmenter" in Intl
+      ? new Intl.Segmenter(undefined, { granularity: "word" })
+      : null;
+    const tokenize = (text: string): string[] => {
+      // NFC чинит тексты с раздельными диакритиками; ς→σ не даёт греческому
+      // конечному сигме удваивать счёт.
+      const norm = text.normalize("NFC").toLowerCase().replace(/ς/g, "σ");
+      if (segmenter && JA_RE.test(norm)) {
+        const out: string[] = [];
+        for (const seg of segmenter.segment(norm)) {
+          if (/[\p{L}\p{M}]/u.test(seg.segment)) out.push(seg.segment);
+        }
+        return out;
+      }
+      return norm.match(WORD_RE) ?? [];
+    };
     const wordSet = new Set<string>();
     for (const card of cards) {
-      const text = card.back.replace(/https?:\/\/\S+/g, " ");
-      const words = text
-        .toLowerCase()
-        .replace(/[^a-zA-Zа-яёА-ЯЁ\u00C0-\u024F\s]/g, " ")
-        .split(/\s+/)
-        .filter(w => w.length > 1);
-      words.forEach(w => wordSet.add(w));
+      const text = card.back.replace(/(?:https?:\/\/|www\.)\S+/g, " ");
+      for (const w of tokenize(text)) {
+        if (w.length > 1) wordSet.add(w);
+      }
     }
     return wordSet.size;
   }, [cards]);
