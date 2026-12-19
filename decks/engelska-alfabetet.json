@@ -1,0 +1,193 @@
+{
+  "id": "engelska-alfabetet",
+  "name": "Engelska alfabetet",
+  "description": "Английский алфавит для носителей шведского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой (EN/SV).",
+  "cardCount": 26,
+  "tags": [
+    "engelska alfabetet"
+  ],
+  "cards": [
+    {
+      "id": "engelska-a",
+      "front": "A · apple",
+      "back": "ei · äpple",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-a.mp3"
+    },
+    {
+      "id": "engelska-b",
+      "front": "B · book",
+      "back": "bi · bok",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-b.mp3"
+    },
+    {
+      "id": "engelska-c",
+      "front": "C · cat",
+      "back": "si · katt",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-c.mp3"
+    },
+    {
+      "id": "engelska-d",
+      "front": "D · dog",
+      "back": "di · hund",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-d.mp3"
+    },
+    {
+      "id": "engelska-e",
+      "front": "E · egg",
+      "back": "i · ägg",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-e.mp3"
+    },
+    {
+      "id": "engelska-f",
+      "front": "F · fish",
+      "back": "ef · fisk",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-f.mp3"
+    },
+    {
+      "id": "engelska-g",
+      "front": "G · girl",
+      "back": "dji · flicka",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-g.mp3"
+    },
+    {
+      "id": "engelska-h",
+      "front": "H · house",
+      "back": "eich · hus",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-h.mp3"
+    },
+    {
+      "id": "engelska-i",
+      "front": "I · ice",
+      "back": "ai · is",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-i.mp3"
+    },
+    {
+      "id": "engelska-j",
+      "front": "J · juice",
+      "back": "jei · juice",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-j.mp3"
+    },
+    {
+      "id": "engelska-k",
+      "front": "K · key",
+      "back": "kei · nyckel",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-k.mp3"
+    },
+    {
+      "id": "engelska-l",
+      "front": "L · lamp",
+      "back": "el · lampa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-l.mp3"
+    },
+    {
+      "id": "engelska-m",
+      "front": "M · milk",
+      "back": "em · mjölk",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-m.mp3"
+    },
+    {
+      "id": "engelska-n",
+      "front": "N · nose",
+      "back": "en · näsa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-n.mp3"
+    },
+    {
+      "id": "engelska-o",
+      "front": "O · orange",
+      "back": "ou · apelsin",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-o.mp3"
+    },
+    {
+      "id": "engelska-p",
+      "front": "P · pen",
+      "back": "pi · penna",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-p.mp3"
+    },
+    {
+      "id": "engelska-q",
+      "front": "Q · queen",
+      "back": "kiu · drottning",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-q.mp3"
+    },
+    {
+      "id": "engelska-r",
+      "front": "R · rain",
+      "back": "ar · regn",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-r.mp3"
+    },
+    {
+      "id": "engelska-s",
+      "front": "S · sun",
+      "back": "es · sol",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-s.mp3"
+    },
+    {
+      "id": "engelska-t",
+      "front": "T · tree",
+      "back": "ti · träd",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-t.mp3"
+    },
+    {
+      "id": "engelska-u",
+      "front": "U · umbrella",
+      "back": "iu · paraply",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-u.mp3"
+    },
+    {
+      "id": "engelska-v",
+      "front": "V · voice",
+      "back": "vi · röst",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-v.mp3"
+    },
+    {
+      "id": "engelska-w",
+      "front": "W · water",
+      "back": "dablju · vatten",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-w.mp3"
+    },
+    {
+      "id": "engelska-x",
+      "front": "X · box",
+      "back": "eks · låda",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-x.mp3"
+    },
+    {
+      "id": "engelska-y",
+      "front": "Y · yogurt",
+      "back": "wai · ja",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-y.mp3"
+    },
+    {
+      "id": "engelska-z",
+      "front": "Z · zoo",
+      "back": "zi · djurpark",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-sv-z.mp3"
+    }
+  ]
+}
