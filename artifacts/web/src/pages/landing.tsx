@@ -399,7 +399,7 @@ export default function Landing() {
           <img src={`${basePath}/logo.svg`} alt="logo" className="w-6 h-6 opacity-60" />
           <span>{L("brand")}</span>
         </div>
-        <div className="flex gap-6">
+        <div className="flex max-w-full flex-wrap justify-center gap-x-6 gap-y-3 [overflow-wrap:anywhere]">
           <a href="#goals" className="hover:text-foreground transition-colors">{L("nav.link1")}</a>
           <a href="#srs" className="hover:text-foreground transition-colors">{L("nav.link2")}</a>
           <a href="#scenarios" className="hover:text-foreground transition-colors">{L("nav.link3")}</a>
