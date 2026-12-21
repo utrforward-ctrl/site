@@ -99,7 +99,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "s3.title": "Cómo funciona la repetición espaciada",
     "s3.p1": "El núcleo del sitio es un algoritmo de repetición espaciada ajustado a medida. Se apoya en dos principios: el recuerdo activo y la repetición en intervalos calculados — justo en el momento en que la información empieza a olvidarse. No es un truco de moda, sino un método con una larga historia científica: es en el punto del casi-olvido donde la memoria trabaja a pleno rendimiento.",
     "s3.p2": "**Una repetición se ve así.** La tarjeta muestra la pregunta, pulsas **«Mostrar respuesta»** y te evalúas con honestidad:",
-    "s3.remember": "**«Recuerdo»** — el intervalo hasta la siguiente muestra crece: **+1 día → +4 días → +25 días → +4 meses → +1 año**. Bajo el botón aparece cuánto se aplaza la siguiente muestra, así que el progreso de cada tarjeta siempre está a la vista.",
+    "s3.remember": "**«Recuerdo»** — el intervalo hasta el próximo repaso crece: **+1 día → +4 días → +25 días → +4 meses → +1 año**. Bajo el botón aparece cuánto se aplaza el próximo repaso, así que el progreso de cada tarjeta siempre está a la vista.",
     "s3.forgot": "**«Olvidé»** — la tarjeta volverá antes de que termine la sesión de hoy, y mañana volverás a verla.",
     "s3.decks": "**Las barajas del panel lateral** reúnen las tarjetas por ti:",
     "s3.d1": "**«Hoy»** — lo asignado a repasar justo ahora;",

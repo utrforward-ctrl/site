@@ -49,6 +49,7 @@ const DOOR_CSS = `
 .door-grid button{color:#f1f3f6;background:#161e27;border:1px solid #2a353f;justify-content:space-between;gap:4px;height:clamp(42px,7.15vh,77px);padding:0 clamp(10px,1.3vw,22px);font-size:clamp(14px,1.22vw,19px);position:relative}
 .door-grid button b{font-weight:535}
 .door-grid button[lang=sh]{font-size:clamp(12px,1.07vw,17px)}
+.door-grid button[lang=ar]{font-size:clamp(11px,1.15vw,18px)}
 .door-grid button small{font:500 11px/1.1 Inter,Arial,sans-serif;color:#92a2b3;letter-spacing:.065em}
 .door-grid button[aria-pressed=true]{border-color:#62e8d7;background:#123736;color:#62e8d7}
 .door-grid button[aria-pressed=true] small{visibility:hidden}
@@ -72,6 +73,7 @@ const DOOR_CSS = `
 .door-grid{gap:clamp(5px,1dvh,12px) 1.8vw}
 .door-grid button{flex-direction:column;justify-content:center;gap:4px;border-radius:12px;padding:0 2px;height:clamp(45px,7.46dvh,88px);font-size:clamp(12px,3.5vw,18px)}
 .door-grid button[lang=sh]{font-size:clamp(10px,3vw,16px)}
+.door-grid button[lang=ar]{font-size:clamp(10px,3.2vw,17px)}
 .door-next{height:clamp(42px,6.7dvh,66px);margin-top:1.8dvh;border-radius:13px}
 }
 @media(prefers-reduced-motion:reduce){.door-root *{animation:none!important;transition:none!important}}
@@ -83,6 +85,7 @@ const DOOR_CSS = `
 }
 @media(min-width:601px) and (max-width:960px) and (orientation:landscape){
 .door-grid button small{font-size:9px}.door-grid button[lang=sh]{letter-spacing:-.05em}
+.door-grid button[lang=ar]{letter-spacing:0}
 }
 `;
 

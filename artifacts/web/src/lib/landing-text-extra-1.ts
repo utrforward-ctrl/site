@@ -163,7 +163,7 @@ export const LANDING_EXTRA_1: Record<string, Record<string, string>> = {
     "nav.sign_in": "Se connecter",
     "nav.sign_up": "Commencer gratuitement",
     "preview.try": "Essayer sans inscription",
-    "hero.title": "Apprenez une langue selon ton objectif : du premier voyage à la vie dans un nouveau pays",
+    "hero.title": "Apprends une langue selon ton objectif : du premier voyage à la vie dans un nouveau pays",
     "hero.lead": "Nous pourrions nous contenter d’un slogan court : « Ici, tu apprendras une langue ». Mais un slogan te laisse seul face à l’outil, et découvrir ses fonctionnalités au hasard, en cliquant au petit bonheur, est un chemin long et pas toujours justifié : il est facile de manquer ce que cet espace d’apprentissage sait réellement faire. C’est pourquoi nous allons t’expliquer, étape par étape, ce que cette ressource peut devenir pour toi et comment en tirer le meilleur parti.",
     "hero.signup": "S’inscrire gratuitement",
     "hero.demo": "Voir la démo",

@@ -1,5 +1,5 @@
 import { Link, useLocation, useSearch } from "wouter";
-import { useT } from "@/lib/i18n";
+import { useT, formatCount } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
@@ -236,7 +236,7 @@ export function Layout({ children, onSearch, searchQuery }: {
           {plan?.plan === "free" && plan.cardLimit != null && (
             <div className="mt-2 text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5">
               {plan.trialDaysLeft != null && (
-                <span>{t("plan.trial_left").replace("{n}", String(plan.trialDaysLeft))}</span>
+                <span>{t("plan.trial_left").replace("{days}", formatCount(lang, "day", plan.trialDaysLeft))}</span>
               )}
               <span className={cards.length >= plan.cardLimit ? "text-destructive font-medium" : ""}>
                 · {t("plan.cards_count").replace("{n}", String(cards.length)).replace("{m}", String(plan.cardLimit))}

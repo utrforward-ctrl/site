@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth, useClerk } from "@clerk/react";
-import { useT, LANGUAGES, type Language } from "@/lib/i18n";
+import { useT, LANGUAGES, type Language, formatCount } from "@/lib/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 import { clearCardsLocalCache, useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
@@ -240,7 +240,7 @@ export default function Settings() {
 
             {importStatus && (
               <p className="text-xs text-emerald-600 dark:text-emerald-400">
-                {importStatus.added > 0 && `${t("settings.import_added")} ${importStatus.added} ${t("settings.cards_count")}`}
+                {importStatus.added > 0 && `${t("settings.import_added")} ${formatCount(lang, "card", importStatus.added)}`}
                 {importStatus.added > 0 && importStatus.merged > 0 && ", "}
                 {importStatus.merged > 0 && `${t("settings.import_merged")} ${importStatus.merged}`}
                 {importStatus.added === 0 && importStatus.merged === 0 && t("settings.import_none")}
@@ -262,7 +262,7 @@ export default function Settings() {
             <Download size={14} />
             {t("settings.export_btn")}
           </button>
-          <p className="text-xs text-muted-foreground mt-2">{cards.length} {t("settings.cards_count")}</p>
+          <p className="text-xs text-muted-foreground mt-2">{formatCount(lang, "card", cards.length)}</p>
         </SettingsBlock>
 
         <SettingsBlock title={t("settings.mode")} desc={t("settings.mode_desc")}>
@@ -344,7 +344,7 @@ export default function Settings() {
               {tagInput.trim() && (
                 <p className="text-xs text-muted-foreground">
                   {tagMatchIds.length > 0
-                    ? `${t("settings.delete_preview")} ${tagMatchIds.length} ${t("settings.cards_count")}`
+                    ? `${t("settings.delete_preview")} ${formatCount(lang, "card", tagMatchIds.length)}`
                     : t("settings.delete_preview_none")}
                 </p>
               )}
@@ -359,7 +359,7 @@ export default function Settings() {
               )}
               {pendingTag && (
                 <ConfirmRow
-                  label={`${tagMatchIds.length} ${t("settings.cards_count")}`}
+                  label={`${formatCount(lang, "card", tagMatchIds.length)}`}
                   onConfirm={handleTagConfirm}
                   onCancel={() => setPendingTag(false)}
                   t={t}
@@ -443,7 +443,7 @@ export default function Settings() {
               )}
               {pendingDate && (
                 <ConfirmRow
-                  label={`${dateMatchIds.length} ${t("settings.cards_count")}`}
+                  label={`${formatCount(lang, "card", dateMatchIds.length)}`}
                   onConfirm={handleDateConfirm}
                   onCancel={() => setPendingDate(false)}
                   t={t}

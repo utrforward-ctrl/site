@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useT } from "@/lib/i18n";
+import { useT, countText } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
 import { exportCardsToCsv } from "@/lib/exportCsv";
@@ -482,7 +482,7 @@ export default function CustomDeck() {
               <ActionBlock
                 icon={<Play size={14} />}
                 title={t("cdeck.play")}
-                desc={`${filteredCards.length} ${t("cdeck.deck_count")}`}
+                desc={`${countText(t, "cdeck.deck_count", filteredCards.length)}`}
               >
                 <button
                   onClick={handlePlay}
@@ -521,7 +521,7 @@ export default function CustomDeck() {
               <ActionBlock
                 icon={<FileSpreadsheet size={14} />}
                 title={t("cdeck.export")}
-                desc={`${filteredCards.length} ${t("cdeck.deck_count")}`}
+                desc={`${countText(t, "cdeck.deck_count", filteredCards.length)}`}
               >
                 <button
                   onClick={handleExport}
@@ -660,7 +660,7 @@ export default function CustomDeck() {
                 {pendingDate && (
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs text-muted-foreground">
-                      → {filteredCards.length} {t("cdeck.deck_count")}
+                      → {countText(t, "cdeck.deck_count", filteredCards.length)}
                     </span>
                     <button
                       onClick={handleDateConfirm}
@@ -701,7 +701,7 @@ export default function CustomDeck() {
                       {t("cdeck.delete_audio_warn")}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      → {filteredCards.length} {t("cdeck.deck_count")}
+                      → {countText(t, "cdeck.deck_count", filteredCards.length)}
                     </span>
                     <button
                       onClick={handleDelAudioConfirm}
