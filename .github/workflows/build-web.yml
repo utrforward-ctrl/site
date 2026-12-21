@@ -1,10 +1,13 @@
 name: build-web
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,6 +26,10 @@ jobs:
           PORT: 3000
           NODE_ENV: production
           VITE_CLERK_PUBLISHABLE_KEY: "pk_test_ZmFpdGhmdWwtd2FsbGV5ZS05NzAyLmNsZXJrLmFjY291bnRzLmRldiQ"
+      # Аудио колод живёт в репозитории и раздаётся CDN, а не через R2:
+      # админ-эндпоинт публикации упирается в лимит сабреквестов воркера.
+      - name: drop audio from dist
+        run: rm -rf artifacts/web/dist/public/audio
       - name: publish dist
         run: |
           cd artifacts/web/dist/public
