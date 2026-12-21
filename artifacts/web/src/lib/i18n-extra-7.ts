@@ -193,8 +193,8 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "review.next_1d": "+1d",
     "review.next_4d": "+4d",
     "review.next_25d": "+25d",
-    "review.next_120d": "+4 mes.",
-    "review.next_365d": "+1 god.",
+    "review.next_120d": "+4 meseca",
+    "review.next_365d": "+1 godina",
   },
   el: {
     "settings.mode": "Λειτουργία εργασίας",
