@@ -3,7 +3,7 @@ import { hasContent } from "../lib/cardContent";
 import type { Card } from "@/lib/srs";
 import { addDays, startOfDay } from "@/lib/srs";
 import { beginAccountSync, createAccountSyncScope, isCurrentAccountSync } from "./accountSyncScope.js";
-import { mergeDeletedIds, mergeSnapshots, sameCards, sameSnapshots, type CardSnapshot } from "@workspace/card-sync";
+import { canClearPendingWrite, mergeDeletedIds, mergeSnapshots, sameCards, sameSnapshots, type CardSnapshot } from "@workspace/card-sync";
 
 interface CardsContextType {
   cards: Card[];
@@ -389,10 +389,12 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
           pendingWrite.current = true;
           if (lastRevRef.current != null) {
             try {
+              const pushRevision = revision.current;
               const push = await pushRemote(merged, mergedDays, allDeleted, userId, lastRevRef.current);
               if (!isCurrent()) return;
               if (push.ok) {
-                pendingWrite.current = false;
+                // A newer answer may have been entered while this PUT was in flight.
+                if (canClearPendingWrite(pushRevision, revision.current)) pendingWrite.current = false;
                 if (push.rev != null) lastRevRef.current = push.rev;
               } else if (push.conflict) {
                 lastRevRef.current = null;
@@ -461,10 +463,12 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
         }
         // 2) затем отправляем свои изменения, если есть
         if (pendingWrite.current && lastRevRef.current != null) {
+          const pushRevision = revision.current;
           const push = await pushRemote(cardsRef.current, daysRef.current, deletedRef.current, userId, lastRevRef.current);
           if (!isCurrent()) return;
           if (push.ok) {
-            pendingWrite.current = false;
+            // Keep the dirty flag when a newer local edit happened during the PUT.
+            if (canClearPendingWrite(pushRevision, revision.current)) pendingWrite.current = false;
             if (push.rev != null) lastRevRef.current = push.rev;
           } else if (push.conflict) {
             lastRevRef.current = null;
