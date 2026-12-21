@@ -4,7 +4,7 @@
 // по короткой кромке).
 export const EXTRA_11: Record<string, Record<string, string>> = {
   es: {
-    "print.title": "Imprimir mazo",
+    "print.title": "Imprimir baraja",
     "print.per_page": "Tarjetas por página A4",
     "print.summary": "Tarjetas: {n} · hojas: {m}",
     "print.empty": "Este mazo no tiene tarjetas",
@@ -34,7 +34,7 @@ export const EXTRA_11: Record<string, Record<string, string>> = {
     "print.custom_note": "Os filtros da página \"Baralho personalizado\" são aplicados",
   },
   de: {
-    "print.title": "Deck drucken",
+    "print.title": "Stapel drucken",
     "print.per_page": "Karten pro A4-Seite",
     "print.summary": "Karten: {n} · Blätter: {m}",
     "print.empty": "Dieses Deck enthält keine Karten",
@@ -44,7 +44,7 @@ export const EXTRA_11: Record<string, Record<string, string>> = {
     "print.custom_note": "Filter von der Seite \"Benutzerdefiniertes Deck\" werden angewendet",
   },
   fr: {
-    "print.title": "Imprimer le jeu",
+    "print.title": "Imprimer le paquet",
     "print.per_page": "Cartes par page A4",
     "print.summary": "Cartes : {n} · feuilles : {m}",
     "print.empty": "Ce jeu n'a pas de cartes",

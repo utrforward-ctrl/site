@@ -21,7 +21,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "nav.sign_up": "Начать бесплатно",
     "preview.try": "Попробовать без регистрации",
 
-    "hero.title": "Учите язык под свою цель — от первой поездки до жизни в новой стране",
+    "hero.title": "Учите язык с учётом своих целей — от первой поездки до жизни в новой стране",
     "hero.lead": "Мы могли бы ограничиться коротким слоганом «здесь вы выучите язык». Но слоган оставляет вас один на один с инструментом, а изучение возможностей наугад, тычком по кнопкам — путь долгий и не всегда оправданный: так легко пропустить то, что это учебное пространство на самом деле умеет. Поэтому расскажем по порядку, чем ресурс может стать именно для вас и как использовать его с максимальной пользой.",
     "hero.signup": "Зарегистрироваться бесплатно",
     "hero.demo": "Посмотреть демо",
@@ -53,7 +53,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "s4.paper": "**Бумажные карточки.** Колода **распечатывается в несколько кликов**. Бумажную карточку можно расположить там, где вы бываете чаще всего: на дверь холодильника, на рабочий стол. Классика выручает и там, где гаджеты неудобны или «неположены» — на совещании, в гостях, в очереди.",
     "s4.mirror": "**Режим «Зеркало».** Карточки показываются зеркально: сначала иностранный язык, потом родной. Так тренируется понимание живой речи — услышать иностранное и мгновенно поймать смысл, как это происходит в разговоре с носителем. **В зеркальном режиме кнопки «Помню» и «Не помню» не меняют расписание повторений**, поэтому можно тренироваться без оглядки на статистику.",
 
-    "s5.title": "Пользовательская колода — для локальных тем",
+    "s5.title": "Пользовательская колода — для изучения отдельных тем",
     "s5.p1": "Помимо общего потока повторений, есть раздел **«Пользовательская колода»**. Он служит для целевой проработки отдельных тем и слов. Здесь работает простой принцип: слово, встреченное в нескольких разных контекстах, закрепляется в памяти заметно прочнее, чем слово из одного-единственного примера, — у воспоминания появляется больше точек привязки. Заведите «квартиру», «аэропорт» или слово, которое всё время выскакивает из головы, в разных карточках и разных темах — и оно осядет.",
     "s5.p2": "**Что умеет пользовательская колода:** фильтры по тегам, сценариям, словам и датам; пакетные действия — **присвоить тег или сценарий, сменить дату показа, прикрепить или удалить аудио**; **экспорт в CSV** и **импорт обратно по нашему шаблону**; прослушивание карточек колоды.",
     "s5.p3": "Пользовательская колода — это ещё и место для правки карточек: вы подгоняете их под свои задачи, а задачи по мере изучения языка меняются. Простора для творческого подхода здесь сколько угодно.",
@@ -100,7 +100,7 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "s3.p1": "El núcleo del sitio es un algoritmo de repetición espaciada ajustado a medida. Se apoya en dos principios: el recuerdo activo y la repetición en intervalos calculados — justo en el momento en que la información empieza a olvidarse. No es un truco de moda, sino un método con una larga historia científica: es en el punto del casi-olvido donde la memoria trabaja a pleno rendimiento.",
     "s3.p2": "**Una repetición se ve así.** La tarjeta muestra la pregunta, pulsas **«Mostrar respuesta»** y te evalúas con honestidad:",
     "s3.remember": "**«Recuerdo»** — el intervalo hasta la siguiente muestra crece: **+1 día → +4 días → +25 días → +4 meses → +1 año**. Bajo el botón aparece cuánto se aplaza la siguiente muestra, así que el progreso de cada tarjeta siempre está a la vista.",
-    "s3.forgot": "**«Olvidé»** — la tarjeta volverá antes de que termine la sesión de hoy, y mañana os veréis de nuevo.",
+    "s3.forgot": "**«Olvidé»** — la tarjeta volverá antes de que termine la sesión de hoy, y mañana volverás a verla.",
     "s3.decks": "**Las barajas del panel lateral** reúnen las tarjetas por ti:",
     "s3.d1": "**«Hoy»** — lo asignado a repasar justo ahora;",
     "s3.d2": "**«Atrasadas»** — lo perdido en días anteriores;",

@@ -28,7 +28,7 @@ export const EXTRA_10: Record<string, Record<string, string>> = {
   },
   de: {
     "home.listen_today": "Heutige Audio-Karten abspielen",
-    "home.listen_custom": "Audio-Karten des benutzerdefinierten Decks abspielen",
+    "home.listen_custom": "Audiokarten des eigenen Stapels abspielen",
     "audio.prev_card": "Vorherige Karte",
     "audio.next_card": "Nächste Karte",
   },
@@ -70,7 +70,7 @@ export const EXTRA_10: Record<string, Record<string, string>> = {
   },
   pl: {
     "home.listen_today": "Odtwórz dzisiejsze karty z audio",
-    "home.listen_custom": "Odtwórz karty z audio niestandardowego talonu",
+    "home.listen_custom": "Odtwórz karty audio z niestandardowej talii",
     "audio.prev_card": "Poprzednia karta",
     "audio.next_card": "Następna karta",
   },
@@ -81,7 +81,7 @@ export const EXTRA_10: Record<string, Record<string, string>> = {
     "audio.next_card": "Наступна картка",
   },
   nl: {
-    "home.listen_today": "Vandaagse audiokaarten afspelen",
+    "home.listen_today": "Audiokaarten van vandaag afspelen",
     "home.listen_custom": "Audiokaarten van aangepast deck afspelen",
     "audio.prev_card": "Vorige kaart",
     "audio.next_card": "Volgende kaart",
@@ -93,8 +93,8 @@ export const EXTRA_10: Record<string, Record<string, string>> = {
     "audio.next_card": "Cardul următor",
   },
   ar: {
-    "home.listen_today": "تشغيل بطاقات الصوت الخاصة بيوم اليوم",
-    "home.listen_custom": "تشغيل بطاقات الصوت الخاصة بالظرف المخصص",
+    "home.listen_today": "تشغيل بطاقات اليوم الصوتية",
+    "home.listen_custom": "تشغيل البطاقات الصوتية للمجموعة المخصصة",
     "audio.prev_card": "البطاقة السابقة",
     "audio.next_card": "البطاقة التالية",
   },
@@ -102,7 +102,7 @@ export const EXTRA_10: Record<string, Record<string, string>> = {
     "home.listen_today": "Slušaj audio kartice za danas",
     "home.listen_custom": "Slušaj audio kartice iz prilagođenog špila",
     "audio.prev_card": "Prethodna kartica",
-    "audio.next_card": "Slijedeća kartica",
+    "audio.next_card": "Sledeća kartica",
   },
   el: {
     "home.listen_today": "Αναπαραγωγή καρτών ήχου σήμερα",
@@ -111,8 +111,8 @@ export const EXTRA_10: Record<string, Record<string, string>> = {
     "audio.next_card": "Επόμενη κάρτα",
   },
   cs: {
-    "home.listen_today": "Přehrát dnešní karty s audio",
-    "home.listen_custom": "Přehrát karty s audio z vlastní sady",
+    "home.listen_today": "Přehrát dnešní kartičky se zvukem",
+    "home.listen_custom": "Přehrát kartičky se zvukem z vlastní sady",
     "audio.prev_card": "Předchozí karta",
     "audio.next_card": "Další karta",
   },
@@ -123,8 +123,8 @@ export const EXTRA_10: Record<string, Record<string, string>> = {
     "audio.next_card": "Nästa kort",
   },
   hu: {
-    "home.listen_today": "Ma hangos kártyáinak lejátszása",
-    "home.listen_custom": "Egyéni pakli hangos kártyáinak lejátszása",
+    "home.listen_today": "A mai hangos kártyák lejátszása",
+    "home.listen_custom": "Az egyéni pakli hangos kártyáinak lejátszása",
     "audio.prev_card": "Előző kártya",
     "audio.next_card": "Következő kártya",
   },
