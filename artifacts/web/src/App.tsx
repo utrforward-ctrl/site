@@ -8,6 +8,7 @@ import { CardsProvider, setAuthTokenGetter } from "@/contexts/CardsContext";
 import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext";
 import { useOverdueDemotion } from "@/hooks/useOverdueDemotion";
 import { LanguageProvider, useT, type Language } from "@/lib/i18n";
+import { PAGE_META } from "@/lib/pageMeta";
 import Home from "@/pages/home";
 import Landing from "@/pages/landing";
 import Session from "@/pages/session";
@@ -164,10 +165,14 @@ function Router() {
     document.documentElement.lang = legal ? "en" : lang;
     document.documentElement.dir = !legal && lang === "ar" ? "rtl" : "ltr";
     const page = route === "/terms" ? "Terms of Use" : route === "/privacy" ? "Privacy Policy" : "";
-    document.title = page ? page + " | LingHammer" : "LingHammer — языковые карточки и интервальное повторение";
+    const meta = PAGE_META[lang] ?? PAGE_META.ru;
+    document.title = page ? page + " | LingHammer" : meta.title;
     const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute("content", page ? page + " for LingHammer language flashcards." :
-      "Учите слова и фразы с LingHammer. Создавайте карточки с озвучкой, собирайте колоды и повторяйте их по расписанию.");
+    description?.setAttribute("content", page ? page + " for LingHammer language flashcards." : meta.description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    ogTitle?.setAttribute("content", document.title);
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    ogDescription?.setAttribute("content", description?.getAttribute("content") ?? "");
     const canonical = document.createElement("link");
     if (legal || route === "/" || route === "/landing") {
       canonical.rel = "canonical";
