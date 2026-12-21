@@ -41,8 +41,8 @@ export const PAGE_META: Record<Language, { title: string; description: string }>
     description: "LingHammer로 단어와 문장을 배워 보세요. 오디오가 있는 카드를 만들고, 덱을 구성하고, 스마트한 일정에 따라 복습하세요.",
   },
   hi: {
-    title: "LingHammer — भाषाVariant",
-    description: "LingHammer — bahasaVariant",
+    title: "LingHammer — भाषा के फ्लैश कार्ड और अंतराल दोहराव",
+    description: "LingHammer से शब्द और वाक्य सीखें। आवाज़ वाले कार्ड बनाइए, डेक बनाकर स्मार्ट प्रोग्राम के अनुसार दोहराएं।",
   },
   it: {
     title: "LingHammer — flashcard di lingue e ripetizione spaziata",
