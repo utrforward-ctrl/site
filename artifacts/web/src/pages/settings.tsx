@@ -425,7 +425,7 @@ export default function Settings() {
 
               {dateMatchIds.length > 0 && (
                 <p className="text-xs text-muted-foreground">
-                  {t("settings.delete_preview")} {dateMatchIds.length} {t("settings.cards_count")}
+                  {t("settings.delete_preview")} {formatCount(lang, "card", dateMatchIds.length)}
                 </p>
               )}
               {((dateMode === "exact" && dateExact) || (dateMode === "range" && (dateFrom || dateTo)) || (dateMode === "before" && dateBefore)) && dateMatchIds.length === 0 && (
