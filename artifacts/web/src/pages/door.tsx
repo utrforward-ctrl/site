@@ -28,7 +28,7 @@ const DOOR_TEXT: Record<Language, { hello: string; msg: string; cta: string }> =
 };
 
 const DOOR_CSS = `
-.door-root{position:fixed;inset:0;z-index:100;overflow:auto;background:radial-gradient(ellipse at 19% 70%,#10303670,transparent 43%),#0c1219;color:#f6f7fa;font:500 16px Inter,Arial,sans-serif;color-scheme:dark}
+.door-root{position:fixed;inset:0;z-index:100;overflow:auto;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 19% 70%,#10303670,transparent 43%),#0c1219;color:#f6f7fa;font:500 16px Inter,Arial,sans-serif;color-scheme:dark}
 .door-page{width:min(87%,1310px);margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .door-header,.door-header div,.door-main,.door-grid button,.door-next{display:flex;align-items:center}
 .door-header{justify-content:space-between;padding-top:clamp(22px,5vh,65px)}

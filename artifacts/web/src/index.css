@@ -147,4 +147,19 @@
   :where(button:disabled, [role="button"]:disabled, [aria-disabled="true"]) {
     cursor: default;
   }
+
+  /* Поведение в стиле приложения, а не документа: клик по обычному тексту
+     не ставит мигающий карет и не выделяет текст, курсор остаётся обычным.
+     В настоящих полях ввода выделение и каретка остаются. */
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  [contenteditable],
+  select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }
