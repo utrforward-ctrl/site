@@ -25,29 +25,15 @@ type Deck = {
 };
 
 // Колоды витрины. JSON-файлы лежат в public/decks, Vite копирует их в dist.
-// Одна колода на каждый язык интерфейса, кроме английского: 20 колод.
+// Здесь только колоды с полной озвучкой: озвучено и слово на родном языке.
+// Остальные 15 языков лежат в public/decks, но на витрину пока не выведены.
 // lang — код языка носителей, чтобы под названием показать самоназвание языка.
 const DECK_LIST: { file: string; lang: string }[] = [
   { file: "alfabeto-ingles.json", lang: "es" },
-  { file: "alfabeto-ingles-pt.json", lang: "pt" },
-  { file: "englisches-alphabet.json", lang: "de" },
-  { file: "alphabet-anglais.json", lang: "fr" },
-  { file: "eigo-no-arufabetto.json", lang: "ja" },
-  { file: "ingiliz-alfabesi.json", lang: "tr" },
-  { file: "yeongeo-alphabet.json", lang: "ko" },
   { file: "angrezi-varnamala.json", lang: "hi" },
-  { file: "alfabeto-inglese.json", lang: "it" },
-  { file: "alfabet-angielski.json", lang: "pl" },
   { file: "angliiska-abetka.json", lang: "uk" },
-  { file: "engels-alfabet.json", lang: "nl" },
-  { file: "alfabetul-englez.json", lang: "ro" },
-  { file: "angliyskiy-alfavit.json", lang: "ru" },
-  { file: "al-abjadiya-al-injliziya.json", lang: "ar" },
-  { file: "engleska-abeceda.json", lang: "sh" },
-  { file: "aggliko-alfavito.json", lang: "el" },
-  { file: "anglicka-abeceda.json", lang: "cs" },
+  { file: "yeongeo-alphabet.json", lang: "ko" },
   { file: "engelska-alfabetet.json", lang: "sv" },
-  { file: "angol-abece.json", lang: "hu" },
 ];
 
 const DECK_FILES = DECK_LIST.map((d) => d.file);
@@ -127,7 +113,7 @@ export default function Marketplace() {
 
   return (
     <Layout>
-      <div className="flex flex-col items-center justify-center h-full text-center px-6 py-16">
+      <div className="flex flex-col items-center justify-start min-h-full text-center px-6 py-10">
         <h1 className="text-2xl font-semibold text-foreground">{t("marketplace.title")}</h1>
         <p className="text-sm text-muted-foreground mt-3 max-w-md">{t("marketplace.deck_desc")}</p>
 
