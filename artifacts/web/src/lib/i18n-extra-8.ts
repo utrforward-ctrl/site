@@ -50,7 +50,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.title": "Marché",
     "marketplace.download": "Télécharger le paquet",
     "marketplace.deck_desc": "Jeux de cartes prêts à l'emploi pour apprendre les langues : lettre, mot fréquent, transcription, traduction et audio.",
-    "marketplace.imported_on": "Téléchargé sur votre compte le {date}",
+    "marketplace.imported_on": "Téléchargé sur ton compte le {date}",
     "marketplace.error": "Impossible de charger le paquet. Veuillez réessayer.",
     "marketplace.app_free": "Télécharger gratuitement",
   },

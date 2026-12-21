@@ -188,7 +188,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "settings.mode_normal": "Uobičajen",
     "settings.mode_mirror": "Ogledalo",
     "mirror.readonly_hint": "U ovom režimu ne možete menjati podatke kartice. Prebacite se na uobičajeni režim.",
-    "mirror.badge_hint": "U ovom režimu, dugmad «Pamtim» i «Zaboravio/la sam» ne menjaju datum sledećeg ponavljanja kartice.",
+    "mirror.badge_hint": "U ovom režimu, dugmad «Sjećam se» i «Zaboravio/la sam» ne menjaju datum sledećeg ponavljanja kartice.",
     "review.remember_repeat_hint": "Dugme ne menja napredak kada se ponovo pritisne u istoj sesiji.",
     "review.next_1d": "+1d",
     "review.next_4d": "+4d",

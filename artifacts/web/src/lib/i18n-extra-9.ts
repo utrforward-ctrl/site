@@ -84,7 +84,7 @@ export const EXTRA_9: Record<string, Record<string, string>> = {
     "audio.card_progress": "Carte {n} sur {total}",
     "audio.cards_done": "Cartes lues : {n}",
     "cdeck.listen": "Écoute en arrière-plan",
-    "cdeck.listen_desc": "Les cartes sont lues à la suite pendant que vous vaquez à vos occupations",
+    "cdeck.listen_desc": "Les cartes sont lues à la suite pendant que tu vaques à tes occupations",
     "cdeck.listen_none": "Aucune carte filtrée n’a d’audio",
   },
   ja: {
