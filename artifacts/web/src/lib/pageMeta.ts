@@ -26,7 +26,7 @@ export const PAGE_META: Record<Language, { title: string; description: string }>
   },
   fr: {
     title: "LingHammer — cartes de langue et répétition espacée",
-    description: "Apprenez des mots et des phrases avec LingHammer. Créez des cartes avec audio, constituez des paquets et révisez-les selon un planning intelligent.",
+    description: "Apprends des mots et des phrases avec LingHammer. Crée des cartes avec audio, constitue des paquets et révise-les selon un planning intelligent.",
   },
   ja: {
     title: "LingHammer — 言語フラッシュカードと間隔反復",
