@@ -8,6 +8,11 @@ import type { Card } from "@/lib/srs";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+// Озвучка названий букв на родном языке лежит в репозитории и раздаётся CDN:
+// публикация сайта в R2 упирается в лимит сабреквестов, поэтому 390 файлов
+// туда не проходят. Английская озвучка по-прежнему на linghammer.com/audio.
+const DECK_AUDIO_BASE = "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio";
+
 type DeckCard = {
   id: string;
   front: string;
@@ -25,8 +30,6 @@ type Deck = {
 };
 
 // Колоды витрины. JSON-файлы лежат в public/decks, Vite копирует их в dist.
-// Озвучка: английское слово (audioFront) есть во всех колодах, слово на родном
-// языке (audioBack) лежит в public/audio как demo-alphabet-<lang>-<letter>.mp3.
 // lang — код языка носителей, чтобы под названием показать самоназвание языка.
 const DECK_LIST: { file: string; lang: string }[] = [
   { file: "alfabeto-ingles.json", lang: "es" },
@@ -64,7 +67,7 @@ const cardKey = (front: string, back: string) =>
 const withAudio = (text: string, url?: string) => (url ? text + "\n" + url : text);
 
 // Если в JSON не прописан audioBack, собираем ссылку по коду языка и букве:
-// id карточки имеет вид "tr-c", файл — audio/demo-alphabet-tr-c.mp3.
+// id карточки имеет вид "tr-c", файл — demo-alphabet-tr-c.mp3.
 const withNativeAudio = (deck: Deck, lang: string): Deck => ({
   ...deck,
   cards: deck.cards.map((card) => {
@@ -73,7 +76,7 @@ const withNativeAudio = (deck: Deck, lang: string): Deck => ({
     if (!letter) return card;
     return {
       ...card,
-      audioBack: basePath + "/audio/demo-alphabet-" + lang + "-" + letter + ".mp3",
+      audioBack: DECK_AUDIO_BASE + "/demo-alphabet-" + lang + "-" + letter + ".mp3",
     };
   }),
 });
@@ -120,7 +123,6 @@ export default function Marketplace() {
 
   // Постоянная индикация: карточки колоды уже в базе аккаунта (данные
   // синхронизированы, поэтому отметка видна с любого устройства).
-  // Дата скачивания — самая ранняя createdAt среди совпавших карточек.
   const importedAt = (deck: Deck) => {
     if (cards.length === 0) return null;
     const byKey = new Map(cards.map((c) => [cardKey(c.front, c.back), c.createdAt]));
