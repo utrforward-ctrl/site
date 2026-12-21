@@ -8,11 +8,6 @@ import type { Card } from "@/lib/srs";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-// Озвучка названий букв на родном языке лежит в репозитории и раздаётся CDN:
-// публикация сайта в R2 упирается в лимит сабреквестов, поэтому 390 файлов
-// туда не проходят. Английская озвучка по-прежнему на linghammer.com/audio.
-const DECK_AUDIO_BASE = "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio";
-
 type DeckCard = {
   id: string;
   front: string;
@@ -30,26 +25,13 @@ type Deck = {
 };
 
 // Колоды витрины. JSON-файлы лежат в public/decks, Vite копирует их в dist.
-// lang — код языка носителей, чтобы под названием показать самоназвание языка.
+// Оставлены только колоды, где название буквы на родном языке озвучено не
+// гугловским синтезом. 15 колод с озвучкой gTTS сняты с витрины: качество
+// заметно ниже, чем у Mistral, голоса Google в них больше не используются.
 const DECK_LIST: { file: string; lang: string }[] = [
   { file: "alfabeto-ingles.json", lang: "es" },
-  { file: "alfabeto-ingles-pt.json", lang: "pt" },
-  { file: "englisches-alphabet.json", lang: "de" },
-  { file: "alphabet-anglais.json", lang: "fr" },
-  { file: "alfabeto-inglese.json", lang: "it" },
-  { file: "engels-alfabet.json", lang: "nl" },
-  { file: "alfabet-angielski.json", lang: "pl" },
-  { file: "alfabetul-englez.json", lang: "ro" },
-  { file: "angliyskiy-alfavit.json", lang: "ru" },
   { file: "angliiska-abetka.json", lang: "uk" },
-  { file: "anglicka-abeceda.json", lang: "cs" },
-  { file: "engleska-abeceda.json", lang: "sh" },
-  { file: "angol-abece.json", lang: "hu" },
-  { file: "aggliko-alfavito.json", lang: "el" },
-  { file: "ingiliz-alfabesi.json", lang: "tr" },
-  { file: "al-abjadiya-al-injliziya.json", lang: "ar" },
   { file: "angrezi-varnamala.json", lang: "hi" },
-  { file: "eigo-no-arufabetto.json", lang: "ja" },
   { file: "yeongeo-alphabet.json", lang: "ko" },
   { file: "engelska-alfabetet.json", lang: "sv" },
 ];
@@ -65,21 +47,6 @@ const cardKey = (front: string, back: string) =>
 
 // Аудио-ссылка живёт в тексте карточки — как в демо-колоде и в Excel-импорте.
 const withAudio = (text: string, url?: string) => (url ? text + "\n" + url : text);
-
-// Если в JSON не прописан audioBack, собираем ссылку по коду языка и букве:
-// id карточки имеет вид "tr-c", файл — demo-alphabet-tr-c.mp3.
-const withNativeAudio = (deck: Deck, lang: string): Deck => ({
-  ...deck,
-  cards: deck.cards.map((card) => {
-    if (card.audioBack) return card;
-    const letter = (card.id || "").split("-").pop() || "";
-    if (!letter) return card;
-    return {
-      ...card,
-      audioBack: DECK_AUDIO_BASE + "/demo-alphabet-" + lang + "-" + letter + ".mp3",
-    };
-  }),
-});
 
 // Загрузка JSON колоды с повторами: на проде бывают разовые 504 от края.
 const loadDeck = async (file: string): Promise<Deck> => {
@@ -109,8 +76,7 @@ export default function Marketplace() {
       // Три попытки: разовый таймаут сети или 5xx не должен убирать колоду с витрины.
       loadDeck(file)
         .then((d) => {
-          const deck = withNativeAudio(d, DECK_LIST[i].lang);
-          if (alive) setDecks((prev) => prev.map((p, j) => (j === i ? deck : p)));
+          if (alive) setDecks((prev) => prev.map((p, j) => (j === i ? d : p)));
         })
         .catch(() => {
           if (alive) setFailed((prev) => prev.map((p, j) => (j === i ? true : p)));
