@@ -35,7 +35,7 @@ function NavBar() {
   const { t, lang } = useT();
   const L = useL();
   return (
-    <header className="relative z-50 flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6 border-b border-white/10 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6 border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="flex items-center gap-2.5">
         <img src={`${basePath}/logo.svg`} alt="logo" className="w-8 h-8" />
         <span className="font-bold text-foreground tracking-tight">{L("brand")}</span>
