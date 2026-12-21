@@ -11,7 +11,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-a.mp3?v=1"
     },
     {
       "id": "nl-b",
@@ -20,7 +21,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-b.mp3?v=1"
     },
     {
       "id": "nl-c",
@@ -29,7 +31,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-c.mp3?v=1"
     },
     {
       "id": "nl-d",
@@ -38,7 +41,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-d.mp3?v=1"
     },
     {
       "id": "nl-e",
@@ -47,7 +51,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-e.mp3?v=1"
     },
     {
       "id": "nl-f",
@@ -56,7 +61,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-f.mp3?v=1"
     },
     {
       "id": "nl-g",
@@ -65,7 +71,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-g.mp3?v=1"
     },
     {
       "id": "nl-h",
@@ -74,7 +81,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-h.mp3?v=1"
     },
     {
       "id": "nl-i",
@@ -83,7 +91,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-i.mp3?v=1"
     },
     {
       "id": "nl-j",
@@ -92,7 +101,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-j.mp3?v=1"
     },
     {
       "id": "nl-k",
@@ -101,7 +111,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-k.mp3?v=1"
     },
     {
       "id": "nl-l",
@@ -110,7 +121,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-l.mp3?v=1"
     },
     {
       "id": "nl-m",
@@ -119,7 +131,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-m.mp3?v=1"
     },
     {
       "id": "nl-n",
@@ -128,7 +141,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-n.mp3?v=1"
     },
     {
       "id": "nl-o",
@@ -137,7 +151,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-o.mp3?v=1"
     },
     {
       "id": "nl-p",
@@ -146,7 +161,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-p.mp3?v=1"
     },
     {
       "id": "nl-q",
@@ -155,7 +171,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-q.mp3?v=1"
     },
     {
       "id": "nl-r",
@@ -164,7 +181,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-r.mp3?v=1"
     },
     {
       "id": "nl-s",
@@ -173,7 +191,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-s.mp3?v=1"
     },
     {
       "id": "nl-t",
@@ -182,7 +201,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-t.mp3?v=1"
     },
     {
       "id": "nl-u",
@@ -191,7 +211,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-u.mp3?v=1"
     },
     {
       "id": "nl-v",
@@ -200,7 +221,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-v.mp3?v=1"
     },
     {
       "id": "nl-w",
@@ -209,7 +231,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-w.mp3?v=1"
     },
     {
       "id": "nl-x",
@@ -218,7 +241,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-x.mp3?v=1"
     },
     {
       "id": "nl-y",
@@ -227,7 +251,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-y.mp3?v=1"
     },
     {
       "id": "nl-z",
@@ -236,7 +261,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
       "tags": [
         "engels alfabet"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-nl-z.mp3?v=1"
     }
   ]
 }

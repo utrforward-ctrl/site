@@ -11,7 +11,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-a.mp3?v=1"
     },
     {
       "id": "ja-b",
@@ -20,7 +21,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-b.mp3?v=1"
     },
     {
       "id": "ja-c",
@@ -29,7 +31,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-c.mp3?v=1"
     },
     {
       "id": "ja-d",
@@ -38,7 +41,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-d.mp3?v=1"
     },
     {
       "id": "ja-e",
@@ -47,7 +51,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-e.mp3?v=1"
     },
     {
       "id": "ja-f",
@@ -56,7 +61,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-f.mp3?v=1"
     },
     {
       "id": "ja-g",
@@ -65,7 +71,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-g.mp3?v=1"
     },
     {
       "id": "ja-h",
@@ -74,7 +81,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-h.mp3?v=1"
     },
     {
       "id": "ja-i",
@@ -83,7 +91,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-i.mp3?v=1"
     },
     {
       "id": "ja-j",
@@ -92,7 +101,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-j.mp3?v=1"
     },
     {
       "id": "ja-k",
@@ -101,7 +111,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-k.mp3?v=1"
     },
     {
       "id": "ja-l",
@@ -110,7 +121,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-l.mp3?v=1"
     },
     {
       "id": "ja-m",
@@ -119,7 +131,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-m.mp3?v=1"
     },
     {
       "id": "ja-n",
@@ -128,7 +141,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-n.mp3?v=1"
     },
     {
       "id": "ja-o",
@@ -137,7 +151,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-o.mp3?v=1"
     },
     {
       "id": "ja-p",
@@ -146,7 +161,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-p.mp3?v=1"
     },
     {
       "id": "ja-q",
@@ -155,7 +171,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-q.mp3?v=1"
     },
     {
       "id": "ja-r",
@@ -164,7 +181,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-r.mp3?v=1"
     },
     {
       "id": "ja-s",
@@ -173,7 +191,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-s.mp3?v=1"
     },
     {
       "id": "ja-t",
@@ -182,7 +201,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-t.mp3?v=1"
     },
     {
       "id": "ja-u",
@@ -191,7 +211,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-u.mp3?v=1"
     },
     {
       "id": "ja-v",
@@ -200,7 +221,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-v.mp3?v=1"
     },
     {
       "id": "ja-w",
@@ -209,7 +231,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-w.mp3?v=1"
     },
     {
       "id": "ja-x",
@@ -218,7 +241,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-x.mp3?v=1"
     },
     {
       "id": "ja-y",
@@ -227,7 +251,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-y.mp3?v=1"
     },
     {
       "id": "ja-z",
@@ -236,7 +261,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
       "tags": [
         "英語のアルファベット"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ja-z.mp3?v=1"
     }
   ]
 }

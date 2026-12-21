@@ -11,7 +11,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-a.mp3?v=1"
     },
     {
       "id": "tr-b",
@@ -20,7 +21,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-b.mp3?v=1"
     },
     {
       "id": "tr-c",
@@ -29,7 +31,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-c.mp3?v=1"
     },
     {
       "id": "tr-d",
@@ -38,7 +41,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-d.mp3?v=1"
     },
     {
       "id": "tr-e",
@@ -47,7 +51,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-e.mp3?v=1"
     },
     {
       "id": "tr-f",
@@ -56,7 +61,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-f.mp3?v=1"
     },
     {
       "id": "tr-g",
@@ -65,7 +71,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-g.mp3?v=1"
     },
     {
       "id": "tr-h",
@@ -74,7 +81,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-h.mp3?v=1"
     },
     {
       "id": "tr-i",
@@ -83,7 +91,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-i.mp3?v=1"
     },
     {
       "id": "tr-j",
@@ -92,7 +101,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-j.mp3?v=1"
     },
     {
       "id": "tr-k",
@@ -101,7 +111,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-k.mp3?v=1"
     },
     {
       "id": "tr-l",
@@ -110,7 +121,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-l.mp3?v=1"
     },
     {
       "id": "tr-m",
@@ -119,7 +131,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-m.mp3?v=1"
     },
     {
       "id": "tr-n",
@@ -128,7 +141,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-n.mp3?v=1"
     },
     {
       "id": "tr-o",
@@ -137,7 +151,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-o.mp3?v=1"
     },
     {
       "id": "tr-p",
@@ -146,7 +161,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-p.mp3?v=1"
     },
     {
       "id": "tr-q",
@@ -155,7 +171,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-q.mp3?v=1"
     },
     {
       "id": "tr-r",
@@ -164,7 +181,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-r.mp3?v=1"
     },
     {
       "id": "tr-s",
@@ -173,7 +191,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-s.mp3?v=1"
     },
     {
       "id": "tr-t",
@@ -182,7 +201,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-t.mp3?v=1"
     },
     {
       "id": "tr-u",
@@ -191,7 +211,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-u.mp3?v=1"
     },
     {
       "id": "tr-v",
@@ -200,7 +221,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-v.mp3?v=1"
     },
     {
       "id": "tr-w",
@@ -209,7 +231,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-w.mp3?v=1"
     },
     {
       "id": "tr-x",
@@ -218,7 +241,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-x.mp3?v=1"
     },
     {
       "id": "tr-y",
@@ -227,7 +251,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-y.mp3?v=1"
     },
     {
       "id": "tr-z",
@@ -236,7 +261,8 @@
       "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
       "tags": [
         "i̇ngiliz alfabesi"
-      ]
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-tr-z.mp3?v=1"
     }
   ]
 }

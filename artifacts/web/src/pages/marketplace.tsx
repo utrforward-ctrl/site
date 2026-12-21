@@ -25,13 +25,28 @@ type Deck = {
 };
 
 // Колоды витрины. JSON-файлы лежат в public/decks, Vite копирует их в dist.
-// Оставлены только колоды, где название буквы на родном языке озвучено не
-// гугловским синтезом. 15 колод с озвучкой gTTS сняты с витрины: качество
-// заметно ниже, чем у Mistral, голоса Google в них больше не используются.
+// Родная озвучка прописана в самом JSON полем audioBack. У 15 колод это
+// клипы Mistral, они лежат в artifacts/web/public/audio и раздаются через
+// jsDelivr: публикация в R2 упирается в лимит сабреквестов воркера.
 const DECK_LIST: { file: string; lang: string }[] = [
   { file: "alfabeto-ingles.json", lang: "es" },
+  { file: "alfabeto-ingles-pt.json", lang: "pt" },
+  { file: "englisches-alphabet.json", lang: "de" },
+  { file: "alphabet-anglais.json", lang: "fr" },
+  { file: "alfabeto-inglese.json", lang: "it" },
+  { file: "engels-alfabet.json", lang: "nl" },
+  { file: "alfabet-angielski.json", lang: "pl" },
+  { file: "alfabetul-englez.json", lang: "ro" },
+  { file: "angliyskiy-alfavit.json", lang: "ru" },
   { file: "angliiska-abetka.json", lang: "uk" },
+  { file: "anglicka-abeceda.json", lang: "cs" },
+  { file: "engleska-abeceda.json", lang: "sh" },
+  { file: "angol-abece.json", lang: "hu" },
+  { file: "aggliko-alfavito.json", lang: "el" },
+  { file: "ingiliz-alfabesi.json", lang: "tr" },
+  { file: "al-abjadiya-al-injliziya.json", lang: "ar" },
   { file: "angrezi-varnamala.json", lang: "hi" },
+  { file: "eigo-no-arufabetto.json", lang: "ja" },
   { file: "yeongeo-alphabet.json", lang: "ko" },
   { file: "engelska-alfabetet.json", lang: "sv" },
 ];
