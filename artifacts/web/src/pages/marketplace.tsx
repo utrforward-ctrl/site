@@ -48,6 +48,22 @@ const cardKey = (front: string, back: string) =>
 // Аудио-ссылка живёт в тексте карточки — как в демо-колоде и в Excel-импорте.
 const withAudio = (text: string, url?: string) => (url ? text + "\n" + url : text);
 
+// Загрузка JSON колоды с повторами: на проде бывают разовые 504 от края.
+const loadDeck = async (file: string): Promise<Deck> => {
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(basePath + "/decks/" + file, { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return (await res.json()) as Deck;
+    } catch (error) {
+      lastError = error;
+      await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
+    }
+  }
+  throw lastError;
+};
+
 export default function Marketplace() {
   const { t, lang } = useT();
   const { cards, importCards } = useCards();
@@ -57,11 +73,8 @@ export default function Marketplace() {
   useEffect(() => {
     let alive = true;
     DECK_FILES.forEach((file, i) => {
-      fetch(basePath + "/decks/" + file)
-        .then((res) => {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json() as Promise<Deck>;
-        })
+      // Три попытки: разовый таймаут сети или 5xx не должен убирать колоду с витрины.
+      loadDeck(file)
         .then((d) => {
           if (alive) setDecks((prev) => prev.map((p, j) => (j === i ? d : p)));
         })
