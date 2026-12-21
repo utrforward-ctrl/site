@@ -1,0 +1,242 @@
+{
+  "id": "aggliko-alfavito",
+  "name": "Αγγλικό αλφάβητο",
+  "description": "Английский алфавит для носителей греческого: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "el-a",
+      "front": "A · apple",
+      "back": "έι · μήλο",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-b",
+      "front": "B · book",
+      "back": "μπι · βιβλίο",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-c",
+      "front": "C · cat",
+      "back": "σι · γάτα",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-d",
+      "front": "D · dog",
+      "back": "ντι · σκύλος",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-e",
+      "front": "E · egg",
+      "back": "ι · αυγό",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-f",
+      "front": "F · fish",
+      "back": "εφ · ψάρι",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-g",
+      "front": "G · girl",
+      "back": "τζι · κορίτσι",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-h",
+      "front": "H · house",
+      "back": "έιτς · σπίτι",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-i",
+      "front": "I · ice",
+      "back": "άι · πάγος",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-j",
+      "front": "J · juice",
+      "back": "τζέι · χυμός",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-k",
+      "front": "K · key",
+      "back": "κέι · κλειδί",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-l",
+      "front": "L · lamp",
+      "back": "ελ · λάμπα",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-m",
+      "front": "M · milk",
+      "back": "εμ · γάλα",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-n",
+      "front": "N · nose",
+      "back": "εν · μύτη",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-o",
+      "front": "O · orange",
+      "back": "όου · πορτοκάλι",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-p",
+      "front": "P · pen",
+      "back": "πι · στυλό",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-q",
+      "front": "Q · queen",
+      "back": "κιου · βασίλισσα",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-r",
+      "front": "R · rain",
+      "back": "αρ · βροχή",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-s",
+      "front": "S · sun",
+      "back": "ες · ήλιος",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-t",
+      "front": "T · tree",
+      "back": "τι · δέντρο",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-u",
+      "front": "U · umbrella",
+      "back": "γιου · ομπρέλα",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-v",
+      "front": "V · voice",
+      "back": "βι · φωνή",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-w",
+      "front": "W · water",
+      "back": "ντάμπλγιου · νερό",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-x",
+      "front": "X · box",
+      "back": "εξ · κουτί",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-y",
+      "front": "Y · yes",
+      "back": "γουάι · ναι",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    },
+    {
+      "id": "el-z",
+      "front": "Z · zoo",
+      "back": "ζεντ · ζωολογικός κήπος",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "αγγλικό αλφάβητο"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useT } from "@/lib/i18n";
+import { LANGUAGES, useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
 import { Download, CheckCircle2, ArrowDownToLine } from "lucide-react";
@@ -25,7 +25,35 @@ type Deck = {
 };
 
 // Колоды витрины. JSON-файлы лежат в public/decks, Vite копирует их в dist.
-const DECK_FILES = ["alfabeto-ingles.json", "angrezi-varnamala.json", "angliiska-abetka.json", "yeongeo-alphabet.json", "engelska-alfabetet.json"];
+// Одна колода на каждый язык интерфейса, кроме английского: 20 колод.
+// lang — код языка носителей, чтобы под названием показать самоназвание языка.
+const DECK_LIST: { file: string; lang: string }[] = [
+  { file: "alfabeto-ingles.json", lang: "es" },
+  { file: "alfabeto-ingles-pt.json", lang: "pt" },
+  { file: "englisches-alphabet.json", lang: "de" },
+  { file: "alphabet-anglais.json", lang: "fr" },
+  { file: "eigo-no-arufabetto.json", lang: "ja" },
+  { file: "ingiliz-alfabesi.json", lang: "tr" },
+  { file: "yeongeo-alphabet.json", lang: "ko" },
+  { file: "angrezi-varnamala.json", lang: "hi" },
+  { file: "alfabeto-inglese.json", lang: "it" },
+  { file: "alfabet-angielski.json", lang: "pl" },
+  { file: "angliiska-abetka.json", lang: "uk" },
+  { file: "engels-alfabet.json", lang: "nl" },
+  { file: "alfabetul-englez.json", lang: "ro" },
+  { file: "angliyskiy-alfavit.json", lang: "ru" },
+  { file: "al-abjadiya-al-injliziya.json", lang: "ar" },
+  { file: "engleska-abeceda.json", lang: "sh" },
+  { file: "aggliko-alfavito.json", lang: "el" },
+  { file: "anglicka-abeceda.json", lang: "cs" },
+  { file: "engelska-alfabetet.json", lang: "sv" },
+  { file: "angol-abece.json", lang: "hu" },
+];
+
+const DECK_FILES = DECK_LIST.map((d) => d.file);
+
+// Самоназвание языка носителей: Español, Deutsch, 日本語 и так далее.
+const nativeName = (code: string) => LANGUAGES.find((l) => l.code === code)?.native ?? code;
 
 // Ключ дедупликации — тот же, что в importCards (CardsContext).
 const cardKey = (front: string, back: string) =>
@@ -123,6 +151,7 @@ export default function Marketplace() {
                 ) : (
                   <>
                     <p className="text-lg font-medium text-foreground">{deck ? deck.name : "…"}</p>
+                    <p className="text-xs text-muted-foreground -mt-1">{nativeName(DECK_LIST[i].lang)}</p>
                     <button
                       onClick={() => deck && handleDownload(deck)}
                       disabled={!deck}

@@ -1,0 +1,242 @@
+{
+  "id": "alfabetul-englez",
+  "name": "Alfabetul englez",
+  "description": "Английский алфавит для носителей румынского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "ro-a",
+      "front": "A · apple",
+      "back": "ei · măr",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-b",
+      "front": "B · book",
+      "back": "bi · carte",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-c",
+      "front": "C · cat",
+      "back": "si · pisică",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-d",
+      "front": "D · dog",
+      "back": "di · câine",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-e",
+      "front": "E · egg",
+      "back": "i · ou",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-f",
+      "front": "F · fish",
+      "back": "ef · pește",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-g",
+      "front": "G · girl",
+      "back": "gi · fată",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-h",
+      "front": "H · house",
+      "back": "eici · casă",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-i",
+      "front": "I · ice",
+      "back": "ai · gheață",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-j",
+      "front": "J · juice",
+      "back": "gei · suc",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-k",
+      "front": "K · key",
+      "back": "kei · cheie",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-l",
+      "front": "L · lamp",
+      "back": "el · lampă",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-m",
+      "front": "M · milk",
+      "back": "em · lapte",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-n",
+      "front": "N · nose",
+      "back": "en · nas",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-o",
+      "front": "O · orange",
+      "back": "ou · portocală",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-p",
+      "front": "P · pen",
+      "back": "pi · stilou",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-q",
+      "front": "Q · queen",
+      "back": "chiu · regină",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-r",
+      "front": "R · rain",
+      "back": "ar · ploaie",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-s",
+      "front": "S · sun",
+      "back": "es · soare",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-t",
+      "front": "T · tree",
+      "back": "ti · copac",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-u",
+      "front": "U · umbrella",
+      "back": "iu · umbrelă",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-v",
+      "front": "V · voice",
+      "back": "vi · voce",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-w",
+      "front": "W · water",
+      "back": "dabliu · apă",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-x",
+      "front": "X · box",
+      "back": "ecs · cutie",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-y",
+      "front": "Y · yes",
+      "back": "uai · da",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    },
+    {
+      "id": "ro-z",
+      "front": "Z · zoo",
+      "back": "zed · grădină zoologică",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "alfabetul englez"
+      ]
+    }
+  ]
+}

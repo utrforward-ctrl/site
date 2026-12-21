@@ -1,0 +1,242 @@
+{
+  "id": "ingiliz-alfabesi",
+  "name": "İngiliz alfabesi",
+  "description": "Английский алфавит для носителей турецкого: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "tr-a",
+      "front": "A · apple",
+      "back": "ey · elma",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-b",
+      "front": "B · book",
+      "back": "bi · kitap",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-c",
+      "front": "C · cat",
+      "back": "si · kedi",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-d",
+      "front": "D · dog",
+      "back": "di · köpek",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-e",
+      "front": "E · egg",
+      "back": "i · yumurta",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-f",
+      "front": "F · fish",
+      "back": "ef · balık",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-g",
+      "front": "G · girl",
+      "back": "ci · kız",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-h",
+      "front": "H · house",
+      "back": "eyç · ev",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-i",
+      "front": "I · ice",
+      "back": "ay · buz",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-j",
+      "front": "J · juice",
+      "back": "cey · meyve suyu",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-k",
+      "front": "K · key",
+      "back": "key · anahtar",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-l",
+      "front": "L · lamp",
+      "back": "el · lamba",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-m",
+      "front": "M · milk",
+      "back": "em · süt",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-n",
+      "front": "N · nose",
+      "back": "en · burun",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-o",
+      "front": "O · orange",
+      "back": "ov · portakal",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-p",
+      "front": "P · pen",
+      "back": "pi · kalem",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-q",
+      "front": "Q · queen",
+      "back": "kü · kraliçe",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-r",
+      "front": "R · rain",
+      "back": "ar · yağmur",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-s",
+      "front": "S · sun",
+      "back": "es · güneş",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-t",
+      "front": "T · tree",
+      "back": "ti · ağaç",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-u",
+      "front": "U · umbrella",
+      "back": "yu · şemsiye",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-v",
+      "front": "V · voice",
+      "back": "vi · ses",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-w",
+      "front": "W · water",
+      "back": "dabılyu · su",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-x",
+      "front": "X · box",
+      "back": "eks · kutu",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-y",
+      "front": "Y · yes",
+      "back": "vay · evet",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    },
+    {
+      "id": "tr-z",
+      "front": "Z · zoo",
+      "back": "zi · hayvanat bahçesi",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "i̇ngiliz alfabesi"
+      ]
+    }
+  ]
+}

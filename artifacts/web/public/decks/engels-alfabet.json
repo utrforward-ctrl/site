@@ -1,0 +1,242 @@
+{
+  "id": "engels-alfabet",
+  "name": "Engels alfabet",
+  "description": "Английский алфавит для носителей нидерландского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "nl-a",
+      "front": "A · apple",
+      "back": "ee · appel",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-b",
+      "front": "B · book",
+      "back": "bie · boek",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-c",
+      "front": "C · cat",
+      "back": "sie · kat",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-d",
+      "front": "D · dog",
+      "back": "die · hond",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-e",
+      "front": "E · egg",
+      "back": "ie · ei",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-f",
+      "front": "F · fish",
+      "back": "ef · vis",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-g",
+      "front": "G · girl",
+      "back": "dzjie · meisje",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-h",
+      "front": "H · house",
+      "back": "eetsj · huis",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-i",
+      "front": "I · ice",
+      "back": "ai · ijs",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-j",
+      "front": "J · juice",
+      "back": "dzjee · sap",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-k",
+      "front": "K · key",
+      "back": "kee · sleutel",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-l",
+      "front": "L · lamp",
+      "back": "el · lamp",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-m",
+      "front": "M · milk",
+      "back": "em · melk",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-n",
+      "front": "N · nose",
+      "back": "en · neus",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-o",
+      "front": "O · orange",
+      "back": "oo · sinaasappel",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-p",
+      "front": "P · pen",
+      "back": "pie · pen",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-q",
+      "front": "Q · queen",
+      "back": "kjoe · koningin",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-r",
+      "front": "R · rain",
+      "back": "ar · regen",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-s",
+      "front": "S · sun",
+      "back": "es · zon",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-t",
+      "front": "T · tree",
+      "back": "tie · boom",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-u",
+      "front": "U · umbrella",
+      "back": "joe · paraplu",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-v",
+      "front": "V · voice",
+      "back": "vie · stem",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-w",
+      "front": "W · water",
+      "back": "dabljoe · water",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-x",
+      "front": "X · box",
+      "back": "ex · doos",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-y",
+      "front": "Y · yes",
+      "back": "wai · ja",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    },
+    {
+      "id": "nl-z",
+      "front": "Z · zoo",
+      "back": "zed · dierentuin",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "engels alfabet"
+      ]
+    }
+  ]
+}

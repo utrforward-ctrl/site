@@ -1,0 +1,242 @@
+{
+  "id": "engleska-abeceda",
+  "name": "Engleska abeceda",
+  "description": "Английский алфавит для носителей сербохорватского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "sh-a",
+      "front": "A · apple",
+      "back": "ej · jabuka",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-b",
+      "front": "B · book",
+      "back": "bi · knjiga",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-c",
+      "front": "C · cat",
+      "back": "si · mačka",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-d",
+      "front": "D · dog",
+      "back": "di · pas",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-e",
+      "front": "E · egg",
+      "back": "i · jaje",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-f",
+      "front": "F · fish",
+      "back": "ef · riba",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-g",
+      "front": "G · girl",
+      "back": "dži · devojčica",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-h",
+      "front": "H · house",
+      "back": "ejč · kuća",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-i",
+      "front": "I · ice",
+      "back": "aj · led",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-j",
+      "front": "J · juice",
+      "back": "džej · sok",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-k",
+      "front": "K · key",
+      "back": "kej · ključ",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-l",
+      "front": "L · lamp",
+      "back": "el · lampa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-m",
+      "front": "M · milk",
+      "back": "em · mleko",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-n",
+      "front": "N · nose",
+      "back": "en · nos",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-o",
+      "front": "O · orange",
+      "back": "ou · pomorandža",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-p",
+      "front": "P · pen",
+      "back": "pi · olovka",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-q",
+      "front": "Q · queen",
+      "back": "kju · kraljica",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-r",
+      "front": "R · rain",
+      "back": "ar · kiša",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-s",
+      "front": "S · sun",
+      "back": "es · sunce",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-t",
+      "front": "T · tree",
+      "back": "ti · drvo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-u",
+      "front": "U · umbrella",
+      "back": "ju · kišobran",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-v",
+      "front": "V · voice",
+      "back": "vi · glas",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-w",
+      "front": "W · water",
+      "back": "dablju · voda",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-x",
+      "front": "X · box",
+      "back": "eks · kutija",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-y",
+      "front": "Y · yes",
+      "back": "vaj · da",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    },
+    {
+      "id": "sh-z",
+      "front": "Z · zoo",
+      "back": "zet · zoo vrt",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "engleska abeceda"
+      ]
+    }
+  ]
+}

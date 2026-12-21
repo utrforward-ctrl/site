@@ -1,0 +1,242 @@
+{
+  "id": "eigo-no-arufabetto",
+  "name": "英語のアルファベット",
+  "description": "Английский алфавит для носителей японского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "ja-a",
+      "front": "A · apple",
+      "back": "エー · りんご",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-b",
+      "front": "B · book",
+      "back": "ビー · 本",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-c",
+      "front": "C · cat",
+      "back": "シー · 猫",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-d",
+      "front": "D · dog",
+      "back": "ディー · 犬",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-e",
+      "front": "E · egg",
+      "back": "イー · 卵",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-f",
+      "front": "F · fish",
+      "back": "エフ · 魚",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-g",
+      "front": "G · girl",
+      "back": "ジー · 女の子",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-h",
+      "front": "H · house",
+      "back": "エイチ · 家",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-i",
+      "front": "I · ice",
+      "back": "アイ · 氷",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-j",
+      "front": "J · juice",
+      "back": "ジェイ · ジュース",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-k",
+      "front": "K · key",
+      "back": "ケー · 鍵",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-l",
+      "front": "L · lamp",
+      "back": "エル · ランプ",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-m",
+      "front": "M · milk",
+      "back": "エム · 牛乳",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-n",
+      "front": "N · nose",
+      "back": "エヌ · 鼻",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-o",
+      "front": "O · orange",
+      "back": "オー · オレンジ",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-p",
+      "front": "P · pen",
+      "back": "ピー · ペン",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-q",
+      "front": "Q · queen",
+      "back": "キュー · 女王",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-r",
+      "front": "R · rain",
+      "back": "アール · 雨",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-s",
+      "front": "S · sun",
+      "back": "エス · 太陽",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-t",
+      "front": "T · tree",
+      "back": "ティー · 木",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-u",
+      "front": "U · umbrella",
+      "back": "ユー · 傘",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-v",
+      "front": "V · voice",
+      "back": "ヴィー · 声",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-w",
+      "front": "W · water",
+      "back": "ダブリュー · 水",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-x",
+      "front": "X · box",
+      "back": "エックス · 箱",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-y",
+      "front": "Y · yes",
+      "back": "ワイ · はい",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    },
+    {
+      "id": "ja-z",
+      "front": "Z · zoo",
+      "back": "ゼット · 動物園",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "英語のアルファベット"
+      ]
+    }
+  ]
+}

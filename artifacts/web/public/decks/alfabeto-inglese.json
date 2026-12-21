@@ -1,0 +1,242 @@
+{
+  "id": "alfabeto-inglese",
+  "name": "Alfabeto inglese",
+  "description": "Английский алфавит для носителей итальянского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "it-a",
+      "front": "A · apple",
+      "back": "ei · mela",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-b",
+      "front": "B · book",
+      "back": "bi · libro",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-c",
+      "front": "C · cat",
+      "back": "si · gatto",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-d",
+      "front": "D · dog",
+      "back": "di · cane",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-e",
+      "front": "E · egg",
+      "back": "i · uovo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-f",
+      "front": "F · fish",
+      "back": "ef · pesce",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-g",
+      "front": "G · girl",
+      "back": "gi · ragazza",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-h",
+      "front": "H · house",
+      "back": "eic · casa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-i",
+      "front": "I · ice",
+      "back": "ai · ghiaccio",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-j",
+      "front": "J · juice",
+      "back": "gei · succo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-k",
+      "front": "K · key",
+      "back": "kei · chiave",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-l",
+      "front": "L · lamp",
+      "back": "el · lampada",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-m",
+      "front": "M · milk",
+      "back": "em · latte",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-n",
+      "front": "N · nose",
+      "back": "en · naso",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-o",
+      "front": "O · orange",
+      "back": "ou · arancia",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-p",
+      "front": "P · pen",
+      "back": "pi · penna",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-q",
+      "front": "Q · queen",
+      "back": "kiu · regina",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-r",
+      "front": "R · rain",
+      "back": "ar · pioggia",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-s",
+      "front": "S · sun",
+      "back": "es · sole",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-t",
+      "front": "T · tree",
+      "back": "ti · albero",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-u",
+      "front": "U · umbrella",
+      "back": "iu · ombrello",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-v",
+      "front": "V · voice",
+      "back": "vi · voce",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-w",
+      "front": "W · water",
+      "back": "dablju · acqua",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-x",
+      "front": "X · box",
+      "back": "eks · scatola",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-y",
+      "front": "Y · yes",
+      "back": "uai · sì",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    },
+    {
+      "id": "it-z",
+      "front": "Z · zoo",
+      "back": "zed · zoo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "alfabeto inglese"
+      ]
+    }
+  ]
+}

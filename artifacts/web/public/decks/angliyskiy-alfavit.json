@@ -1,0 +1,242 @@
+{
+  "id": "angliyskiy-alfavit",
+  "name": "Английский алфавит",
+  "description": "Английский алфавит для носителей русского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "ru-a",
+      "front": "A · apple",
+      "back": "эй · яблоко",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-b",
+      "front": "B · book",
+      "back": "би · книга",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-c",
+      "front": "C · cat",
+      "back": "си · кошка",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-d",
+      "front": "D · dog",
+      "back": "ди · собака",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-e",
+      "front": "E · egg",
+      "back": "и · яйцо",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-f",
+      "front": "F · fish",
+      "back": "эф · рыба",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-g",
+      "front": "G · girl",
+      "back": "джи · девочка",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-h",
+      "front": "H · house",
+      "back": "эйч · дом",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-i",
+      "front": "I · ice",
+      "back": "ай · лёд",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-j",
+      "front": "J · juice",
+      "back": "джей · сок",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-k",
+      "front": "K · key",
+      "back": "кей · ключ",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-l",
+      "front": "L · lamp",
+      "back": "эл · лампа",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-m",
+      "front": "M · milk",
+      "back": "эм · молоко",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-n",
+      "front": "N · nose",
+      "back": "эн · нос",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-o",
+      "front": "O · orange",
+      "back": "оу · апельсин",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-p",
+      "front": "P · pen",
+      "back": "пи · ручка",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-q",
+      "front": "Q · queen",
+      "back": "кью · королева",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-r",
+      "front": "R · rain",
+      "back": "ар · дождь",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-s",
+      "front": "S · sun",
+      "back": "эс · солнце",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-t",
+      "front": "T · tree",
+      "back": "ти · дерево",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-u",
+      "front": "U · umbrella",
+      "back": "ю · зонт",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-v",
+      "front": "V · voice",
+      "back": "ви · голос",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-w",
+      "front": "W · water",
+      "back": "дабл-ю · вода",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-x",
+      "front": "X · box",
+      "back": "экс · коробка",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-y",
+      "front": "Y · yes",
+      "back": "вай · да",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    },
+    {
+      "id": "ru-z",
+      "front": "Z · zoo",
+      "back": "зед · зоопарк",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "английский алфавит"
+      ]
+    }
+  ]
+}
