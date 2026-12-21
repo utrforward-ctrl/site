@@ -6,7 +6,7 @@ import { LANDING_TEXT } from "@/lib/landing-text";
 import { APP_APK_URL, APP_DOWNLOAD_LABEL } from "@/lib/downloadApp";
 import {
   ArrowRight, Sun, AlertCircle, Search, BarChart2, Settings, Plus,
-  Layers, Download, ChevronRight, Store, ArrowDownToLine,
+  Layers, Download, ChevronRight, Store, ArrowDownToLine, BookOpen,
 } from "lucide-react";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -61,6 +61,13 @@ function NavBar() {
         >
           <Store size={15} />
           {t("marketplace.button")}
+        </button>
+        <button
+          onClick={() => setLocation("/blog")}
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border text-foreground text-sm font-medium hover:bg-muted/50 transition-colors"
+        >
+          <BookOpen size={15} />
+          {L("nav.blog")}
         </button>
         <Show when="signed-in">
           <button
@@ -403,6 +410,7 @@ export default function Landing() {
           <a href="#goals" className="hover:text-foreground transition-colors">{L("nav.link1")}</a>
           <a href="#srs" className="hover:text-foreground transition-colors">{L("nav.link2")}</a>
           <a href="#scenarios" className="hover:text-foreground transition-colors">{L("nav.link3")}</a>
+          <Link href="/blog" className="hover:text-foreground transition-colors">{L("nav.blog")}</Link>
           <Link href="/privacy" className="hover:text-foreground transition-colors">{lang === "ru" ? "Конфиденциальность" : "Privacy"}</Link>
           <Link href="/terms" className="hover:text-foreground transition-colors">{lang === "ru" ? "Правила" : "Terms"}</Link>
         </div>

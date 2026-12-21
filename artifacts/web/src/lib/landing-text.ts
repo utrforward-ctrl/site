@@ -19,6 +19,9 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "nav.open_app": "Открыть приложение",
     "nav.sign_in": "Войти",
     "nav.sign_up": "Начать бесплатно",
+    "nav.blog": "Блог",
+    "blog.title": "Блог, советы и подсказки",
+    "blog.soon": "Скоро здесь появятся статьи об изучении языков, лингвистике и полезные советы. Заглядывайте почаще!",
     "preview.try": "Попробовать без регистрации",
 
     "hero.title": "Учите язык с учётом своих целей — от первой поездки до жизни в новой стране",
@@ -78,6 +81,9 @@ export const LANDING_TEXT: Record<string, Record<string, string>> = {
     "nav.open_app": "Abrir la aplicación",
     "nav.sign_in": "Entrar",
     "nav.sign_up": "Empezar gratis",
+    "nav.blog": "Blog",
+    "blog.title": "Blog, consejos y trucos",
+    "blog.soon": "Pronto habrá aquí artículos sobre aprendizaje de idiomas, lingüística y consejos útiles. ¡Vuelve pronto!",
     "preview.try": "Probar sin registrarse",
 
     "hero.title": "Aprende el idioma que necesitas: desde tu primer viaje hasta vivir en un nuevo país",

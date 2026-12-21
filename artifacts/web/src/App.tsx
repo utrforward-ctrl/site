@@ -11,6 +11,7 @@ import { LanguageProvider, useT, type Language } from "@/lib/i18n";
 import { PAGE_META } from "@/lib/pageMeta";
 import Home from "@/pages/home";
 import Landing from "@/pages/landing";
+import BlogPage from "@/pages/blog";
 import Session from "@/pages/session";
 const Stats = lazy(() => import("@/pages/stats"));
 const Settings = lazy(() => import("@/pages/settings"));
@@ -219,6 +220,7 @@ function Router() {
       </Route>
       <Route path="/demo" component={DemoEntryPage} />
       <Route path="/landing" component={Landing} />
+      <Route path="/blog" component={BlogPage} />
       <Route path="/privacy" component={PrivacyPage} />
       <Route path="/terms" component={TermsPage} />
       <Route component={NotFound} />
