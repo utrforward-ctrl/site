@@ -44,7 +44,7 @@ const translations: Translations = {
 
   // ── Режим работы («зеркало») ───────────────────────────────────────────────
   "settings.mode": { ru: "Режим работы", en: "Work mode", es: "Modo de trabajo" },
-  "settings.mode_desc": { ru: "«Зеркало» показывает карточки наизнанку; решение не меняет расписание повторений", en: "Mirror shows cards inside-out; reviewing doesn't change the schedule", es: "Espejo muestra las tarjetas al revés; repasar no cambia el calendario" },
+  "settings.mode_desc": { ru: "В режиме «Зеркало» сначала показывается ответ, затем вопрос; решение не меняет расписание повторений.", en: "Mirror mode shows the answer first, then the question; reviewing doesn’t change the schedule.", es: "El modo Espejo muestra primero la respuesta y luego la pregunta; valorar no cambia la programación." },
   "settings.mode_normal": { ru: "Обычный", en: "Normal", es: "Normal" },
   "settings.mode_mirror": { ru: "Зеркало", en: "Mirror", es: "Espejo" },
   "mirror.readonly_hint": { ru: "В этом режиме нельзя вносить данные в карточку. Переключитесь в обычный режим.", en: "In this mode you cannot edit card content. Switch to normal mode.", es: "En este modo no se pueden modificar los datos de la tarjeta. Cambia al modo normal." },
@@ -85,9 +85,9 @@ const translations: Translations = {
   "review.next_1d": { ru: "+1 дн.", en: "+1d", es: "+1d" },
   "review.next_4d": { ru: "+4 дн.", en: "+4d", es: "+4d" },
   "review.next_25d": { ru: "+25 дн.", en: "+25d", es: "+25d" },
-  "review.next_120d": { ru: "+4 мес.", en: "+4mo", es: "+4 mes." },
+  "review.next_120d": { ru: "+4 мес.", en: "+4mo", es: "+4 meses" },
   "review.next_365d": { ru: "+1 год", en: "+1yr", es: "+1 año" },
-  "review.manual": { ru: "Ручная", en: "Manual", es: "Manual" },
+  "review.manual": { ru: "Вручную", en: "Manual", es: "Manual" },
   "review.session_progress": { ru: "Сессия", en: "Session", es: "Sesión" },
   "review.show_answer": { ru: "Показать ответ", en: "Show Answer", es: "Mostrar respuesta" },
   "review.next_date": { ru: "Следующий показ", en: "Next Review", es: "Próximo repaso" },
@@ -165,7 +165,7 @@ const translations: Translations = {
   "stats.unique_words": { ru: "Уникальных слов", en: "Unique Words", es: "Palabras únicas" },
   "stats.unique_words_tooltip": { ru: "Количество уникальных слов на ответной стороне карточки", en: "Number of unique words on the answer side of cards", es: "Número de palabras únicas en la cara de respuesta" },
   "stats.total_solutions": { ru: "Всего решений", en: "Total Reviews", es: "Total de repasos" },
-  "stats.total_forgets": { ru: "Всего «Не помню»", en: "Total Forgot", es: "Total «Olvidé»" },
+  "stats.total_forgets": { ru: "Всего «Не помню»", en: "Times forgotten", es: "Total «Olvidé»" },
   "stats.level": { ru: "Уровень", en: "Level", es: "Nivel" },
   "stats.level_short": { ru: "Ур.", en: "Lv.", es: "Niv." },
   "stats.repeat_1": { ru: "повтор через 1 день", en: "review in 1 day", es: "repaso en 1 día" },
@@ -175,7 +175,7 @@ const translations: Translations = {
   "stats.repeat_365": { ru: "повтор через 1 год", en: "review in 1 year", es: "repaso en 1 año" },
   "review.new_card": { ru: "Новая карточка", en: "New Card", es: "Tarjeta nueva" },
   "review.viewed": { ru: "Просмотрено", en: "Viewed", es: "Vista" },
-  "review.viewed_next": { ru: "Просмотрел, далее →", en: "Viewed, next →", es: "Vista, siguiente →" },
+  "review.viewed_next": { ru: "Дальше", en: "Viewed, next →", es: "Ya la vi. Siguiente →" },
   "review.viewed_finish": { ru: "Просмотрел, завершить", en: "Viewed, finish", es: "Vista, terminar" },
   "review.save_create": { ru: "Сохранить и создать ещё", en: "Save & Create More", es: "Guardar y crear más" },
   "review.browse_done_sub": { ru: "Колода по запросу", en: "Search results for", es: "Resultados de búsqueda de" },
@@ -199,7 +199,7 @@ const translations: Translations = {
   "audio.limit": { ru: "Лимит прослушиваний на сегодня исчерпан. Повторите завтра.", en: "You have reached today's listening limit. Try again tomorrow.", es: "Has alcanzado el límite de escuchas de hoy. Inténtalo de nuevo mañana." },
 
   // ── Планы и лимиты ──────────────────────────────────────────────────────────
-  "plan.trial_left": { ru: "Пробный период: {n} дн.", en: "Trial: {n} days left", es: "Prueba: quedan {n} días" },
+  "plan.trial_left": { ru: "Пробный период: осталось {days}", en: "Trial: {days} left", es: "Prueba: quedan {days}" },
   "plan.cards_count": { ru: "Карточки: {n} из {m}", en: "Cards: {n} of {m}", es: "Tarjetas: {n} de {m}" },
   "plan.card_limit": { ru: "Достигнут лимит бесплатного аккаунта ({n} карточек). Удалите лишние карточки, чтобы добавить новые.", en: "Free plan limit reached ({n} cards). Delete some cards to add new ones.", es: "Límite del plan gratuito alcanzado ({n} tarjetas). Elimina algunas tarjetas para añadir otras." },
   "plan.expired_title": { ru: "Пробный период закончился", en: "Trial period has ended", es: "El período de prueba ha terminado" },
@@ -238,7 +238,7 @@ const translations: Translations = {
   "cdeck.add_audio": { ru: "Добавить аудиофайлы", en: "Add audio files", es: "Añadir archivos de audio" },
   "cdeck.add_audio_desc": { ru: "Записать аудио по одной карточке. Карточки без изменений можно пропустить.", en: "Record audio card by card. You can skip cards with no changes.", es: "Grabar audio tarjeta por tarjeta. Puedes omitir las que no necesiten cambios." },
   "cdeck.add_audio_front": { ru: "Лицевая сторона", en: "Front side", es: "Cara delantera" },
-  "cdeck.add_audio_back": { ru: "Ответная сторона", en: "Back side", es: "Cara trasera" },
+  "cdeck.add_audio_back": { ru: "Обратная сторона", en: "Back side", es: "Cara trasera" },
   "cdeck.add_audio_skip": { ru: "Пропустить →", en: "Skip →", es: "Omitir →" },
   "cdeck.add_audio_done": { ru: "Завершить", en: "Done", es: "Listo" },
   "cdeck.add_audio_progress": { ru: "Карточка", en: "Card", es: "Tarjeta" },
@@ -323,4 +323,63 @@ export function useT() {
   const ctx = useContext(LanguageContext);
   if (!ctx) throw new Error("useT must be used within LanguageProvider");
   return ctx;
+}
+
+
+// === Плюральные формы для счётчиков (карточки / дни) ===
+export function pluralIdx(lang: string, n: number): number {
+  const abs = Math.abs(Math.trunc(n));
+  const i = abs % 10, h = abs % 100;
+  switch (lang) {
+    case "ru": case "uk": case "sh":
+      if (i === 1 && h !== 11) return 0;
+      if (i >= 2 && i <= 4 && (h < 12 || h > 14)) return 1;
+      return 2;
+    case "pl":
+      if (abs === 1) return 0;
+      if (i >= 2 && i <= 4 && (h < 12 || h > 14)) return 1;
+      return 2;
+    case "cs":
+      if (abs === 1) return 0;
+      if (i >= 2 && i <= 4) return 1;
+      return 2;
+    case "ar":
+      if (abs === 1) return 0;
+      if (abs === 2) return 1;
+      if (h >= 3 && h <= 10) return 2;
+      return 0;
+    default:
+      return abs === 1 ? 0 : 2;
+  }
+}
+export const COUNT_NOUNS: Record<string, { card: string[]; day: string[] }> = {
+  ru: { card: ["карточка", "карточки", "карточек"], day: ["день", "дня", "дней"] },
+  en: { card: ["card", "card", "cards"], day: ["day", "day", "days"] },
+  es: { card: ["tarjeta", "tarjeta", "tarjetas"], day: ["día", "día", "días"] },
+  pt: { card: ["cartão", "cartão", "cartões"], day: ["dia", "dia", "dias"] },
+  de: { card: ["Karte", "Karte", "Karten"], day: ["Tag", "Tag", "Tage"] },
+  fr: { card: ["carte", "carte", "cartes"], day: ["jour", "jour", "jours"] },
+  ja: { card: ["枚", "枚", "枚"], day: ["日", "日", "日"] },
+  tr: { card: ["kart", "kart", "kart"], day: ["gün", "gün", "gün"] },
+  ko: { card: ["장", "장", "장"], day: ["일", "일", "일"] },
+  hi: { card: ["कार्ड", "कार्ड", "कार्ड"], day: ["दिन", "दिन", "दिन"] },
+  it: { card: ["scheda", "scheda", "schede"], day: ["giorno", "giorno", "giorni"] },
+  pl: { card: ["karta", "karty", "kart"], day: ["dzień", "dni", "dni"] },
+  uk: { card: ["картка", "картки", "карток"], day: ["день", "дні", "днів"] },
+  nl: { card: ["kaart", "kaart", "kaarten"], day: ["dag", "dag", "dagen"] },
+  ro: { card: ["card", "carduri", "carduri"], day: ["zi", "zile", "zile"] },
+  ar: { card: ["بطاقة", "بطاقتان", "بطاقات"], day: ["يوم", "يومان", "أيام"] },
+  sh: { card: ["kartica", "kartice", "kartica"], day: ["dan", "dana", "dana"] },
+  el: { card: ["κάρτα", "κάρτα", "κάρτες"], day: ["μέρα", "μέρα", "μέρες"] },
+  cs: { card: ["kartička", "kartičky", "kartiček"], day: ["den", "dny", "dní"] },
+  sv: { card: ["kort", "kort", "kort"], day: ["dag", "dag", "dagar"] },
+  hu: { card: ["kártya", "kártya", "kártya"], day: ["nap", "nap", "nap"] },
+};
+export function formatCount(lang: string, noun: "card" | "day", n: number): string {
+  const forms = (COUNT_NOUNS[lang] ?? COUNT_NOUNS.en)[noun];
+  return n + " " + forms[pluralIdx(lang, n)];
+}
+export function countText(t: (k: string) => string, key: string, n: number): string {
+  const s = t(key);
+  return s.includes("{n}") ? s.replace("{n}", String(n)) : n + " " + s;
 }

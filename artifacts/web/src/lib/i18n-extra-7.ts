@@ -2,7 +2,7 @@
 export const EXTRA_7: Record<string, Record<string, string>> = {
   pt: {
     "settings.mode": "Modo de trabalho",
-    "settings.mode_desc": "O Espelho mostra os cartões do avesso; revisar não muda o calendário",
+    "settings.mode_desc": "No modo Espelho, primeiro aparece a resposta e depois a pergunta; a avaliação não altera a agenda de revisões.",
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Espelho",
     "mirror.readonly_hint": "Neste modo não é possível editar os dados do cartão. Mude para o modo normal.",
@@ -16,7 +16,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   de: {
     "settings.mode": "Arbeitsmodus",
-    "settings.mode_desc": "Spiegel zeigt Karten von der anderen Seite; Wiederholen ändert den Zeitplan nicht",
+    "settings.mode_desc": "Im Spiegelmodus erscheint zuerst die Antwort, dann die Frage; die Bewertung ändert nichts am Wiederholungsplan.",
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Spiegel",
     "mirror.readonly_hint": "In diesem Modus können Kartendaten nicht bearbeitet werden. Wechsle in den normalen Modus.",
@@ -30,7 +30,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   fr: {
     "settings.mode": "Mode de travail",
-    "settings.mode_desc": "Miroir affiche les cartes à l'envers ; réviser ne change pas le calendrier",
+    "settings.mode_desc": "En mode Miroir, la réponse s’affiche d’abord, puis la question ; l’évaluation ne modifie pas le programme de révision.",
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Miroir",
     "mirror.readonly_hint": "Dans ce mode, impossible de modifier les données de la carte. Passe en mode normal.",
@@ -44,7 +44,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   ja: {
     "settings.mode": "作業モード",
-    "settings.mode_desc": "ミラーはカードを裏返しに表示し、復習してもスケジュールは変わりません",
+    "settings.mode_desc": "ミラーモードでは最初に答え、次に問題が表示されます。評価しても復習スケジュールは変わりません。",
     "settings.mode_normal": "通常",
     "settings.mode_mirror": "ミラー",
     "mirror.readonly_hint": "このモードではカードの内容を編集できません。通常モードに切り替えてください。",
@@ -58,7 +58,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   tr: {
     "settings.mode": "Çalışma modu",
-    "settings.mode_desc": "Ayna, kartları ters yüzden gösterir; tekrar etmek takvimi değiştirmez",
+    "settings.mode_desc": "Ayna modunda önce cevap, sonra soru gösterilir; değerlendirme tekrar takvimini değiştirmez.",
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Ayna",
     "mirror.readonly_hint": "Bu modda kart verileri değiştirilemez. Normal moda geçin.",
@@ -72,7 +72,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   ko: {
     "settings.mode": "작업 모드",
-    "settings.mode_desc": "미러는 카드를 거꾸로 표시하며, 복습해도 일정이 바뀌지 않습니다",
+    "settings.mode_desc": "미러 모드에서는 먼저 정답이, 그다음 문제가 표시됩니다. 평가해도 복습 일정은 바뀌지 않습니다.",
     "settings.mode_normal": "일반",
     "settings.mode_mirror": "미러",
     "mirror.readonly_hint": "이 모드에서는 카드 내용을 편집할 수 없습니다. 일반 모드로 전환하세요.",
@@ -86,7 +86,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   hi: {
     "settings.mode": "कार्य मोड",
-    "settings.mode_desc": "मिरर कार्ड को उलटा दिखाता है; दोहराने से शेड्यूल नहीं बदलता",
+    "settings.mode_desc": "मिरर मोड में पहले उत्तर, फिर प्रश्न दिखाया जाता है; मूल्यांकन दोहराव की योजना नहीं बदललती।",
     "settings.mode_normal": "सामान्य",
     "settings.mode_mirror": "मिरर",
     "mirror.readonly_hint": "इस मोड में कार्ड का डेटा बदला नहीं जा सकता। सामान्य मोड पर जाएँ।",
@@ -100,7 +100,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   it: {
     "settings.mode": "Modalità di lavoro",
-    "settings.mode_desc": "Specchio mostra le schede al contrario; ripassare non cambia il calendario",
+    "settings.mode_desc": "In modalità Specchio viene mostrata prima la risposta, poi la domanda; la valutazione non modifica il programma di ripetizione.",
     "settings.mode_normal": "Normale",
     "settings.mode_mirror": "Specchio",
     "mirror.readonly_hint": "In questa modalità non è possibile modificare i dati della scheda. Passa alla modalità normale.",
@@ -114,7 +114,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   pl: {
     "settings.mode": "Tryb pracy",
-    "settings.mode_desc": "Lustro pokazuje karty od odwrotnej strony; powtórki nie zmieniają harmonogramu",
+    "settings.mode_desc": "W trybie Lustra najpierw pokazuje się odpowiedź, potem pytanie; ocena nie zmienia harmonogramu powtórek.",
     "settings.mode_normal": "Zwykły",
     "settings.mode_mirror": "Lustro",
     "mirror.readonly_hint": "W tym trybie nie można zmieniać danych karty. Przełącz się na tryb zwykły.",
@@ -128,7 +128,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   uk: {
     "settings.mode": "Режим роботи",
-    "settings.mode_desc": "«Дзеркало» показує картки навиворіт; розв'язання не змінює розклад",
+    "settings.mode_desc": "У режимі «Дзеркало» спочатку показується відповідь, а потім запитання; оцінка не змінює розклад повторень.",
     "settings.mode_normal": "Звичайний",
     "settings.mode_mirror": "Дзеркало",
     "mirror.readonly_hint": "У цьому режимі не можна вносити дані в картку. Перейдіть у звичайний режим.",
@@ -142,7 +142,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   nl: {
     "settings.mode": "Werkmodus",
-    "settings.mode_desc": "Spiegel toont kaarten binnenstebuiten; herhalen wijzigt het schema niet",
+    "settings.mode_desc": "In de spiegelmodus zie je eerst de achterkant van de kaart, dan de vraag; beoordelen wijzigt het interval niet.",
     "settings.mode_normal": "Normaal",
     "settings.mode_mirror": "Spiegel",
     "mirror.readonly_hint": "In deze modus kun je kaartgegevens niet bewerken. Schakel over naar de normale modus.",
@@ -156,7 +156,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   ro: {
     "settings.mode": "Mod de lucru",
-    "settings.mode_desc": "Oglinda arată cardurile pe dos; repetarea nu schimbă programul",
+    "settings.mode_desc": "În modul Oglinză apare mai întâi răspunsul, apoi întrebarea; evaluarea nu modifică programul de recapitulare.",
     "settings.mode_normal": "Normal",
     "settings.mode_mirror": "Oglindă",
     "mirror.readonly_hint": "În acest mod nu se pot modifica datele cardului. Treci la modul normal.",
@@ -170,7 +170,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   ar: {
     "settings.mode": "وضع العمل",
-    "settings.mode_desc": "المرآة تعرض البطاقات مقلوبة؛ المراجعة لا تغيّر الجدول",
+    "settings.mode_desc": "وضع المرآة تظهر الإجابة أولاً ثم السؤال؛ التقييم لا يغيّر جدول المراجعة.",
     "settings.mode_normal": "عادي",
     "settings.mode_mirror": "مرآة",
     "mirror.readonly_hint": "لا يمكن تعديل بيانات البطاقة في هذا الوضع. بدّل إلى الوضع العادي.",
@@ -179,12 +179,12 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
     "review.next_1d": "+1ي",
     "review.next_4d": "+4ي",
     "review.next_25d": "+25ي",
-    "review.next_120d": "+4 أشهر",
+    "review.next_120d": "+٤أشهر",
     "review.next_365d": "+1 سنة",
   },
   sh: {
     "settings.mode": "Režim rada",
-    "settings.mode_desc": "Ogledalo prikazuje kartice naopako; ponavljanje ne menja raspored",
+    "settings.mode_desc": "U režimu «Ogledalo» prvo se prikazuje odgovor, zatim pitanje; procena ne menja raspored ponavljanja.",
     "settings.mode_normal": "Uobičajen",
     "settings.mode_mirror": "Ogledalo",
     "mirror.readonly_hint": "U ovom režimu ne možete menjati podatke kartice. Prebacite se na uobičajeni režim.",
@@ -198,7 +198,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   el: {
     "settings.mode": "Λειτουργία εργασίας",
-    "settings.mode_desc": "Ο καθρέφτης δείχνει τις κάρτες ανάποδα· η επανάληψη δεν αλλάζει το πρόγραμμα",
+    "settings.mode_desc": "Στη λειτουργία Καθρέφτη εμφανίζεται πρώτα η απάντηση, μετά η ερώτηση· η αξιολόγηση δεν αλλάζει το πρόγραμμα επανάληψης.",
     "settings.mode_normal": "Κανονική",
     "settings.mode_mirror": "Καθρέφτης",
     "mirror.readonly_hint": "Σε αυτή τη λειτουργία δεν μπορείτε να αλλάξετε τα δεδομένα της κάρτας. Εναλλαξτέ στην κανονική λειτουργία.",
@@ -212,7 +212,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   cs: {
     "settings.mode": "Pracovní režim",
-    "settings.mode_desc": "Zrcadlo zobrazuje karty naruby; opakování nemění rozvrh",
+    "settings.mode_desc": "V režimu Zrcadlo se nejprve zobrazí odpověď, pak otázka; hodnocení nemění plán opakování.",
     "settings.mode_normal": "Normální",
     "settings.mode_mirror": "Zrcadlo",
     "mirror.readonly_hint": "V tomto režimu nelze upravovat data karty. Přepněte do normálního režimu.",
@@ -226,7 +226,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   sv: {
     "settings.mode": "Arbetsläge",
-    "settings.mode_desc": "Spegel visar korten ut-och-in; repetering ändrar inte schemat",
+    "settings.mode_desc": "I spegelläge visas svaret först, sedan frågan; bedömningen ändrar inte repetitionsschemat.",
     "settings.mode_normal": "Normalt",
     "settings.mode_mirror": "Spegel",
     "mirror.readonly_hint": "I det här läget kan du inte ändra kortdata. Växla till normalläget.",
@@ -240,7 +240,7 @@ export const EXTRA_7: Record<string, Record<string, string>> = {
   },
   hu: {
     "settings.mode": "Munkamód",
-    "settings.mode_desc": "A tükör fordítva mutatja a kártyákat; az ismétlés nem változtatja az ütemtervet",
+    "settings.mode_desc": "Tükör módban előbb a válasz, aztán a kérdés jelenik meg; az értékelés nem változtat az ismétlési terven.",
     "settings.mode_normal": "Normál",
     "settings.mode_mirror": "Tükör",
     "mirror.readonly_hint": "Ebben az módban nem módosíthatók a kártya adatai. Váltson normál módra.",
