@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 86c54867fada42f77ec81aa1f87d1e57baf1a7b1)
 import { useEffect, useState } from "react";
 import { LANGUAGES, useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
