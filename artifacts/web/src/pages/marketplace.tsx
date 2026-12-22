@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 86c54867fada42f77ec81aa1f87d1e57baf1a7b1)
 import { useEffect, useState } from "react";
 import { LANGUAGES, useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
@@ -49,6 +50,7 @@ const DECK_LIST: { file: string; lang: string }[] = [
   { file: "eigo-no-arufabetto.json", lang: "ja" },
   { file: "yeongeo-alphabet.json", lang: "ko" },
   { file: "engelska-alfabetet.json", lang: "sv" },
+  { file: "icao-phonetic-alphabet.json", lang: "en" },
 ];
 
 const DECK_FILES = DECK_LIST.map((d) => d.file);
