@@ -10,6 +10,7 @@ import { exportCardsToCsv } from "@/lib/exportCsv";
 import { matchesCardSearch } from "@/lib/cardSearch";
 import { isMirror } from "@/lib/mirror";
 import { extractAudioUrls } from "@/components/LinkifiedText";
+import { applyFilters, loadFilters } from "@/lib/customDeckFilters";
 import { useAudioPlayer } from "@/contexts/AudioPlayerContext";
 import { PrintDeckDialog } from "@/components/PrintDeckDialog";
 import { APP_APK_URL, APP_DOWNLOAD_LABEL } from "@/lib/downloadApp";
@@ -120,10 +121,11 @@ export function Layout({ children, onSearch, searchQuery }: {
     () => cards.filter(c => c.reviewAt >= sToday && c.reviewAt < sTomorrow && hasAudioBoth(c)),
     [cards, sToday, sTomorrow],
   );
-  const allAudioCards = useMemo(
-    () => cards.filter(hasAudioBoth),
-    [cards],
-  );
+  // Точная копия кнопки «Слушать» пользовательской колоды: те же сохранённые
+  // фильтры колоды (тег, сценарий, слово, даты, аудио). Пересчитывается на
+  // каждом рендере, чтобы счётчик не отставал от смены фильтров, и ещё раз
+  // в момент клика (см. onClick ниже).
+  const allAudioCards = applyFilters(cards, loadFilters()).filter(hasAudioBoth);
 
   const openDeck = (deck: string) => {
     // Reopening the active deck must start a fresh queue, even when its path
@@ -329,7 +331,7 @@ export function Layout({ children, onSearch, searchQuery }: {
               label={t("home.listen_custom")}
               count={allAudioCards.length}
               disabled={allAudioCards.length === 0}
-              onClick={() => startAudioSession(allAudioCards, t("cdeck.title"))}
+              onClick={() => startAudioSession(applyFilters(cards, loadFilters()).filter(hasAudioBoth), t("cdeck.title"))}
               testId="listen-custom"
             />
           </section>
