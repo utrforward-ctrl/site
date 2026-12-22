@@ -85,6 +85,12 @@ export default function Marketplace() {
   const [decks, setDecks] = useState<(Deck | null)[]>(() => DECK_FILES.map(() => null));
   const [failed, setFailed] = useState<boolean[]>(() => DECK_FILES.map(() => false));
 
+  // Подраздел маркетплейса по языку студента: по умолчанию — язык интерфейса.
+  // Сюда же складываются будущие колоды (запись в DECK_LIST с lang).
+  const [selLang, setSelLang] = useState<string>(lang);
+  useEffect(() => setSelLang(lang), [lang]);
+  const deckLangs = [...new Set(DECK_LIST.map((d) => d.lang))];
+
   useEffect(() => {
     let alive = true;
     DECK_FILES.forEach((file, i) => {
@@ -153,8 +159,28 @@ export default function Marketplace() {
           {APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
         </a>
 
-        <div className="mt-10 flex flex-col gap-10 w-full max-w-md">
-          {DECK_FILES.map((file, i) => {
+        {/* Выбор языка подраздела: по умолчанию язык интерфейса, нужная колода сразу сверху */}
+        <div className="mt-8 flex flex-wrap justify-center gap-2 w-full max-w-md">
+          {deckLangs.map((l) => (
+            <button
+              key={l}
+              lang={l}
+              onClick={() => setSelLang(l)}
+              className={
+                "px-3 py-1.5 rounded-full border text-xs font-medium transition-colors " +
+                (l === selLang
+                  ? "border-primary bg-primary/15 text-primary"
+                  : "border-border text-muted-foreground hover:bg-muted/50")
+              }
+            >
+              {nativeName(l)}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-col gap-10 w-full max-w-md">
+          {DECK_LIST.map((d, i) => ({ d, i })).filter((x) => x.d.lang === selLang).map(({ d, i }) => {
+            const file = d.file;
             const deck = decks[i];
             const at = deck ? importedAt(deck) : null;
             return (
@@ -163,8 +189,11 @@ export default function Marketplace() {
                   <p className="text-sm text-red-400">{t("marketplace.error")}</p>
                 ) : (
                   <>
-                    <p className="text-lg font-medium text-foreground">{deck ? deck.name : "…"}</p>
-                    <p className="text-xs text-muted-foreground -mt-1">{nativeName(DECK_LIST[i].lang)}</p>
+                    <p className="text-lg font-medium text-foreground flex items-center gap-2">
+                      {deck ? deck.name : "…"}
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/15 text-primary">{t("marketplace.free")}</span>
+                    </p>
+                    <p className="text-xs text-muted-foreground -mt-1">{nativeName(d.lang)}</p>
                     <button
                       onClick={() => deck && handleDownload(deck)}
                       disabled={!deck}

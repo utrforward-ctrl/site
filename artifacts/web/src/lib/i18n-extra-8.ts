@@ -8,6 +8,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Скачан на аккаунт {date}",
     "marketplace.error": "Не удалось загрузить колоду. Попробуйте ещё раз.",
     "marketplace.app_free": "Скачать бесплатно",
+    "marketplace.free": "Бесплатно",
   },
   en: {
     "marketplace.button": "Marketplace",
@@ -17,6 +18,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Downloaded to your account on {date}",
     "marketplace.error": "Could not load the deck. Please try again.",
     "marketplace.app_free": "Download for free",
+    "marketplace.free": "Free",
   },
   es: {
     "marketplace.button": "Mercado",
@@ -26,6 +28,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Descargado a tu cuenta el {date}",
     "marketplace.error": "No se pudo cargar el mazo. Inténtalo de nuevo.",
     "marketplace.app_free": "Descargar gratis",
+    "marketplace.free": "Gratis",
   },
   pt: {
     "marketplace.button": "Mercado",
@@ -35,6 +38,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Baixado para sua conta em {date}",
     "marketplace.error": "Não foi possível carregar o baralho. Tente novamente.",
     "marketplace.app_free": "Baixar grátis",
+    "marketplace.free": "Gratis",
   },
   de: {
     "marketplace.button": "Marktplatz",
@@ -44,6 +48,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Am {date} auf dein Konto heruntergeladen",
     "marketplace.error": "Das Deck konnte nicht geladen werden. Bitte versuche es erneut.",
     "marketplace.app_free": "Kostenlos herunterladen",
+    "marketplace.free": "Gratis",
   },
   fr: {
     "marketplace.button": "Marché",
@@ -53,6 +58,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Téléchargé sur ton compte le {date}",
     "marketplace.error": "Impossible de charger le paquet. Veuillez réessayer.",
     "marketplace.app_free": "Télécharger gratuitement",
+    "marketplace.free": "Gratuit",
   },
   ja: {
     "marketplace.button": "マーケットプレイス",
@@ -62,6 +68,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "{date} にアカウントへダウンロード済み",
     "marketplace.error": "デッキを読み込めませんでした。もう一度お試しください。",
     "marketplace.app_free": "無料でダウンロード",
+    "marketplace.free": "無料",
   },
   tr: {
     "marketplace.button": "Market",
@@ -71,6 +78,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "{date} tarihinde hesabınıza indirildi",
     "marketplace.error": "Deste yüklenemedi. Lütfen tekrar deneyin.",
     "marketplace.app_free": "Ücretsiz indir",
+    "marketplace.free": "Ücretsiz",
   },
   ko: {
     "marketplace.button": "마켓플레이스",
@@ -80,6 +88,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "{date}에 계정에 다운로드됨",
     "marketplace.error": "덱을 불러올 수 없습니다. 다시 시도해 주세요.",
     "marketplace.app_free": "무료 다운로드",
+    "marketplace.free": "무료",
   },
   hi: {
     "marketplace.button": "मार्केटप्लेस",
@@ -89,6 +98,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "{date} को आपके खाते में डाउनलोड किया गया",
     "marketplace.error": "डेक लोड नहीं हो सका। कृपया पुनः प्रयास करें।",
     "marketplace.app_free": "मुफ़्त डाउनलोड करें",
+    "marketplace.free": "मुफ़्त",
   },
   it: {
     "marketplace.button": "Mercato",
@@ -98,6 +108,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Scaricato sul tuo account il {date}",
     "marketplace.error": "Impossibile caricare il mazzo. Riprova.",
     "marketplace.app_free": "Scarica gratis",
+    "marketplace.free": "Gratis",
   },
   pl: {
     "marketplace.button": "Marketplace",
@@ -107,6 +118,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Pobrano na twoje konto {date}",
     "marketplace.error": "Nie udało się wczytać talii. Spróbuj ponownie.",
     "marketplace.app_free": "Pobierz za darmo",
+    "marketplace.free": "Darmowe",
   },
   uk: {
     "marketplace.button": "Маркетплейс",
@@ -116,6 +128,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Завантажено на акаунт {date}",
     "marketplace.error": "Не вдалося завантажити колоду. Спробуйте ще раз.",
     "marketplace.app_free": "Завантажити безкоштовно",
+    "marketplace.free": "Безкоштовно",
   },
   nl: {
     "marketplace.button": "Marketplace",
@@ -125,6 +138,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Op {date} gedownload naar je account",
     "marketplace.error": "Kon het deck niet laden. Probeer het opnieuw.",
     "marketplace.app_free": "Gratis downloaden",
+    "marketplace.free": "Gratis",
   },
   ro: {
     "marketplace.button": "Marketplace",
@@ -134,6 +148,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Descărcat în contul tău pe {date}",
     "marketplace.error": "Nu s-a putut încărca pachetul. Încercați din nou.",
     "marketplace.app_free": "Descarcă gratuit",
+    "marketplace.free": "Gratuit",
   },
   ar: {
     "marketplace.button": "السوق",
@@ -143,6 +158,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "تم التنزيل إلى حسابك في {date}",
     "marketplace.error": "تعذر تحميل المجموعة. حاول مرة أخرى.",
     "marketplace.app_free": "حمّل مجانًا",
+    "marketplace.free": "مجاني",
   },
   sh: {
     "marketplace.button": "Marketplace",
@@ -152,6 +168,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Preuzeto na vaš račun {date}",
     "marketplace.error": "Nije moguće učitati špil. Pokušajte ponovo.",
     "marketplace.app_free": "Preuzmi besplatno",
+    "marketplace.free": "Besplatno",
   },
   el: {
     "marketplace.button": "Αγορά",
@@ -161,6 +178,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Λήψη στον λογαριασμό σας στις {date}",
     "marketplace.error": "Δεν ήταν δυνατή η φόρτωση του τράπουλου. Δοκιμάστε ξανά.",
     "marketplace.app_free": "Δωρεάν λήψη",
+    "marketplace.free": "Δωρεάν",
   },
   cs: {
     "marketplace.button": "Marketplace",
@@ -170,6 +188,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Staženo na váš účet {date}",
     "marketplace.error": "Balíček se nepodařilo načíst. Zkuste to znovu.",
     "marketplace.app_free": "Stáhnout zdarma",
+    "marketplace.free": "Zdarma",
   },
   sv: {
     "marketplace.button": "Marknadsplats",
@@ -179,6 +198,7 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Nedladdat till ditt konto {date}",
     "marketplace.error": "Kunde inte ladda kortleken. Försök igen.",
     "marketplace.app_free": "Ladda ner gratis",
+    "marketplace.free": "Gratis",
   },
   hu: {
     "marketplace.button": "Piactér",
@@ -188,5 +208,6 @@ export const EXTRA_8: Record<string, Record<string, string>> = {
     "marketplace.imported_on": "Letöltve a fiókodba {date}",
     "marketplace.error": "A pakli betöltése nem sikerült. Próbáld újra.",
     "marketplace.app_free": "Ingyenes letöltés",
+    "marketplace.free": "Ingyenes",
   },
 };
