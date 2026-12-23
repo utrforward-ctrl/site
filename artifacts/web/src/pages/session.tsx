@@ -94,7 +94,7 @@ function addMonths(ms: number, m: number) {
 
 export default function Session() {
   const { t } = useT();
-  const { cards, draft, saveDraft, plan, updateCard, deleteCard, recordReview, addBlankCard } = useCards();
+  const { cards, ready, draft, saveDraft, plan, updateCard, deleteCard, recordReview, addBlankCard } = useCards();
   const [, navigate] = useLocation();
 
   const search = useSearch();
@@ -117,8 +117,11 @@ export default function Session() {
   useEffect(() => {
     // Already initialised for this session → don't reinitialise
     if (sessionKeyRef.current === paramKey && sessionIds.length > 0) return;
-    // For regular decks wait until cards are loaded
-    if (cards.length === 0 && !(params.deck === "new" && params.id)) return;
+    // For regular decks wait until the first sync has merged fresh server data
+    // (ready=false means cards came from the offline cache and can be stale:
+    // the frozen queue would keep already-reviewed cards and miss cards
+    // added from another device).
+    if (!(params.deck === "new" && params.id) && (!ready || cards.length === 0)) return;
 
     sessionKeyRef.current = paramKey;
     rememberedRef.current = new Set();

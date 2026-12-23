@@ -144,7 +144,11 @@ function logReviewEvent(event: ReviewEvent, clientUserId?: string): void {
   const queueKey = userKey(REVIEW_EVENT_QUEUE_KEY, clientUserId);
   const queued = loadReviewEventQueue(clientUserId);
   if (!queued.some(item => item.id === event.id)) {
-    localStorage.setItem(queueKey, JSON.stringify([...queued, event]));
+    try {
+      localStorage.setItem(queueKey, JSON.stringify([...queued, event]));
+    } catch (err) {
+      console.warn("Review event queue not stored locally", err);
+    }
   }
   void flushReviewEventQueue(clientUserId).catch(() => {
     console.warn("История повторений ожидает синхронизации");
@@ -252,7 +256,11 @@ function loadLocal(clientUserId?: string): LocalData {
 }
 
 function saveLocal(cards: Card[], reviewedDays: string[], deletedIds: string[], clientUserId?: string) {
-  localStorage.setItem(userKey(LOCAL_KEY, clientUserId), JSON.stringify({ cards, reviewedDays, deletedIds }));
+  // Cache write only: on quota errors skip silently - data is recovered
+  // from the server, and a throw here would abort a review record.
+  try {
+    localStorage.setItem(userKey(LOCAL_KEY, clientUserId), JSON.stringify({ cards, reviewedDays, deletedIds }));
+  } catch {}
 }
 
 const DEMO_SEED: Card[] = (() => {
