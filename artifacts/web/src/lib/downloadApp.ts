@@ -1,7 +1,7 @@
 // Постоянная ссылка на свежий APK приложения (GitHub Releases: всегда последний релиз, без логина).
 // Ссылка на конкретный релиз APK (URL неизменяемый: кэш браузера/edge никогда не отдаст старый APK).
 // ПРИ КАЖДОЙ НОВОЙ СБОРКЕ APK (тег apk-YYYYMMDD-HHMM в utrforward-ctrl/app) ОБНОВИТЬ ТЕГ ЗДЕСЬ и передеплоить сайт.
-export const APP_APK_URL = "https://github.com/utrforward-ctrl/app/releases/download/apk-20261223-1941/uchebnoe.apk";
+export const APP_APK_URL = "https://github.com/utrforward-ctrl/app/releases/download/apk-20261223-2019/uchebnoe.apk";
 
 // Подпись кнопки скачивания на всех 21 языках сайта.
 export const APP_DOWNLOAD_LABEL: Record<string, string> = {
