@@ -1,0 +1,268 @@
+{
+  "id": "angol-abece",
+  "name": "Angol ábécé",
+  "description": "Английский алфавит для носителей венгерского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "hu-a",
+      "front": "A · apple",
+      "back": "éj · alma",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-a.mp3?v=1"
+    },
+    {
+      "id": "hu-b",
+      "front": "B · book",
+      "back": "bí · könyv",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-b.mp3?v=1"
+    },
+    {
+      "id": "hu-c",
+      "front": "C · cat",
+      "back": "szí · macska",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-c.mp3?v=1"
+    },
+    {
+      "id": "hu-d",
+      "front": "D · dog",
+      "back": "dí · kutya",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-d.mp3?v=1"
+    },
+    {
+      "id": "hu-e",
+      "front": "E · egg",
+      "back": "í · tojás",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-e.mp3?v=1"
+    },
+    {
+      "id": "hu-f",
+      "front": "F · fish",
+      "back": "ef · hal",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-f.mp3?v=1"
+    },
+    {
+      "id": "hu-g",
+      "front": "G · girl",
+      "back": "dzsí · lány",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-g.mp3?v=1"
+    },
+    {
+      "id": "hu-h",
+      "front": "H · house",
+      "back": "éjcs · ház",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-h.mp3?v=1"
+    },
+    {
+      "id": "hu-i",
+      "front": "I · ice",
+      "back": "áj · jég",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-i.mp3?v=1"
+    },
+    {
+      "id": "hu-j",
+      "front": "J · juice",
+      "back": "dzséj · gyümölcslé",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-j.mp3?v=1"
+    },
+    {
+      "id": "hu-k",
+      "front": "K · key",
+      "back": "kéj · kulcs",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-k.mp3?v=1"
+    },
+    {
+      "id": "hu-l",
+      "front": "L · lamp",
+      "back": "el · lámpa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-l.mp3?v=1"
+    },
+    {
+      "id": "hu-m",
+      "front": "M · milk",
+      "back": "em · tej",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-m.mp3?v=1"
+    },
+    {
+      "id": "hu-n",
+      "front": "N · nose",
+      "back": "en · orr",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-n.mp3?v=1"
+    },
+    {
+      "id": "hu-o",
+      "front": "O · orange",
+      "back": "ó · narancs",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-o.mp3?v=1"
+    },
+    {
+      "id": "hu-p",
+      "front": "P · pen",
+      "back": "pí · toll",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-p.mp3?v=1"
+    },
+    {
+      "id": "hu-q",
+      "front": "Q · queen",
+      "back": "kjú · királynő",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-q.mp3?v=1"
+    },
+    {
+      "id": "hu-r",
+      "front": "R · rain",
+      "back": "ár · eső",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-r.mp3?v=1"
+    },
+    {
+      "id": "hu-s",
+      "front": "S · sun",
+      "back": "esz · nap",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-s.mp3?v=1"
+    },
+    {
+      "id": "hu-t",
+      "front": "T · tree",
+      "back": "tí · fa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-t.mp3?v=1"
+    },
+    {
+      "id": "hu-u",
+      "front": "U · umbrella",
+      "back": "jú · esernyő",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-u.mp3?v=1"
+    },
+    {
+      "id": "hu-v",
+      "front": "V · voice",
+      "back": "ví · hang",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-v.mp3?v=1"
+    },
+    {
+      "id": "hu-w",
+      "front": "W · water",
+      "back": "dabljú · víz",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-w.mp3?v=1"
+    },
+    {
+      "id": "hu-x",
+      "front": "X · box",
+      "back": "eksz · doboz",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-x.mp3?v=1"
+    },
+    {
+      "id": "hu-y",
+      "front": "Y · yes",
+      "back": "vaj · igen",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-y.mp3?v=1"
+    },
+    {
+      "id": "hu-z",
+      "front": "Z · zoo",
+      "back": "zed · állatkert",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "angol ábécé"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-hu-z.mp3?v=1"
+    }
+  ]
+}

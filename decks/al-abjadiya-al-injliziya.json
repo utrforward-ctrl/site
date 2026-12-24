@@ -1,0 +1,268 @@
+{
+  "id": "al-abjadiya-al-injliziya",
+  "name": "الأبجدية الإنجليزية",
+  "description": "Английский алфавит для носителей арабского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "ar-a",
+      "front": "A · apple",
+      "back": "إيه · تفاحة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-a.mp3?v=1"
+    },
+    {
+      "id": "ar-b",
+      "front": "B · book",
+      "back": "بي · كتاب",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-b.mp3?v=1"
+    },
+    {
+      "id": "ar-c",
+      "front": "C · cat",
+      "back": "سي · قطة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-c.mp3?v=1"
+    },
+    {
+      "id": "ar-d",
+      "front": "D · dog",
+      "back": "دي · كلب",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-d.mp3?v=1"
+    },
+    {
+      "id": "ar-e",
+      "front": "E · egg",
+      "back": "إي · بيضة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-e.mp3?v=1"
+    },
+    {
+      "id": "ar-f",
+      "front": "F · fish",
+      "back": "إف · سمكة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-f.mp3?v=1"
+    },
+    {
+      "id": "ar-g",
+      "front": "G · girl",
+      "back": "جي · بنت",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-g.mp3?v=1"
+    },
+    {
+      "id": "ar-h",
+      "front": "H · house",
+      "back": "إتش · بيت",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-h.mp3?v=1"
+    },
+    {
+      "id": "ar-i",
+      "front": "I · ice",
+      "back": "آي · جليد",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-i.mp3?v=1"
+    },
+    {
+      "id": "ar-j",
+      "front": "J · juice",
+      "back": "جيه · عصير",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-j.mp3?v=1"
+    },
+    {
+      "id": "ar-k",
+      "front": "K · key",
+      "back": "كيه · مفتاح",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-k.mp3?v=1"
+    },
+    {
+      "id": "ar-l",
+      "front": "L · lamp",
+      "back": "إل · مصباح",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-l.mp3?v=1"
+    },
+    {
+      "id": "ar-m",
+      "front": "M · milk",
+      "back": "إم · حليب",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-m.mp3?v=1"
+    },
+    {
+      "id": "ar-n",
+      "front": "N · nose",
+      "back": "إن · أنف",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-n.mp3?v=1"
+    },
+    {
+      "id": "ar-o",
+      "front": "O · orange",
+      "back": "أو · برتقالة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-o.mp3?v=1"
+    },
+    {
+      "id": "ar-p",
+      "front": "P · pen",
+      "back": "پي · قلم",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-p.mp3?v=1"
+    },
+    {
+      "id": "ar-q",
+      "front": "Q · queen",
+      "back": "كيو · ملكة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-q.mp3?v=1"
+    },
+    {
+      "id": "ar-r",
+      "front": "R · rain",
+      "back": "آر · مطر",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-r.mp3?v=1"
+    },
+    {
+      "id": "ar-s",
+      "front": "S · sun",
+      "back": "إس · شمس",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-s.mp3?v=1"
+    },
+    {
+      "id": "ar-t",
+      "front": "T · tree",
+      "back": "تي · شجرة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-t.mp3?v=1"
+    },
+    {
+      "id": "ar-u",
+      "front": "U · umbrella",
+      "back": "يو · مظلة",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-u.mp3?v=1"
+    },
+    {
+      "id": "ar-v",
+      "front": "V · voice",
+      "back": "في · صوت",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-v.mp3?v=1"
+    },
+    {
+      "id": "ar-w",
+      "front": "W · water",
+      "back": "دبليو · ماء",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-w.mp3?v=1"
+    },
+    {
+      "id": "ar-x",
+      "front": "X · box",
+      "back": "إكس · صندوق",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-x.mp3?v=1"
+    },
+    {
+      "id": "ar-y",
+      "front": "Y · yes",
+      "back": "واي · نعم",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-y.mp3?v=1"
+    },
+    {
+      "id": "ar-z",
+      "front": "Z · zoo",
+      "back": "زد · حديقة حيوان",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "الأبجدية الإنجليزية"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-ar-z.mp3?v=1"
+    }
+  ]
+}

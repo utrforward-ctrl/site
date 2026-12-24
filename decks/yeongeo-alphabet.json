@@ -1,0 +1,268 @@
+{
+  "id": "yeongeo-alphabet",
+  "name": "영어 알파벳",
+  "description": "Английский алфавит для носителей корейского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой (EN/KO).",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "yeongeo-a",
+      "front": "A · apple",
+      "back": "에이 · 사과",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-a.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-b",
+      "front": "B · book",
+      "back": "비 · 책",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-b.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-c",
+      "front": "C · cat",
+      "back": "시 · 고양이",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-c.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-d",
+      "front": "D · dog",
+      "back": "디 · 개",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-d.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-e",
+      "front": "E · egg",
+      "back": "이 · 달걀",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-e.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-f",
+      "front": "F · fish",
+      "back": "에프 · 물고기",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-f.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-g",
+      "front": "G · girl",
+      "back": "지 · 소녀",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-g.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-h",
+      "front": "H · house",
+      "back": "에이치 · 집",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-h.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-i",
+      "front": "I · ice",
+      "back": "아이 · 얼음",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-i.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-j",
+      "front": "J · juice",
+      "back": "제이 · 주스",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-j.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-k",
+      "front": "K · key",
+      "back": "케이 · 열쇠",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-k.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-l",
+      "front": "L · lamp",
+      "back": "엘 · 램프",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-l.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-m",
+      "front": "M · milk",
+      "back": "엠 · 우유",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-m.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-n",
+      "front": "N · nose",
+      "back": "엔 · 코",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-n.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-o",
+      "front": "O · orange",
+      "back": "오 · 오렌지",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-o.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-p",
+      "front": "P · pen",
+      "back": "피 · 펜",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-p.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-q",
+      "front": "Q · queen",
+      "back": "큐 · 여왕",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-q.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-r",
+      "front": "R · rain",
+      "back": "알 · 비",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-r.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-s",
+      "front": "S · sun",
+      "back": "에스 · 해",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-s.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-t",
+      "front": "T · tree",
+      "back": "티 · 나무",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-t.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-u",
+      "front": "U · umbrella",
+      "back": "유 · 우산",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-u.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-v",
+      "front": "V · voice",
+      "back": "브이 · 목소리",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-v.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-w",
+      "front": "W · water",
+      "back": "더블유 · 물",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-w.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-x",
+      "front": "X · box",
+      "back": "엑스 · 상자",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-x.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-y",
+      "front": "Y · yes",
+      "back": "와이 · 네",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-y.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    },
+    {
+      "id": "yeongeo-z",
+      "front": "Z · zoo",
+      "back": "제트 · 동물원",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-ko-z.mp3",
+      "tags": [
+        "영어 알파벳"
+      ]
+    }
+  ]
+}
