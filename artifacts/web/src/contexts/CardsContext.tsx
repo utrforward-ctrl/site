@@ -68,7 +68,7 @@ export type PlanInfo = {
   audioLimit: number | null;
 };
 
-type RemoteFetch = { data: RemoteData | null; plan: PlanInfo | null; blocked: boolean; unchanged: boolean; rev: number | null };
+type RemoteFetch = { data: RemoteData | null; plan: PlanInfo | null; blocked: boolean; unchanged: boolean; rev: number | null; failed: boolean };
 
 class CardLimitError extends Error {}
 
@@ -166,9 +166,9 @@ async function fetchRemote(clientUserId?: string, rev: number | null = null): Pr
     if (res.status === 403) {
       let code: string | null = null;
       try { code = ((await res.json()) as { code?: string })?.code ?? null; } catch { code = null; }
-      if (code === "TRIAL_EXPIRED") return { data: null, plan: null, blocked: true, unchanged: false, rev: null };
+      if (code === "TRIAL_EXPIRED") return { data: null, plan: null, blocked: true, unchanged: false, rev: null, failed: false };
     }
-    if (!res.ok) return { data: null, plan: null, blocked: false, unchanged: false, rev: null };
+    if (!res.ok) return { data: null, plan: null, blocked: false, unchanged: false, rev: null, failed: true };
     const data = await readJsonAnyEncoding(res);
     if (data && data.unchanged === true) {
       return {
@@ -177,9 +177,10 @@ async function fetchRemote(clientUserId?: string, rev: number | null = null): Pr
         blocked: false,
         unchanged: true,
         rev: typeof data.rev === "number" ? data.rev : null,
+        failed: false,
       };
     }
-    if (!Array.isArray(data.cards)) return { data: null, plan: null, blocked: false, unchanged: false, rev: null };
+    if (!Array.isArray(data.cards)) return { data: null, plan: null, blocked: false, unchanged: false, rev: null, failed: true };
     return {
       data: {
         cards: data.cards as Card[],
@@ -190,9 +191,11 @@ async function fetchRemote(clientUserId?: string, rev: number | null = null): Pr
       blocked: false,
       unchanged: false,
       rev: typeof data.rev === "number" ? data.rev : null,
+      failed: false,
     };
   } catch {
-    return { data: null, plan: null, blocked: false, unchanged: false, rev: null };
+    // Сеть недоступна / таймаут: это НЕ «нет изменений», а неудавшийся обмен.
+    return { data: null, plan: null, blocked: false, unchanged: false, rev: null, failed: true };
   }
 }
 
@@ -381,8 +384,11 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
         return;
       }
       if (remoteFetch.plan) setPlan(remoteFetch.plan);
-      setLastSyncAt(Date.now());
-      setSyncFailed(false);
+      if (remoteFetch.failed) setSyncFailed(true);
+      else {
+        setLastSyncAt(Date.now());
+        setSyncFailed(false);
+      }
       const remote = remoteFetch.data;
 
       if (remote) {
@@ -460,8 +466,12 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
           return;
         }
         if (remoteFetch.plan) setPlan(remoteFetch.plan);
-        setLastSyncAt(Date.now());
-        setSyncFailed(false);
+        if (remoteFetch.failed) {
+          setSyncFailed(true);
+        } else {
+          setLastSyncAt(Date.now());
+          setSyncFailed(false);
+        }
         if (!remoteFetch.unchanged && remoteFetch.data) {
           const remote = remoteFetch.data;
           if (remoteFetch.rev != null) lastRevRef.current = remoteFetch.rev;
