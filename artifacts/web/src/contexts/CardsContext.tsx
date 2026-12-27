@@ -33,6 +33,9 @@ const REVIEW_EVENT_QUEUE_KEY = "uchebnoe_review_events_v1";
 const API_URL = "/api/cards";
 const REVIEW_EVENTS_URL = "/api/review-events";
 const POLL_INTERVAL_MS = 5_000;
+/** Красный «Нет соединения» включается только после стольких миллисекунд
+ *  НЕПРЕРЫВНЫХ сбоев опроса — чтобы короткие моргания Wi-Fi не дёргали индикатор. */
+const SYNC_FAIL_RED_MS = 60_000;
 
 let _authTokenGetter: (() => Promise<string | null>) | null = null;
 export function setAuthTokenGetter(getter: () => Promise<string | null>) {
@@ -326,6 +329,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   const active = useRef(true);
   const revision = useRef(0);
   const syncing = useRef(false);
+  const failSinceRef = useRef<number | null>(null);
   const accountSyncScope = useRef(createAccountSyncScope());
   const lastRevRef = useRef<number | null>(null);
 
@@ -352,6 +356,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     pendingWrite.current = false;
     revision.current = 0;
     syncing.current = false;
+    failSinceRef.current = null;
     lastRevRef.current = null;
     cardsRef.current = demo ? DEMO_SEED : [];
     daysRef.current = demo ? DEMO_DAYS : [];
@@ -467,8 +472,11 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
         }
         if (remoteFetch.plan) setPlan(remoteFetch.plan);
         if (remoteFetch.failed) {
-          setSyncFailed(true);
+          // Серия сбоев: красный только через SYNC_FAIL_RED_MS непрерывных неудач.
+          if (failSinceRef.current == null) failSinceRef.current = Date.now();
+          if (Date.now() - failSinceRef.current >= SYNC_FAIL_RED_MS) setSyncFailed(true);
         } else {
+          failSinceRef.current = null;
           setLastSyncAt(Date.now());
           setSyncFailed(false);
         }
@@ -507,7 +515,6 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
           pendingWrite.current = false;
           setCardLimitBlocked(true);
         } else {
-          setSyncFailed(true);
           console.warn("Синхронизация карточек отложена до восстановления соединения");
         }
       } finally {
