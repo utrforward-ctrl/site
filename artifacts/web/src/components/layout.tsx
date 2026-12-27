@@ -238,7 +238,7 @@ export function Layout({ children, onSearch, searchQuery }: {
           {/* Индикатор синхронизации: время последнего успешного обмена с сервером */}
           {(lastSyncAt != null || syncFailed) && (
             <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground" data-testid="sync-status">
-              <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ background: syncFailed ? "var(--destructive)" : "var(--today)" }} />
+              <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ background: syncFailed ? "hsl(var(--destructive))" : "var(--today)" }} />
               <span className="truncate">
                 {syncFailed
                   ? t("sync.waiting")
