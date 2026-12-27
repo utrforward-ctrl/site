@@ -4,7 +4,7 @@ import { useCards } from "@/contexts/CardsContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { startOfDay, startOfTomorrow } from "@/lib/srs";
 import { useAuth } from "@clerk/react";
-import { Sun, AlertCircle, Search, Layers, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone, CreditCard } from "lucide-react";
+import { Sun, AlertCircle, Search, Layers, Settings, Plus, X, Download, Home, Volume2, Printer, Smartphone, CreditCard, RefreshCw } from "lucide-react";
 import { ReactNode, useMemo, useState, useCallback, useEffect } from "react";
 import { exportCardsToCsv } from "@/lib/exportCsv";
 import { matchesCardSearch } from "@/lib/cardSearch";
@@ -87,7 +87,7 @@ export function Layout({ children, onSearch, searchQuery }: {
 }) {
   const { t, lang } = useT();
   const { theme } = useTheme();
-  const { cards, addBlankCard, plan, trialExpired, cardLimitBlocked } = useCards();
+  const { cards, addBlankCard, plan, trialExpired, cardLimitBlocked, lastSyncAt, syncFailed, syncNow } = useCards();
   const [location, navigate] = useLocation();
   const searchStr = useSearch();
   const urlQ = useMemo(() => new URLSearchParams(searchStr).get("q") ?? "", [searchStr]);
@@ -234,6 +234,27 @@ export function Layout({ children, onSearch, searchQuery }: {
             <div className="w-px bg-border" />
             <StatCell icon={<AlertCircle size={13} />} label={t("stats.overdue")} value={overdueCount} color="text-foreground" accent={overdueCount > 0 ? "var(--overdue)" : undefined} />
           </div>
+
+          {/* Индикатор синхронизации: время последнего успешного обмена с сервером */}
+          {(lastSyncAt != null || syncFailed) && (
+            <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground" data-testid="sync-status">
+              <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ background: syncFailed ? "var(--destructive)" : "var(--today)" }} />
+              <span className="truncate">
+                {syncFailed
+                  ? t("sync.waiting")
+                  : t("sync.updated").replace("{time}", new Date(lastSyncAt as number).toLocaleTimeString())}
+              </span>
+              <button
+                onClick={() => syncNow()}
+                className="ml-auto shrink-0 p-1 rounded-md transition-opacity hover:opacity-70 active:scale-95"
+                title={t("sync.syncNow")}
+                aria-label={t("sync.syncNow")}
+                data-testid="sync-now"
+              >
+                <RefreshCw size={12} />
+              </button>
+            </div>
+          )}
 
           {plan?.plan === "free" && plan.cardLimit != null && (
             <div className="mt-2 text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5">

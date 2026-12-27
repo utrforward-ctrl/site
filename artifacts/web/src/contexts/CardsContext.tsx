@@ -22,6 +22,9 @@ interface CardsContextType {
   plan: PlanInfo | null;
   trialExpired: boolean;
   cardLimitBlocked: boolean;
+  lastSyncAt: number | null;
+  syncFailed: boolean;
+  syncNow: () => void;
 }
 
 const CardsContext = createContext<CardsContextType | null>(null);
@@ -309,6 +312,8 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   const [plan, setPlan] = useState<PlanInfo | null>(null);
   const [trialExpired, setTrialExpired] = useState(false);
   const [cardLimitBlocked, setCardLimitBlocked] = useState(false);
+  const [lastSyncAt, setLastSyncAt] = useState<number | null>(null);
+  const [syncFailed, setSyncFailed] = useState(false);
 
   const pendingWrite = useRef(false);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -376,6 +381,8 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
         return;
       }
       if (remoteFetch.plan) setPlan(remoteFetch.plan);
+      setLastSyncAt(Date.now());
+      setSyncFailed(false);
       const remote = remoteFetch.data;
 
       if (remote) {
@@ -453,6 +460,8 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
           return;
         }
         if (remoteFetch.plan) setPlan(remoteFetch.plan);
+        setLastSyncAt(Date.now());
+        setSyncFailed(false);
         if (!remoteFetch.unchanged && remoteFetch.data) {
           const remote = remoteFetch.data;
           if (remoteFetch.rev != null) lastRevRef.current = remoteFetch.rev;
@@ -488,6 +497,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
           pendingWrite.current = false;
           setCardLimitBlocked(true);
         } else {
+          setSyncFailed(true);
           console.warn("Синхронизация карточек отложена до восстановления соединения");
         }
       } finally {
@@ -519,6 +529,11 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
       window.removeEventListener("focus", onFocus);
       window.removeEventListener("online", onFocus);
     };
+  }, []);
+
+  // Принудительная синхронизация с сервером (кнопка у индикатора статуса на главной).
+  const syncNow = useCallback(() => {
+    void pollRef.current();
   }, []);
 
   const scheduleSync = useCallback((c: Card[], d: string[], del: string[]) => {
@@ -725,7 +740,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   }, [scheduleSync]);
 
   return (
-    <CardsContext.Provider value={{ cards, reviewedDays, ready, draft, saveDraft, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards, plan, trialExpired, cardLimitBlocked }}>
+    <CardsContext.Provider value={{ cards, reviewedDays, ready, draft, saveDraft, addBlankCard, updateCard, deleteCard, deleteManyCards, recordReview, recordReviewDay, importCards, deduplicateCards, plan, trialExpired, cardLimitBlocked, lastSyncAt, syncFailed, syncNow }}>
       {children}
     </CardsContext.Provider>
   );
