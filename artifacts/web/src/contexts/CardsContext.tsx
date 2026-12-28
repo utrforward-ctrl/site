@@ -36,6 +36,11 @@ const POLL_INTERVAL_MS = 5_000;
 /** Красный «Нет соединения» включается только после стольких миллисекунд
  *  НЕПРЕРЫВНЫХ сбоев опроса — чтобы короткие моргания Wi-Fi не дёргали индикатор. */
 const SYNC_FAIL_RED_MS = 60_000;
+/** getToken (Clerk) может зависнуть навсегда после моргания сети — обрываем. */
+const AUTH_TIMEOUT_MS = 10_000;
+/** Страж-пёс слота опроса: если poll завис дольше этого, слот принудительно
+ *  освобождается и следующий тик интервала начинает новый опрос (как в мобилке). */
+const SYNC_STUCK_MS = 45_000;
 
 let _authTokenGetter: (() => Promise<string | null>) | null = null;
 export function setAuthTokenGetter(getter: () => Promise<string | null>) {
@@ -55,7 +60,18 @@ export function clearCardsLocalCache(userId?: string) {
 }
 
 async function authHeaders(clientUserId?: string): Promise<Record<string, string>> {
-  const token = _authTokenGetter ? await _authTokenGetter() : null;
+  let token: string | null = null;
+  if (_authTokenGetter) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      token = await Promise.race([
+        _authTokenGetter(),
+        new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), AUTH_TIMEOUT_MS); }),
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
   if (!clientUserId || !token) throw new Error("Card sync requires an authenticated account");
   return {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -329,6 +345,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
   const active = useRef(true);
   const revision = useRef(0);
   const syncing = useRef(false);
+  const syncingSince = useRef(0);
   const failSinceRef = useRef<number | null>(null);
   const accountSyncScope = useRef(createAccountSyncScope());
   const lastRevRef = useRef<number | null>(null);
@@ -356,6 +373,7 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     pendingWrite.current = false;
     revision.current = 0;
     syncing.current = false;
+    syncingSince.current = 0;
     failSinceRef.current = null;
     lastRevRef.current = null;
     cardsRef.current = demo ? DEMO_SEED : [];
@@ -460,8 +478,14 @@ export function CardsProvider({ children, demo = false, userId }: { children: Re
     const syncToken = { ...accountSyncScope.current };
     const isCurrent = () => active.current && isCurrentAccountSync(accountSyncScope.current, syncToken);
     const poll = async () => {
-      if (!isCurrent() || syncing.current || syncTimer.current) return;
+      if (!isCurrent() || syncTimer.current) return;
+      if (syncing.current) {
+        // Страж-пёс: зависший poll не должен навсегда блокировать все следующие.
+        if (Date.now() - syncingSince.current < SYNC_STUCK_MS) return;
+        console.warn("Слот синхронизации завис, освобождаем принудительно");
+      }
       syncing.current = true;
+      syncingSince.current = Date.now();
       try {
         // 1) сначала получаем состояние сервера (лёгкий опрос по ревизии)
         const remoteFetch = await fetchRemote(userId, lastRevRef.current);
