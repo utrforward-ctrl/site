@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { LANGUAGES, useT } from "@/lib/i18n";
 import { useCards } from "@/contexts/CardsContext";
 import { Layout } from "@/components/layout";
-import { Download, CheckCircle2, ArrowDownToLine } from "lucide-react";
-import { APP_APK_URL, APP_DOWNLOAD_LABEL } from "@/lib/downloadApp";
+import { Download, CheckCircle2 } from "lucide-react";
 import type { Card } from "@/lib/srs";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -149,16 +148,7 @@ export default function Marketplace() {
     <Layout>
       <div className="flex flex-col items-center justify-start min-h-full text-center px-6 py-10">
         <h1 className="text-2xl font-semibold text-foreground">{t("marketplace.title")}</h1>
-        <p className="text-sm text-muted-foreground mt-3 max-w-md">{t("marketplace.deck_desc")}</p>
-
-        {/* Мобильное приложение: скачать APK бесплатно */}
-        <a
-          href={APP_APK_URL}
-          className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-card text-foreground font-semibold hover:opacity-90 transition-opacity"
-        >
-          <ArrowDownToLine size={18} className="text-primary" />
-          {APP_DOWNLOAD_LABEL[lang] ?? APP_DOWNLOAD_LABEL.en}
-        </a>
+        <p className="text-sm text-muted-foreground mt-3 max-w-md">{t("marketplace.deck_hint")}</p>
 
         {/* Выбор языка подраздела: по умолчанию язык интерфейса, нужная колода сразу сверху */}
         <div className="mt-8 flex flex-wrap justify-center gap-2 w-full max-w-md">
@@ -180,7 +170,7 @@ export default function Marketplace() {
         </div>
 
         <div className="mt-8 flex flex-col gap-10 w-full max-w-md">
-          {DECK_LIST.map((d, i) => ({ d, i })).filter((x) => x.d.lang === selLang).map(({ d, i }) => {
+          {DECK_LIST.map((d, i) => ({ d, i })).filter((x) => x.d.lang === selLang || x.d.file === "icao-phonetic-alphabet.json").map(({ d, i }) => {
             const file = d.file;
             const deck = decks[i];
             const at = deck ? importedAt(deck) : null;
