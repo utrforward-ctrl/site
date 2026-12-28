@@ -49,6 +49,7 @@ const DECK_LIST: { file: string; lang: string }[] = [
   { file: "yeongeo-alphabet.json", lang: "ko" },
   { file: "engelska-alfabetet.json", lang: "sv" },
   { file: "icao-phonetic-alphabet.json", lang: "en" },
+  { file: "spanish-alphabet.json", lang: "en" },
 ];
 
 const DECK_FILES = DECK_LIST.map((d) => d.file);
