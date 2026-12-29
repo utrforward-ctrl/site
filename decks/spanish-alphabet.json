@@ -1,0 +1,308 @@
+{
+  "id": "spanish-alphabet",
+  "name": "Spanish alphabet",
+  "description": "The Spanish alphabet for English speakers: letter + frequent word, letter pronunciation and word translation. 30 cards with audio.",
+  "cardCount": 30,
+  "cards": [
+    {
+      "id": "es-a",
+      "front": "A · árbol",
+      "back": "ah · tree",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-a.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-a-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-b",
+      "front": "B · barco",
+      "back": "beh · ship",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-b.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-b-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-c",
+      "front": "C · casa",
+      "back": "seh · house",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-c.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-c-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-ch",
+      "front": "CH · chico",
+      "back": "cheh · boy",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-ch.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-ch-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-d",
+      "front": "D · dedo",
+      "back": "deh · finger",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-d.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-d-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-e",
+      "front": "E · escuela",
+      "back": "eh · school",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-e.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-e-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-f",
+      "front": "F · familia",
+      "back": "eh-feh · family",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-f.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-f-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-g",
+      "front": "G · gato",
+      "back": "heh · cat",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-g.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-g-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-h",
+      "front": "H · hombre",
+      "back": "ah-cheh · man",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-h.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-h-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-i",
+      "front": "I · idea",
+      "back": "ee · idea",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-i.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-i-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-j",
+      "front": "J · jarra",
+      "back": "hoe-tah · jug",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-j.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-j-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-k",
+      "front": "K · kilo",
+      "back": "kah · kilo",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-k.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-k-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-l",
+      "front": "L · luna",
+      "back": "eh-leh · moon",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-l.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-l-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-ll",
+      "front": "LL · llave",
+      "back": "eh-yeh · key",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-ll.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-ll-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-m",
+      "front": "M · madre",
+      "back": "eh-meh · mother",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-m.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-m-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-n",
+      "front": "N · noche",
+      "back": "eh-neh · night",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-n.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-n-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-enye",
+      "front": "Ñ · niño",
+      "back": "en-yeh · child",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-enye.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-enye-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-o",
+      "front": "O · ojo",
+      "back": "oh · eye",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-o.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-o-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-p",
+      "front": "P · pan",
+      "back": "peh · bread",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-p.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-p-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-q",
+      "front": "Q · queso",
+      "back": "koo · cheese",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-q.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-q-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-r",
+      "front": "R · río",
+      "back": "eh-reh · river",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-r.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-r-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-rr",
+      "front": "RR · perro",
+      "back": "eh-rreh · dog",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-rr.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-rr-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-s",
+      "front": "S · sol",
+      "back": "eh-seh · sun",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-s.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-s-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-t",
+      "front": "T · tiempo",
+      "back": "teh · time",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-t.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-t-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-u",
+      "front": "U · uva",
+      "back": "oo · grape",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-u.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-u-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-v",
+      "front": "V · vida",
+      "back": "oo-beh · life",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-v.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-v-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-w",
+      "front": "W · wifi",
+      "back": "oo-veh doh-bleh · wifi",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-w.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-w-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-x",
+      "front": "X · xilófono",
+      "back": "eh-kees · xylophone",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-x.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-x-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-y",
+      "front": "Y · yate",
+      "back": "yeh · yacht",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-y.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-y-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    },
+    {
+      "id": "es-z",
+      "front": "Z · zapato",
+      "back": "seh-tah · shoe",
+      "audioFront": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-z.mp3?v=1",
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/es-alphabet-z-en.mp3?v=1",
+      "tags": [
+        "Spanish alphabet"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "id": "angrezi-varnamala",
+  "name": "अंग्रेज़ी वर्णमाला",
+  "description": "Английский алфавит для носителей хинди: буква + частотное слово, название буквы на деванагари и перевод слова. 26 карточек с озвучкой (EN/HI).",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "angrezi-a",
+      "front": "A · apple",
+      "back": "ए · सेब",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-a.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-b",
+      "front": "B · book",
+      "back": "बी · किताब",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-b.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-c",
+      "front": "C · cat",
+      "back": "सी · बिल्ली",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-c.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-d",
+      "front": "D · dog",
+      "back": "डी · कुत्ता",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-d.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-e",
+      "front": "E · egg",
+      "back": "ई · अंडा",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-e.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-f",
+      "front": "F · fish",
+      "back": "एफ़ · मछली",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-f.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-g",
+      "front": "G · girl",
+      "back": "जी · लड़की",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-g.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-h",
+      "front": "H · house",
+      "back": "एच · घर",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-h.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-i",
+      "front": "I · ice",
+      "back": "आई · बर्फ",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-i.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-j",
+      "front": "J · juice",
+      "back": "जे · रस",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-j.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-k",
+      "front": "K · key",
+      "back": "के · चाबी",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-k.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-l",
+      "front": "L · lamp",
+      "back": "एल · दीपक",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-l.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-m",
+      "front": "M · milk",
+      "back": "एम · दूध",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-m.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-n",
+      "front": "N · nose",
+      "back": "एन · नाक",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-n.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-o",
+      "front": "O · orange",
+      "back": "ओ · संतरा",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-o.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-p",
+      "front": "P · pen",
+      "back": "पी · कलम",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-p.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-q",
+      "front": "Q · queen",
+      "back": "क्यू · रानी",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-q.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-r",
+      "front": "R · rain",
+      "back": "आर · बारिश",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-r.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-s",
+      "front": "S · sun",
+      "back": "एस · सूरज",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-s.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-t",
+      "front": "T · tree",
+      "back": "टी · पेड़",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-t.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-u",
+      "front": "U · umbrella",
+      "back": "यू · छाता",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-u.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-v",
+      "front": "V · voice",
+      "back": "वी · आवाज़",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-v.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-w",
+      "front": "W · water",
+      "back": "डब्ल्यू · पानी",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-w.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-x",
+      "front": "X · box",
+      "back": "एक्स · डिब्बा",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-x.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-y",
+      "front": "Y · yes",
+      "back": "वाई · हाँ",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-y.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    },
+    {
+      "id": "angrezi-z",
+      "front": "Z · zoo",
+      "back": "ज़ेड · चिड़ियाघर",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-hi-z.mp3",
+      "tags": [
+        "अंग्रेज़ी वर्णमाला"
+      ]
+    }
+  ]
+}

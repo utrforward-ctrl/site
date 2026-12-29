@@ -1,0 +1,268 @@
+{
+  "id": "alfabeto-ingles",
+  "name": "Alfabeto inglés",
+  "description": "Английский алфавит для испаноговорящих: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой (EN/ES).",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "alfabeto-a",
+      "front": "A · apple",
+      "back": "ei · la manzana",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-a.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-b",
+      "front": "B · book",
+      "back": "bi · el libro",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-b.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-c",
+      "front": "C · cat",
+      "back": "si · el gato",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-c.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-d",
+      "front": "D · dog",
+      "back": "di · el perro",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-d.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-e",
+      "front": "E · egg",
+      "back": "i · el huevo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-e.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-f",
+      "front": "F · fish",
+      "back": "ef · el pez",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-f.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-g",
+      "front": "G · girl",
+      "back": "yi · la niña",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-g.mp3?v=2",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-h",
+      "front": "H · house",
+      "back": "eich · la casa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-h.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-i",
+      "front": "I · ice",
+      "back": "ai · el hielo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-i.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-j",
+      "front": "J · juice",
+      "back": "yei · el jugo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-j.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-k",
+      "front": "K · key",
+      "back": "kei · la llave",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-k.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-l",
+      "front": "L · lamp",
+      "back": "el · la lámpara",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-l.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-m",
+      "front": "M · milk",
+      "back": "em · la leche",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-m.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-n",
+      "front": "N · nose",
+      "back": "en · la nariz",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-n.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-o",
+      "front": "O · orange",
+      "back": "ou · la naranja",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-o.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-p",
+      "front": "P · pen",
+      "back": "pi · el bolígrafo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-p.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-q",
+      "front": "Q · queen",
+      "back": "kiu · la reina",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-q.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-r",
+      "front": "R · rain",
+      "back": "ar · la lluvia",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-r.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-s",
+      "front": "S · sun",
+      "back": "es · el sol",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-s.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-t",
+      "front": "T · tree",
+      "back": "ti · el árbol",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-t.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-u",
+      "front": "U · umbrella",
+      "back": "iu · el paraguas",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-u.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-v",
+      "front": "V · voice",
+      "back": "vi · la voz",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-v.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-w",
+      "front": "W · water",
+      "back": "dábliu · el agua",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-w.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-x",
+      "front": "X · box",
+      "back": "eks · la caja",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-x.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-y",
+      "front": "Y · yes",
+      "back": "uai · sí",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-y.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    },
+    {
+      "id": "alfabeto-z",
+      "front": "Z · zoo",
+      "back": "zi · el zoológico",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "audioBack": "https://linghammer.com/audio/demo-alphabet-es-z.mp3",
+      "tags": [
+        "alfabeto inglés"
+      ]
+    }
+  ]
+}

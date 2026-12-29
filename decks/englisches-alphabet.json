@@ -1,0 +1,268 @@
+{
+  "id": "englisches-alphabet",
+  "name": "Englisches Alphabet",
+  "description": "Английский алфавит для носителей немецкого: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "de-a",
+      "front": "A · apple",
+      "back": "äi · Apfel",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-a.mp3?v=1"
+    },
+    {
+      "id": "de-b",
+      "front": "B · book",
+      "back": "bie · Buch",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-b.mp3?v=1"
+    },
+    {
+      "id": "de-c",
+      "front": "C · cat",
+      "back": "sie · Katze",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-c.mp3?v=1"
+    },
+    {
+      "id": "de-d",
+      "front": "D · dog",
+      "back": "die · Hund",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-d.mp3?v=1"
+    },
+    {
+      "id": "de-e",
+      "front": "E · egg",
+      "back": "i · Ei",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-e.mp3?v=1"
+    },
+    {
+      "id": "de-f",
+      "front": "F · fish",
+      "back": "eff · Fisch",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-f.mp3?v=1"
+    },
+    {
+      "id": "de-g",
+      "front": "G · girl",
+      "back": "dschi · Mädchen",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-g.mp3?v=1"
+    },
+    {
+      "id": "de-h",
+      "front": "H · house",
+      "back": "eitsch · Haus",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-h.mp3?v=1"
+    },
+    {
+      "id": "de-i",
+      "front": "I · ice",
+      "back": "ai · Eis",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-i.mp3?v=1"
+    },
+    {
+      "id": "de-j",
+      "front": "J · juice",
+      "back": "dschei · Saft",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-j.mp3?v=1"
+    },
+    {
+      "id": "de-k",
+      "front": "K · key",
+      "back": "kei · Schlüssel",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-k.mp3?v=1"
+    },
+    {
+      "id": "de-l",
+      "front": "L · lamp",
+      "back": "ell · Lampe",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-l.mp3?v=1"
+    },
+    {
+      "id": "de-m",
+      "front": "M · milk",
+      "back": "emm · Milch",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-m.mp3?v=1"
+    },
+    {
+      "id": "de-n",
+      "front": "N · nose",
+      "back": "enn · Nase",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-n.mp3?v=1"
+    },
+    {
+      "id": "de-o",
+      "front": "O · orange",
+      "back": "ou · Orange",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-o.mp3?v=1"
+    },
+    {
+      "id": "de-p",
+      "front": "P · pen",
+      "back": "pie · Stift",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-p.mp3?v=1"
+    },
+    {
+      "id": "de-q",
+      "front": "Q · queen",
+      "back": "kju · Königin",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-q.mp3?v=1"
+    },
+    {
+      "id": "de-r",
+      "front": "R · rain",
+      "back": "ar · Regen",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-r.mp3?v=1"
+    },
+    {
+      "id": "de-s",
+      "front": "S · sun",
+      "back": "ess · Sonne",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-s.mp3?v=1"
+    },
+    {
+      "id": "de-t",
+      "front": "T · tree",
+      "back": "tie · Baum",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-t.mp3?v=1"
+    },
+    {
+      "id": "de-u",
+      "front": "U · umbrella",
+      "back": "ju · Regenschirm",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-u.mp3?v=1"
+    },
+    {
+      "id": "de-v",
+      "front": "V · voice",
+      "back": "wie · Stimme",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-v.mp3?v=1"
+    },
+    {
+      "id": "de-w",
+      "front": "W · water",
+      "back": "dablju · Wasser",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-w.mp3?v=1"
+    },
+    {
+      "id": "de-x",
+      "front": "X · box",
+      "back": "ex · Kiste",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-x.mp3?v=1"
+    },
+    {
+      "id": "de-y",
+      "front": "Y · yes",
+      "back": "wai · ja",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-y.mp3?v=1"
+    },
+    {
+      "id": "de-z",
+      "front": "Z · zoo",
+      "back": "säd · Zoo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "englisches alphabet"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-de-z.mp3?v=1"
+    }
+  ]
+}

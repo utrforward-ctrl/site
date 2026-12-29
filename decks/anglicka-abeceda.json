@@ -1,0 +1,268 @@
+{
+  "id": "anglicka-abeceda",
+  "name": "Anglická abeceda",
+  "description": "Английский алфавит для носителей чешского: буква + частотное слово, транскрипция буквы и перевод слова. 26 карточек с озвучкой английского слова.",
+  "cardCount": 26,
+  "cards": [
+    {
+      "id": "cs-a",
+      "front": "A · apple",
+      "back": "ej · jablko",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-a.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-a.mp3?v=1"
+    },
+    {
+      "id": "cs-b",
+      "front": "B · book",
+      "back": "bí · kniha",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-b.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-b.mp3?v=1"
+    },
+    {
+      "id": "cs-c",
+      "front": "C · cat",
+      "back": "sí · kočka",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-c.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-c.mp3?v=1"
+    },
+    {
+      "id": "cs-d",
+      "front": "D · dog",
+      "back": "dí · pes",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-d.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-d.mp3?v=1"
+    },
+    {
+      "id": "cs-e",
+      "front": "E · egg",
+      "back": "í · vejce",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-e.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-e.mp3?v=1"
+    },
+    {
+      "id": "cs-f",
+      "front": "F · fish",
+      "back": "ef · ryba",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-f.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-f.mp3?v=1"
+    },
+    {
+      "id": "cs-g",
+      "front": "G · girl",
+      "back": "dží · dívka",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-g.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-g.mp3?v=1"
+    },
+    {
+      "id": "cs-h",
+      "front": "H · house",
+      "back": "ejč · dům",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-h.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-h.mp3?v=1"
+    },
+    {
+      "id": "cs-i",
+      "front": "I · ice",
+      "back": "aj · led",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-i.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-i.mp3?v=1"
+    },
+    {
+      "id": "cs-j",
+      "front": "J · juice",
+      "back": "džej · džus",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-j.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-j.mp3?v=1"
+    },
+    {
+      "id": "cs-k",
+      "front": "K · key",
+      "back": "kej · klíč",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-k.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-k.mp3?v=1"
+    },
+    {
+      "id": "cs-l",
+      "front": "L · lamp",
+      "back": "el · lampa",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-l.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-l.mp3?v=1"
+    },
+    {
+      "id": "cs-m",
+      "front": "M · milk",
+      "back": "em · mléko",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-m.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-m.mp3?v=1"
+    },
+    {
+      "id": "cs-n",
+      "front": "N · nose",
+      "back": "en · nos",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-n.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-n.mp3?v=1"
+    },
+    {
+      "id": "cs-o",
+      "front": "O · orange",
+      "back": "ou · pomeranč",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-o.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-o.mp3?v=1"
+    },
+    {
+      "id": "cs-p",
+      "front": "P · pen",
+      "back": "pí · pero",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-p.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-p.mp3?v=1"
+    },
+    {
+      "id": "cs-q",
+      "front": "Q · queen",
+      "back": "kjú · královna",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-q.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-q.mp3?v=1"
+    },
+    {
+      "id": "cs-r",
+      "front": "R · rain",
+      "back": "ár · déšť",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-r.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-r.mp3?v=1"
+    },
+    {
+      "id": "cs-s",
+      "front": "S · sun",
+      "back": "es · slunce",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-s.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-s.mp3?v=1"
+    },
+    {
+      "id": "cs-t",
+      "front": "T · tree",
+      "back": "tí · strom",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-t.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-t.mp3?v=1"
+    },
+    {
+      "id": "cs-u",
+      "front": "U · umbrella",
+      "back": "jú · deštník",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-u.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-u.mp3?v=1"
+    },
+    {
+      "id": "cs-v",
+      "front": "V · voice",
+      "back": "ví · hlas",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-v.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-v.mp3?v=1"
+    },
+    {
+      "id": "cs-w",
+      "front": "W · water",
+      "back": "dabljú · voda",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-w.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-w.mp3?v=1"
+    },
+    {
+      "id": "cs-x",
+      "front": "X · box",
+      "back": "eks · krabice",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-x.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-x.mp3?v=1"
+    },
+    {
+      "id": "cs-y",
+      "front": "Y · yes",
+      "back": "vaj · ano",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-y.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-y.mp3?v=1"
+    },
+    {
+      "id": "cs-z",
+      "front": "Z · zoo",
+      "back": "zed · zoo",
+      "audioFront": "https://linghammer.com/audio/demo-alphabet-en-z.mp3",
+      "tags": [
+        "anglická abeceda"
+      ],
+      "audioBack": "https://cdn.jsdelivr.net/gh/utrforward-ctrl/site@main/artifacts/web/public/audio/demo-alphabet-cs-z.mp3?v=1"
+    }
+  ]
+}
